@@ -1,5 +1,5 @@
 export const config = {
-  matcher: '/(.*)',
+  matcher: ['/((?!login-bg\\.|favicon\\.ico).*)'],
 };
 
 const COOKIE_NAME = 'roadtool_auth';
@@ -39,6 +39,7 @@ function renderLoginPage(hasError = false) {
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      position: relative;
       min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #ffffff;
@@ -48,17 +49,34 @@ function renderLoginPage(hasError = false) {
       justify-content: flex-end;
       padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
       background-color: #0b1118;
-      background-image:
-        linear-gradient(to bottom, rgba(8, 13, 20, 0.12) 0%, rgba(8, 13, 20, 0.72) 55%, rgba(8, 13, 20, 0.96) 100%),
-        url('/login-bg.jpg');
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
+      overflow-x: hidden;
+    }
+    .bg-img {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 13, 20, 0.12) 0%,
+        rgba(8, 13, 20, 0.72) 55%,
+        rgba(8, 13, 20, 0.96) 100%
+      );
     }
     .card {
       width: 100%;
       max-width: 390px;
-      padding: 36px 24px 28px;
+      padding: 36px 24px 26px;
       border-radius: 28px;
       background: rgba(15, 23, 35, 0.58);
       backdrop-filter: blur(22px);
@@ -151,14 +169,31 @@ function renderLoginPage(hasError = false) {
       transform: scale(0.98);
       opacity: 0.92;
     }
+    .contact-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.68);
+    }
+    .contact-hint a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-hint a:hover {
+      text-decoration: underline;
+    }
     .footer {
-      margin-top: 22px;
+      margin-top: 20px;
       font-size: 12px;
       color: rgba(255, 255, 255, 0.45);
     }
   </style>
 </head>
 <body>
+  <img id="bg-img" class="bg-img" src="/login-bg.jpg" alt="" aria-hidden="true" />
+  <div class="bg-overlay"></div>
+
   <div class="card">
     <div class="icon-box">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -196,6 +231,11 @@ function renderLoginPage(hasError = false) {
       </div>
       <button type="submit" class="submit-btn">Anmelden</button>
     </form>
+
+    <p class="contact-hint">
+      Das Passwort kann bei<br />
+      <a href="mailto:simondemel@gmx.de">simondemel@gmx.de</a> angefragt werden.
+    </p>
   </div>
   <div class="footer">Nur für autorisierte Nutzer</div>
 
@@ -204,6 +244,25 @@ function renderLoginPage(hasError = false) {
       var el = document.getElementById('pw');
       el.type = el.type === 'password' ? 'text' : 'password';
     }
+    (function () {
+      var img = document.getElementById('bg-img');
+      var fallbacks = [
+        '/login-bg.JPG',
+        '/login-bg.jpeg',
+        '/login-bg.png',
+        '/login-bg.webp',
+        '/login-bg.jpg.jpg',
+        '/login-bg.jpg.png'
+      ];
+      var i = 0;
+      img.onerror = function () {
+        if (i < fallbacks.length) {
+          img.src = fallbacks[i++];
+        } else {
+          img.style.display = 'none';
+        }
+      };
+    })();
   </script>
 </body>
 </html>`;
@@ -211,9 +270,10 @@ function renderLoginPage(hasError = false) {
 
 export default async function middleware(request) {
   const url = new URL(request.url);
+  const pathLower = url.pathname.toLowerCase();
   const expectedPass = process.env.AUTH_PASS;
 
-  if (url.pathname === '/login-bg.jpg' || url.pathname === '/favicon.ico') {
+  if (pathLower.startsWith('/login-bg.') || pathLower === '/favicon.ico') {
     return next();
   }
 
