@@ -12,7 +12,7 @@ import {
 // ============================================================================
 // SCHRITT FÜR VS CODE / VERCEL:
 // Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
-import tatbestaendeData from './Tatbestaende.json';
+//import tatbestaendeData from './Tatbestaende.json';
 //const tatbestaendeData = [];
 // ============================================================================
 
@@ -13491,9 +13491,9 @@ const HomeView = ({ onSelect, onQuickJump }) => {
     };
 
     return (
-        <div className="w-full max-w-lg mx-auto bg-slate-50 min-h-[calc(100dvh-4.75rem-env(safe-area-inset-bottom,0px))] flex flex-col">
+        <div className="w-full max-w-lg mx-auto bg-slate-50 h-full flex flex-col overflow-hidden">
             {/* --- HOME-HEADER INKL. INTEGRIERTEM UPDATE-SLIDER --- */}
-            <div className="bg-slate-800/95 backdrop-blur-md px-[clamp(0.875rem,3.5vw,1.25rem)] py-[clamp(0.625rem,1.6dvh,0.9rem)] pt-safe text-white sticky top-0 z-20 shadow-md border-b border-slate-700/70 no-print transition-colors duration-300 shrink-0">
+            <div className="bg-slate-800/95 backdrop-blur-md px-[clamp(0.875rem,3.5vw,1.25rem)] py-[clamp(0.45rem,1.2dvh,0.85rem)] pt-safe text-white z-20 shadow-md border-b border-slate-700/70 no-print transition-colors duration-300 shrink-0">
                 <style>{`
                     @keyframes marquee {
                         0% { transform: translateX(0%); }
@@ -13508,13 +13508,13 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 `}</style>
 
                 {/* Obere Kopfzeile */}
-                <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex items-center justify-between gap-2 pt-0.5">
                     <div className="min-w-0">
-                        <h1 className="text-[clamp(1.05rem,4.5vw,1.25rem)] font-bold flex items-center gap-2 leading-tight tracking-tight">
+                        <h1 className="text-[clamp(1rem,2.3dvh,1.25rem)] font-bold flex items-center gap-2 leading-tight tracking-tight">
                             <ShieldCheck className="w-5 h-5 shrink-0 text-indigo-400" />
                             <span>Home</span>
                         </h1>
-                        <p className="text-slate-300 text-[clamp(0.7rem,2.8vw,0.8rem)] opacity-90 mt-0.5 font-mono flex items-center gap-1.5 truncate">
+                        <p className="text-slate-300 text-[clamp(0.68rem,1.5dvh,0.8rem)] opacity-90 mt-0.5 font-mono flex items-center gap-1.5 truncate">
                             <Clock className="w-3 h-3 shrink-0" />
                             <span className="truncate">{dateTime}</span>
                         </p>
@@ -13523,7 +13523,7 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 </div>
 
                 {/* Integrierter Update-Slider direkt im Header */}
-                <div className="mt-2 bg-indigo-600/35 border border-indigo-400/30 rounded-xl px-2 py-1 flex items-center text-[clamp(0.7rem,2.8vw,0.8rem)] font-semibold text-indigo-50 overflow-hidden pause-marquee">
+                <div className="mt-1.5 bg-indigo-600/35 border border-indigo-400/30 rounded-xl px-2 py-1 flex items-center text-[clamp(0.68rem,1.5dvh,0.8rem)] font-semibold text-indigo-50 overflow-hidden pause-marquee">
                     <div className="bg-indigo-600 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider shrink-0 z-10 shadow-sm mr-2.5 flex items-center gap-1">
                         <AlertCircle className="w-3 h-3" /> Update
                     </div>
@@ -13540,17 +13540,17 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 </div>
             </div>
 
-            <div className="flex-1 flex flex-col p-[clamp(0.75rem,3vw,1rem)] gap-[clamp(0.625rem,1.8dvh,1rem)] animate-in fade-in zoom-in-95 duration-300">
+            <div className="flex-1 min-h-0 flex flex-col px-[clamp(0.65rem,2.8vw,1rem)] py-[clamp(0.5rem,1.3dvh,0.85rem)] gap-[clamp(0.45rem,1.2dvh,0.85rem)] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
                 {/* GLOBALE SCHNELLSUCHE */}
                 <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 shrink-0">
                     <div className="relative">
-                        <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                             type="text"
                             value={globalQuery}
                             onChange={(e) => setGlobalQuery(e.target.value)}
                             placeholder="Schnellsuche (z. B. 01.01, Springmesser, 122600)..."
-                            className="w-full pl-11 pr-10 py-[clamp(0.6rem,1.5dvh,0.85rem)] text-[clamp(0.85rem,3.5vw,0.95rem)] font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                            className="w-full pl-10 sm:pl-11 pr-10 py-[clamp(0.45rem,1.2dvh,0.8rem)] text-[clamp(0.8rem,1.9dvh,0.95rem)] font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                         />
                         {globalQuery && (
                             <button
@@ -13566,7 +13566,7 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 </div>
 
                 {globalQuery.trim() ? (
-                    <div className="space-y-2.5 animate-in fade-in duration-150 pb-4">
+                    <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 animate-in fade-in duration-150 pb-2 custom-scrollbar">
                         <div className="flex items-center justify-between px-1">
                             <span className="text-xs font-black uppercase tracking-wider text-slate-400">
                                 Schnellzugriff ({quickResults.length})
@@ -13612,18 +13612,18 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                         )}
                     </div>
                 ) : (
-                    <div className="flex-1 grid grid-cols-2 grid-rows-4 gap-[clamp(0.625rem,2.4vw,1rem)]">
+                    <div className="flex-1 min-h-0 grid grid-cols-2 grid-rows-4 gap-[clamp(0.45rem,1.3dvh,0.9rem)]">
                         {tiles.map(tile => (
                             <button 
                                 key={tile.id} 
                                 onClick={() => onSelect(tile.id)} 
-                                className="h-full min-h-[clamp(100px,14.5dvh,175px)] bg-white p-[clamp(0.65rem,2.8vw,1.1rem)] rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group"
+                                className="h-full min-h-0 bg-white px-[clamp(0.5rem,2.4vw,1rem)] py-[clamp(0.35rem,1dvh,0.85rem)] rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group overflow-hidden"
                             >
-                                <div className={`p-[clamp(0.65rem,2.4vw,1rem)] rounded-2xl ${tile.bg} mb-[clamp(0.35rem,1.2dvh,0.65rem)] shadow-inner group-hover:scale-110 transition-transform`}>
-                                    <tile.icon className={`w-[clamp(1.65rem,7vw,2.25rem)] h-[clamp(1.65rem,7vw,2.25rem)] ${tile.color}`} />
+                                <div className={`p-[clamp(0.4rem,1.2dvh,0.85rem)] rounded-xl sm:rounded-2xl ${tile.bg} mb-[clamp(0.2rem,0.7dvh,0.5rem)] shadow-inner group-hover:scale-110 transition-transform shrink-0`}>
+                                    <tile.icon className={`w-[clamp(1.25rem,3.4dvh,2.1rem)] h-[clamp(1.25rem,3.4dvh,2.1rem)] ${tile.color}`} />
                                 </div>
-                                <h3 className="font-bold text-slate-800 text-[clamp(0.85rem,3.6vw,1.02rem)] mb-0.5 leading-tight">{tile.title}</h3>
-                                {tile.desc && <p className="text-[clamp(0.65rem,2.6vw,0.75rem)] text-slate-500 font-medium leading-snug">{tile.desc}</p>}
+                                <h3 className="font-bold text-slate-800 text-[clamp(0.78rem,1.95dvh,1rem)] leading-tight">{tile.title}</h3>
+                                {tile.desc && <p className="text-[clamp(0.58rem,1.3dvh,0.74rem)] text-slate-500 font-medium leading-tight line-clamp-2 mt-0.5">{tile.desc}</p>}
                             </button>
                         ))}
                     </div>
@@ -14242,11 +14242,11 @@ export default function App() {
     <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode: () => setIsDarkMode(!isDarkMode) }}>
       <div className={isDarkMode ? 'dark' : ''}>
         <style>{darkThemeCSS}</style>
-        <div className="app-shell min-h-[100dvh] font-sans text-slate-800 flex flex-col relative selection:bg-indigo-100 transition-colors duration-300 bg-slate-50">
+        <div className={`app-shell font-sans text-slate-800 flex flex-col relative selection:bg-indigo-100 transition-colors duration-300 bg-slate-50 ${activeTab === 'home' ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'}`}>
           <PrintStyles />
 
-          <div className="app-content flex-1 relative pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))]">
-            <div className={activeTab === 'home' ? 'block' : 'hidden'}><HomeView onSelect={handleTabChange} onQuickJump={handleQuickJump} /></div>
+          <div className={`app-content flex-1 relative pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] ${activeTab === 'home' ? 'min-h-0 overflow-hidden' : ''}`}>
+            <div className={activeTab === 'home' ? 'h-full' : 'hidden'}><HomeView onSelect={handleTabChange} onQuickJump={handleQuickJump} /></div>
             <div className={activeTab === 'weight' ? 'block' : 'hidden'}><WeightModule onBack={() => handleTabChange('home')} /></div>
             <div className={activeTab === 'speed' ? 'block' : 'hidden'}><SpeedCalculator onBack={() => handleTabChange('home')} /></div>
             <div className={activeTab === 'age' ? 'block' : 'hidden'}><AgeCalculator onBack={() => handleTabChange('home')} /></div>
@@ -14269,7 +14269,7 @@ export default function App() {
             <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule onBack={() => handleTabChange('home')} deepLink={bkatDeepLink} /></div>
           </div>
           <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] pb-safe z-50 no-print transition-colors duration-300">
-            <div className="w-full max-w-lg mx-auto flex justify-evenly items-center p-2">
+            <div className="w-full max-w-lg h-[4.5rem] mx-auto flex justify-evenly items-center px-2">
               <button onClick={() => handleTabChange('home')} className={`w-20 flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-300 ${activeTab === 'home' ? 'text-indigo-600 bg-indigo-50 shadow-sm' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'}`}>
                 <Home className="w-6 h-6" />
                 <span className="text-[10px] font-bold uppercase tracking-widest mt-0.5">Home</span>
