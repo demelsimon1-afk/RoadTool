@@ -379,11 +379,11 @@ function renderLoginPage(hasError = false) {
     </form>
 
     <p class="contact-hint">
-      Das Passwort kann bei<br />
+      Das Passwort kann über<br />
       <a href="mailto:roadtool@web.de">roadtool@web.de</a> angefragt werden.
     </p>
   </div>
-  <div class="footer">Nur für autorisierte Nutzer</div>
+ 
 
   <script>
     function togglePw() {
