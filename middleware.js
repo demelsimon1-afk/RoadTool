@@ -354,7 +354,6 @@ function renderLoginPage(hasError = false) {
       </svg>
     </div>
     <h1>ROADTOOL</h1>
-    <p class="subtitle">Einsatz- &amp; Verkehrs-App</p>
 
     ${hasError ? '<div class="error">Passwort ist leider falsch.</div>' : ''}
 
@@ -381,7 +380,7 @@ function renderLoginPage(hasError = false) {
 
     <p class="contact-hint">
       Das Passwort kann bei<br />
-      <a href="mailto:simondemel@gmx.de">simondemel@gmx.de</a> angefragt werden.
+      <a href="mailto:roadtool@web.de">roadtool@web.de</a> angefragt werden.
     </p>
   </div>
   <div class="footer">Nur für autorisierte Nutzer</div>
