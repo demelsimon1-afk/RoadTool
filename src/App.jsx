@@ -11872,7 +11872,7 @@ function InfoView({ onBack }) {
                         </div>
                         <div>
                             <p className="font-bold text-slate-800 mb-1">Kontakt</p>
-                            <p>E-Mail: <a href="mailto:simondemel@gmx.de" className="text-indigo-600 hover:underline">simondemel@gmx.de</a></p>
+                            <p>E-Mail: <a href="mailto:roadtool@web.de" className="text-indigo-600 hover:underline">roadtool@web.de</a></p>
                         </div>
                     </div>
                  </div>
