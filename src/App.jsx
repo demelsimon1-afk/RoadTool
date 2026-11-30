@@ -50,6 +50,18 @@ const darkThemeCSS = `
   .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
   .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
   .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+
+  /* Responsive Mobile Display & Safe-Area Support (Notch / Home-Indicator) */
+  html, body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 `;
 
 // --- VERSTECKTE PROTOKOLL-CONTAINER (WERDEN DIREKT ALS PDF EXPORTIERT, NIE ANGEZEIGT) ---
@@ -4866,17 +4878,26 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
         )}
   
         {lashingType === 'nieder' ? (
-        <>
-           {/* AUFBAU CARD */}
-          <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 break-inside-avoid">
-               <div className="mb-2 text-xs font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1.5">
-                   <ShieldCheck className="w-3.5 h-3.5" /> Fahrzeugaufbau wählen
+        <div className="space-y-3">
+           {/* SCHRITT 1: AUFBAU CARD */}
+          <div className="bg-white p-3.5 rounded-2xl shadow-sm border-2 border-slate-200 break-inside-avoid">
+               <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                   <div className="flex items-center gap-2 text-indigo-700">
+                       <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">1</span>
+                       <ShieldCheck className="w-4 h-4 shrink-0" />
+                       <span className="text-xs sm:text-sm font-black uppercase tracking-wide">Fahrzeugaufbau</span>
+                   </div>
+                   {(bodyCert === 'L' || bodyCert === 'XL') && (
+                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+                         {bodyCert === 'L' ? 'Code L aktiv' : 'Code XL aktiv'}
+                     </span>
+                   )}
                </div>
                <div className="grid grid-cols-2 gap-2">
-                    <button onClick={() => setBodyCert('NONE')} className={`col-span-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-center transition-all ${bodyCert === 'NONE' ? 'bg-slate-700 text-white border-slate-700 shadow-md transform scale-[1.01]' : 'bg-white text-slate-600 border-slate-100 hover:border-indigo-200'}`}>
+                    <button onClick={() => setBodyCert('NONE')} className={`col-span-2 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-center transition-all ${bodyCert === 'NONE' ? 'bg-slate-700 text-white border-slate-700 shadow-md transform scale-[1.01]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-200'}`}>
                          <span>Kein geprüfter Aufbau</span>
                    </button>
-                   <button onClick={() => setBodyCert('L')} className={`col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-between text-center transition-all ${bodyCert === 'L' ? 'bg-indigo-600 text-white border-indigo-600 shadow-md transform scale-[1.01]' : 'bg-white text-slate-600 border-slate-100 hover:border-indigo-200'}`}>
+                   <button onClick={() => setBodyCert('L')} className={`col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-between text-center transition-all ${bodyCert === 'L' ? 'bg-indigo-600 text-white border-indigo-600 shadow-md transform scale-[1.01]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-200'}`}>
                        <div className="grid grid-cols-3 gap-1.5 items-start mb-1.5 w-full">
                          <div className="flex flex-col items-center">
                            <TautlinerSemiSvg codeLabel="CODE L" badgeColor={bodyCert === 'L' ? '#312e81' : '#4f46e5'} className={`w-full h-11 ${bodyCert === 'L' ? 'text-white' : 'text-indigo-700'}`} />
@@ -4896,7 +4917,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                    </button>
 
                    {bodyCert === 'L' && (
-                       <div className="col-span-2 bg-indigo-50/60 p-2.5 rounded-xl border border-indigo-200 animate-in fade-in slide-in-from-top-1 duration-200 space-y-2">
+                       <div className="col-span-2 bg-indigo-50 p-2.5 rounded-xl border-2 border-indigo-200 animate-in fade-in slide-in-from-top-1 duration-200 space-y-2">
                            {/* Auswahl: Planenauflieger vs. Hamburger Verdeck / Polensprinter */}
                            <div className="grid grid-cols-2 gap-2">
                                <button
@@ -4953,7 +4974,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                        </div>
                    )}
 
-                    <button onClick={() => setBodyCert('XL')} className={`col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-between text-center transition-all ${bodyCert === 'XL' ? 'bg-emerald-600 text-white border-emerald-600 shadow-md transform scale-[1.01]' : 'bg-white text-slate-600 border-slate-100 hover:border-emerald-200'}`}>
+                    <button onClick={() => setBodyCert('XL')} className={`col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm border-2 flex flex-col items-center justify-between text-center transition-all ${bodyCert === 'XL' ? 'bg-emerald-600 text-white border-emerald-600 shadow-md transform scale-[1.01]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-200'}`}>
                        <div className="grid grid-cols-2 gap-3 items-end mb-1.5 w-full max-w-[320px]">
                          <div className="flex flex-col items-center">
                            <TautlinerSemiSvg codeLabel="CODE XL" badgeColor={bodyCert === 'XL' ? '#065f46' : '#059669'} className={`w-full h-12 ${bodyCert === 'XL' ? 'text-white' : 'text-emerald-700'}`} />
@@ -4970,16 +4991,17 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                </div>
            </div>
   
-           {/* GEWICHTE CARD */}
-            <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 break-inside-avoid">
-               <div className="flex items-center justify-between mb-2">
-                 <div className="flex items-center gap-1.5 text-indigo-700">
-                   <Scale className="w-5 h-5" />
-                   <span className="text-sm font-black uppercase tracking-wide">Gewicht</span>
+           {/* SCHRITT 2: GEWICHTE CARD */}
+            <div className="bg-white p-3.5 rounded-2xl shadow-sm border-2 border-slate-200 break-inside-avoid space-y-2.5">
+               <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                 <div className="flex items-center gap-2 text-indigo-700">
+                   <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">2</span>
+                   <Scale className="w-4 h-4 shrink-0" />
+                   <span className="text-xs sm:text-sm font-black uppercase tracking-wide">Gewichte</span>
                  </div>
                  <button 
                    onClick={() => setShowWeightInfo(!showWeightInfo)} 
-                   className="text-indigo-500 hover:text-indigo-700 p-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 transition-colors flex items-center gap-1 text-[10px] font-bold"
+                   className="text-indigo-600 hover:text-indigo-800 px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 transition-colors flex items-center gap-1 text-[10px] font-bold shrink-0"
                    title="Hinweis zu den Fahrzeuggewichten"
                  >
                    <Info className="w-3.5 h-3.5" />
@@ -4987,17 +5009,50 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                  </button>
               </div>
               {showWeightInfo && (
-                <div className="mb-3 p-2.5 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-900 leading-relaxed animate-in fade-in slide-in-from-top-1">
+                <div className="p-2.5 bg-indigo-50 border border-indigo-200 rounded-xl text-xs text-indigo-900 leading-relaxed animate-in fade-in slide-in-from-top-1">
                   <strong>Wichtiger Hinweis:</strong> Tragen Sie hier das Leergewicht und die zulässige Gesamtmasse (zGM) genau des Fahrzeugteils ein, auf dem sich die Ladung tatsächlich befindet – also entweder vom <strong>LKW</strong>, vom <strong>Sattelauflieger</strong> oder vom <strong>Anhänger</strong> (nicht die Werte des gesamten Zuges!). Diese Daten sind entscheidend für die korrekte Berechnung der Aufbaubelastbarkeit (Code L / XL) und der Beschleunigungsbeiwerte.
                 </div>
               )}
-               <div className="grid grid-cols-2 gap-2 mb-2">
-                <InputWithIcon icon={Truck} label="Leergewicht (kg)" value={emptyWeight} onChange={(e) => setEmptyWeight(e.target.value)} placeholder="0" />
-                <InputWithIcon icon={ShieldCheck} label="Zul. Gesamt (kg)" value={allowedWeight} onChange={(e) => setAllowedWeight(e.target.value)} placeholder="0" />
-              </div>
-              <InputWithIcon icon={Box} label="Ladungsgewicht (kg)" value={loadWeight} onChange={(e) => setLoadWeight(e.target.value)} placeholder="0" />
 
-              <div className="mt-2.5 flex items-center gap-1.5">
+              {/* Eingerahmter Block: Fahrzeuggewichte */}
+              <div className={`p-2.5 rounded-xl border-2 transition-colors ${
+                (bodyCert === 'L' || bodyCert === 'XL') && (!emptyWeight || !allowedWeight)
+                  ? 'bg-amber-50 border-amber-300'
+                  : 'bg-slate-50 border-slate-200'
+              }`}>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Fahrzeugdaten (für c-Wert &amp; Nutzlast)</span>
+                  {(bodyCert === 'L' || bodyCert === 'XL') && (!emptyWeight || !allowedWeight) && (
+                    <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-200 text-amber-900">Für Code {bodyCert} nötig</span>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <InputWithIcon icon={Truck} label="Leergewicht (kg)" value={emptyWeight} onChange={(e) => setEmptyWeight(e.target.value)} placeholder="0" />
+                  <InputWithIcon icon={ShieldCheck} label="Zul. Gesamt (kg)" value={allowedWeight} onChange={(e) => setAllowedWeight(e.target.value)} placeholder="0" />
+                </div>
+              </div>
+
+              {/* Eingerahmter Block: Ladungsgewicht */}
+              <div className={`p-2.5 rounded-xl border-2 transition-colors ${
+                parseFloat(loadWeight) > 0
+                  ? 'bg-emerald-50 border-emerald-300'
+                  : 'bg-slate-50 border-slate-200'
+              }`}>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className={`text-[10px] font-black uppercase tracking-wider ${parseFloat(loadWeight) > 0 ? 'text-emerald-800' : 'text-slate-500'}`}>
+                    Ladung
+                  </span>
+                  {parseFloat(loadWeight) > 0 && (
+                    <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white flex items-center gap-1">
+                      <CheckCircle className="w-3 h-3" /> Ausgefüllt
+                    </span>
+                  )}
+                </div>
+                <InputWithIcon icon={Box} label="Ladungsgewicht (kg)" value={loadWeight} onChange={(e) => setLoadWeight(e.target.value)} placeholder="Gewicht eingeben..." />
+              </div>
+
+              {/* Eingerahmter Block: Kippgefahr */}
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setIsTippingHazard(!isTippingHazard)}
@@ -5024,7 +5079,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                   className={`p-2.5 rounded-xl border-2 transition-colors flex items-center justify-center shrink-0 ${
                     showTippingInfo
                       ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
-                      : 'bg-indigo-50 text-indigo-600 border-indigo-100 hover:bg-indigo-100'
+                      : 'bg-indigo-50 text-indigo-600 border-indigo-200 hover:bg-indigo-100'
                   }`}
                   title="Was bedeutet kippgefährdet?"
                 >
@@ -5033,7 +5088,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
               </div>
 
               {showTippingInfo && (
-                <div className="mt-2.5 p-3 bg-amber-50/80 border border-amber-200 rounded-xl text-xs text-slate-700 animate-in fade-in slide-in-from-top-1">
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-slate-700 animate-in fade-in slide-in-from-top-1">
                   <div className="font-black text-amber-900 uppercase tracking-wide mb-2 flex items-center gap-1.5">
                     <RotateCw className="w-3.5 h-3.5 text-amber-600" />
                     <span>Wann ist eine Ladung kippgefährdet?</span>
@@ -5059,87 +5114,120 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
               )}
            </div>
   
-           {/* SETTINGS CARD */}
-            <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 break-inside-avoid">
-              <div className="flex items-center gap-1.5 mb-2 text-indigo-700">
-                 <Settings className="w-5 h-5" />
-                  <span className="text-sm font-black uppercase tracking-wide">Parameter</span>
+           {/* SCHRITT 3: SETTINGS CARD */}
+            <div className="bg-white p-3.5 rounded-2xl shadow-sm border-2 border-slate-200 break-inside-avoid">
+              <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                <div className="flex items-center gap-2 text-indigo-700">
+                   <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">3</span>
+                   <Settings className="w-4 h-4 shrink-0" />
+                   <span className="text-xs sm:text-sm font-black uppercase tracking-wide">Zurr-Parameter</span>
+                </div>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-               <div className="relative col-span-2 sm:col-span-1">
-                    <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Reibbeiwert (µ)</label>
+
+              <div className="space-y-2.5">
+               {/* Rahmen 1: Reibbeiwert */}
+               <div className={`p-2.5 rounded-xl border-2 transition-colors ${
+                 selectedFrictionId === 'CUSTOM' && !(parseFloat(customFrictionVal) > 0)
+                   ? 'bg-amber-50 border-amber-300'
+                   : 'bg-slate-50 border-slate-200'
+               }`}>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="block text-xs font-bold text-slate-500 uppercase ml-0.5">Gleit-Reibbeiwert (µ)</label>
+                      <span className="text-[10px] font-mono font-bold text-indigo-600 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+                        {friction.toFixed(2).replace('.', ',')} µ
+                      </span>
+                    </div>
                    {selectedFrictionId === 'CUSTOM' ? (
-                     <div className="flex gap-1">
+                     <div className="flex gap-1.5">
                        <div className="relative w-full">
                            <input type="number" step="0.01" value={customFrictionVal} onChange={(e) => setCustomFrictionVal(e.target.value)} className="w-full bg-white border-2 border-indigo-500 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-0 font-medium text-slate-800" placeholder="z.B. 0.33" autoFocus />
                            <span className="absolute right-3 top-2.5 text-slate-400 font-bold pointer-events-none">µ</span>
                        </div>
-                        <button onClick={() => { setSelectedFrictionId('0.30_holz_mehrweg'); setFriction(0.3); }} className="bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-xl px-3 flex items-center justify-center transition-colors no-print" title="Zurück zur Liste"><X className="w-5 h-5" /></button>
+                        <button onClick={() => { setSelectedFrictionId('0.30_holz_mehrweg'); setFriction(0.3); }} className="bg-white border border-slate-200 hover:bg-slate-100 text-slate-500 rounded-xl px-3 flex items-center justify-center transition-colors no-print" title="Zurück zur Liste"><X className="w-5 h-5" /></button>
                      </div>
                     ) : (
-                     <select value={selectedFrictionId} onChange={(e) => setSelectedFrictionId(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none font-medium truncate pr-8">
+                     <select value={selectedFrictionId} onChange={(e) => setSelectedFrictionId(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none font-medium truncate pr-8 shadow-sm">
                        {FRICTION_OPTIONS.map((opt) => (<option key={opt.id} value={opt.id}>{opt.label}</option>))}
                        <option disabled>----------</option>
                        <option value="CUSTOM">Eigener Wert...</option>
                       </select>
                     )}
                </div>
-  
-               <div className="relative col-span-2 sm:col-span-1">
-                   <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Winkel a (°)</label>
-                   <div className="flex gap-1.5">
-                       <div className="relative w-full">
-                            <input type="number" min="0" max="90" value={angle} onChange={(e) => setAngle(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium" placeholder="90" />
-                            <span className="absolute right-3 top-2.5 text-slate-400 font-bold pointer-events-none">°</span>
-                       </div>
-                       <button onClick={() => { setActiveAngleField('alpha'); setIsMeasureModalOpen(true); }} className="bg-indigo-600 text-white rounded-xl px-3.5 flex items-center justify-center hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-200 no-print" title="Winkel messen"><SpiritLevelIcon className="w-5 h-5" /></button>
-                   </div>
-               </div>
-  
-               <div className="col-span-2 relative">
-                    <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Vorspannkraft STF (daN)</label>
-                    <select value={stf} onChange={(e) => setStf(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none font-medium">
-                       {[100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1300, 1400, 1500].map((val) => (<option key={val} value={val}>{val} daN</option>))}
-                   </select>
+
+               {/* Rahmen 2 & 3 nebeneinander auf größeren Displays: Winkel & STF */}
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                 {/* Rahmen 2: Winkel */}
+                 <div className={`p-2.5 rounded-xl border-2 transition-colors ${
+                   !(parseFloat(angle) > 0)
+                     ? 'bg-amber-50 border-amber-300'
+                     : 'bg-slate-50 border-slate-200'
+                 }`}>
+                     <div className="flex items-center justify-between mb-1">
+                       <label className="block text-xs font-bold text-slate-500 uppercase ml-0.5">Zurrwinkel α (°)</label>
+                       {!(parseFloat(angle) > 0) && (
+                         <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500 text-white">Fehlt</span>
+                       )}
+                     </div>
+                     <div className="flex gap-1.5">
+                         <div className="relative w-full">
+                              <input type="number" min="0" max="90" value={angle} onChange={(e) => setAngle(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium shadow-sm" placeholder="90" />
+                              <span className="absolute right-3 top-2.5 text-slate-400 font-bold pointer-events-none">°</span>
+                         </div>
+                         <button onClick={() => { setActiveAngleField('alpha'); setIsMeasureModalOpen(true); }} className="bg-indigo-600 text-white rounded-xl px-3.5 flex items-center justify-center hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-200 no-print" title="Winkel messen"><SpiritLevelIcon className="w-5 h-5" /></button>
+                     </div>
+                 </div>
+
+                 {/* Rahmen 3: Vorspannkraft STF */}
+                 <div className="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50">
+                      <label className="block text-xs font-bold text-slate-500 uppercase mb-1 ml-0.5">Vorspannkraft S<sub>TF</sub></label>
+                      <select value={stf} onChange={(e) => setStf(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none font-medium shadow-sm">
+                         {[100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000, 1100, 1200, 1300, 1400, 1500].map((val) => (<option key={val} value={val}>{val} daN</option>))}
+                     </select>
+                 </div>
                </div>
              </div>
            </div>
   
-           {/* FORMSCHLUSS CARD */}
-            <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 break-inside-avoid">
-               <div className="flex items-center gap-1.5 mb-2 text-indigo-700">
-                 <Box className="w-5 h-5" />
-                 <span className="text-sm font-black uppercase tracking-wide">Aufbau Belastbarkeit (daN)</span>
+           {/* SCHRITT 4: FORMSCHLUSS CARD */}
+            <div className="bg-white p-3.5 rounded-2xl shadow-sm border-2 border-slate-200 break-inside-avoid">
+               <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                 <div className="flex items-center gap-2 text-indigo-700">
+                   <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">4</span>
+                   <Box className="w-4 h-4 shrink-0" />
+                   <span className="text-xs sm:text-sm font-black uppercase tracking-wide">Formschluss (daN)</span>
+                 </div>
               </div>
                
                <div className="grid grid-cols-3 gap-2">
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-1 mb-1">
-                    <input type="checkbox" checked={fitFront} onChange={(e) => setFitFront(e.target.checked)} id="cb_front" className="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                    <label htmlFor="cb_front" className="text-xs font-bold text-slate-600 uppercase cursor-pointer select-none">Formschluss</label>
-                  </div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5">Stirnwand</label>
-                  <input type="number" inputMode="numeric" disabled={!fitFront} value={wallFront} onChange={(e) => setWallFront(e.target.value)} onBlur={(e) => handleBlur('front', e.target.value, setWallFront)} placeholder="0" className={`w-full border rounded px-1.5 py-2 text-sm text-center focus:outline-none focus:ring-2 transition-all ${fitFront ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+                <div className={`flex flex-col p-2 rounded-xl border-2 transition-all ${fitFront ? 'bg-indigo-50 border-indigo-300 shadow-sm' : 'bg-slate-50 border-slate-200'}`}>
+                  <label htmlFor="cb_front" className="flex items-center justify-between gap-1 mb-1.5 cursor-pointer select-none">
+                    <span className={`text-[11px] font-black uppercase ${fitFront ? 'text-indigo-800' : 'text-slate-600'}`}>Stirnwand</span>
+                    <input type="checkbox" checked={fitFront} onChange={(e) => setFitFront(e.target.checked)} id="cb_front" className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  </label>
+                  <input type="number" inputMode="numeric" disabled={!fitFront} value={wallFront} onChange={(e) => setWallFront(e.target.value)} onBlur={(e) => handleBlur('front', e.target.value, setWallFront)} placeholder="0" className={`w-full border rounded-lg px-1.5 py-2 text-sm font-bold text-center focus:outline-none focus:ring-2 transition-all ${fitFront ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+                  <span className={`text-[9px] font-bold text-center mt-1 uppercase ${fitFront ? 'text-indigo-600' : 'text-slate-400'}`}>{fitFront ? 'Aktiv (daN)' : 'Inaktiv'}</span>
                 </div>
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-1 mb-1">
-                    <input type="checkbox" checked={fitSide} onChange={(e) => setFitSide(e.target.checked)} id="cb_side" className="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                    <label htmlFor="cb_side" className="text-xs font-bold text-slate-600 uppercase cursor-pointer select-none">Formschluss</label>
-                  </div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5">Seite</label>
-                  <input type="number" inputMode="numeric" disabled={!fitSide} value={wallSide} onChange={(e) => setWallSide(e.target.value)} onBlur={(e) => handleBlur('side', e.target.value, setWallSide)} placeholder="0" className={`w-full border rounded px-1.5 py-2 text-sm text-center focus:outline-none focus:ring-2 transition-all ${fitSide ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+
+                <div className={`flex flex-col p-2 rounded-xl border-2 transition-all ${fitSide ? 'bg-indigo-50 border-indigo-300 shadow-sm' : 'bg-slate-50 border-slate-200'}`}>
+                  <label htmlFor="cb_side" className="flex items-center justify-between gap-1 mb-1.5 cursor-pointer select-none">
+                    <span className={`text-[11px] font-black uppercase ${fitSide ? 'text-indigo-800' : 'text-slate-600'}`}>Seite</span>
+                    <input type="checkbox" checked={fitSide} onChange={(e) => setFitSide(e.target.checked)} id="cb_side" className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  </label>
+                  <input type="number" inputMode="numeric" disabled={!fitSide} value={wallSide} onChange={(e) => setWallSide(e.target.value)} onBlur={(e) => handleBlur('side', e.target.value, setWallSide)} placeholder="0" className={`w-full border rounded-lg px-1.5 py-2 text-sm font-bold text-center focus:outline-none focus:ring-2 transition-all ${fitSide ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+                  <span className={`text-[9px] font-bold text-center mt-1 uppercase ${fitSide ? 'text-indigo-600' : 'text-slate-400'}`}>{fitSide ? 'Aktiv (daN)' : 'Inaktiv'}</span>
                 </div>
-                <div className="flex flex-col">
-                  <div className="flex items-center gap-1 mb-1">
-                    <input type="checkbox" checked={fitRear} onChange={(e) => setFitRear(e.target.checked)} id="cb_rear" className="w-3.5 h-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                     <label htmlFor="cb_rear" className="text-xs font-bold text-slate-600 uppercase cursor-pointer select-none">Formschluss</label>
-                  </div>
-                  <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5">Heck</label>
-                  <input type="number" inputMode="numeric" disabled={!fitRear} value={wallRear} onChange={(e) => setWallRear(e.target.value)} onBlur={(e) => handleBlur('rear', e.target.value, setWallRear)} placeholder="0" className={`w-full border rounded px-1.5 py-2 text-sm text-center focus:outline-none focus:ring-2 transition-all ${fitRear ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+
+                <div className={`flex flex-col p-2 rounded-xl border-2 transition-all ${fitRear ? 'bg-indigo-50 border-indigo-300 shadow-sm' : 'bg-slate-50 border-slate-200'}`}>
+                  <label htmlFor="cb_rear" className="flex items-center justify-between gap-1 mb-1.5 cursor-pointer select-none">
+                    <span className={`text-[11px] font-black uppercase ${fitRear ? 'text-indigo-800' : 'text-slate-600'}`}>Heck</span>
+                    <input type="checkbox" checked={fitRear} onChange={(e) => setFitRear(e.target.checked)} id="cb_rear" className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  </label>
+                  <input type="number" inputMode="numeric" disabled={!fitRear} value={wallRear} onChange={(e) => setWallRear(e.target.value)} onBlur={(e) => handleBlur('rear', e.target.value, setWallRear)} placeholder="0" className={`w-full border rounded-lg px-1.5 py-2 text-sm font-bold text-center focus:outline-none focus:ring-2 transition-all ${fitRear ? 'bg-white border-indigo-300 focus:ring-indigo-500 text-slate-800' : 'bg-slate-100 border-slate-200 text-slate-400'}`} />
+                  <span className={`text-[9px] font-bold text-center mt-1 uppercase ${fitRear ? 'text-indigo-600' : 'text-slate-400'}`}>{fitRear ? 'Aktiv (daN)' : 'Inaktiv'}</span>
                 </div>
               </div>
                
-               <div className="mt-2 flex gap-2 items-start text-xs text-slate-500 bg-slate-50 p-2 rounded-xl">
+               <div className="mt-2.5 flex gap-2 items-start text-xs text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200">
                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-indigo-400" />
                   <p>Formschluss gilt bis 5 cm Abstand (hinten max. 30 cm).</p>
               </div>
@@ -5282,7 +5370,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                </div>
             </div>
             )}
-        </>
+        </div>
         ) : lashingType === 'diagonal' ? (
             <>
                {/* HINWEIS FREISTEHENDE LADUNG */}
@@ -13403,9 +13491,9 @@ const HomeView = ({ onSelect, onQuickJump }) => {
     };
 
     return (
-        <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-            {/* --- KOMPAKTER HOME-HEADER INKL. INTEGRIERTEM UPDATE-SLIDER --- */}
-            <div className="bg-slate-800/95 backdrop-blur-md px-3 py-2 text-white sticky top-0 z-20 shadow-md border-b border-slate-700/70 no-print transition-colors duration-300">
+        <div className="w-full max-w-lg mx-auto bg-slate-50 min-h-[calc(100dvh-4.75rem-env(safe-area-inset-bottom,0px))] flex flex-col">
+            {/* --- HOME-HEADER INKL. INTEGRIERTEM UPDATE-SLIDER --- */}
+            <div className="bg-slate-800/95 backdrop-blur-md px-[clamp(0.875rem,3.5vw,1.25rem)] py-[clamp(0.625rem,1.6dvh,0.9rem)] pt-safe text-white sticky top-0 z-20 shadow-md border-b border-slate-700/70 no-print transition-colors duration-300 shrink-0">
                 <style>{`
                     @keyframes marquee {
                         0% { transform: translateX(0%); }
@@ -13419,26 +13507,25 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                     }
                 `}</style>
 
-                {/* Obere schmale Kopfzeile */}
-                <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                        <ShieldCheck className="w-4 h-4 shrink-0 text-indigo-400" />
-                        <h1 className="text-sm font-bold leading-none tracking-tight shrink-0">
-                            Home
+                {/* Obere Kopfzeile */}
+                <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="min-w-0">
+                        <h1 className="text-[clamp(1.05rem,4.5vw,1.25rem)] font-bold flex items-center gap-2 leading-tight tracking-tight">
+                            <ShieldCheck className="w-5 h-5 shrink-0 text-indigo-400" />
+                            <span>Home</span>
                         </h1>
-                        <span className="text-slate-600 text-xs select-none">·</span>
-                        <p className="text-slate-400 text-[10px] opacity-90 font-mono flex items-center gap-1 truncate">
-                            <Clock className="w-2.5 h-2.5 shrink-0" />
+                        <p className="text-slate-300 text-[clamp(0.7rem,2.8vw,0.8rem)] opacity-90 mt-0.5 font-mono flex items-center gap-1.5 truncate">
+                            <Clock className="w-3 h-3 shrink-0" />
                             <span className="truncate">{dateTime}</span>
                         </p>
                     </div>
-                    <HeaderLogo compact />
+                    <HeaderLogo />
                 </div>
 
-                {/* Integrierter kompakter Update-Slider direkt im Header */}
-                <div className="mt-1.5 bg-indigo-600/35 border border-indigo-400/30 rounded-lg px-1.5 py-0.5 flex items-center text-[11px] font-semibold text-indigo-50 overflow-hidden pause-marquee">
-                    <div className="bg-indigo-600 px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider shrink-0 z-10 shadow-sm mr-2 flex items-center gap-1">
-                        <AlertCircle className="w-2.5 h-2.5" /> Update
+                {/* Integrierter Update-Slider direkt im Header */}
+                <div className="mt-2 bg-indigo-600/35 border border-indigo-400/30 rounded-xl px-2 py-1 flex items-center text-[clamp(0.7rem,2.8vw,0.8rem)] font-semibold text-indigo-50 overflow-hidden pause-marquee">
+                    <div className="bg-indigo-600 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider shrink-0 z-10 shadow-sm mr-2.5 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3" /> Update
                     </div>
                     <div className="whitespace-nowrap overflow-hidden relative flex-1 flex">
                         <div className="animate-marquee flex shrink-0 gap-8 pr-8 cursor-default">
@@ -13453,41 +13540,41 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 </div>
             </div>
 
-            <div className="p-3 animate-in fade-in zoom-in-95 duration-300 pb-20 space-y-2.5">
+            <div className="flex-1 flex flex-col p-[clamp(0.75rem,3vw,1rem)] gap-[clamp(0.625rem,1.8dvh,1rem)] animate-in fade-in zoom-in-95 duration-300">
                 {/* GLOBALE SCHNELLSUCHE */}
-                <div className="bg-white p-1.5 rounded-xl shadow-sm border border-slate-200">
+                <div className="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 shrink-0">
                     <div className="relative">
-                        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                             type="text"
                             value={globalQuery}
                             onChange={(e) => setGlobalQuery(e.target.value)}
-                            placeholder="Schnellsuche (z. B. 01.01, Springmesser, E-Scooter, 122600)..."
-                            className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                            placeholder="Schnellsuche (z. B. 01.01, Springmesser, 122600)..."
+                            className="w-full pl-11 pr-10 py-[clamp(0.6rem,1.5dvh,0.85rem)] text-[clamp(0.85rem,3.5vw,0.95rem)] font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
                         />
                         {globalQuery && (
                             <button
                                 type="button"
                                 onClick={() => setGlobalQuery('')}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-500 transition-colors"
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-500 transition-colors"
                                 title="Suche leeren"
                             >
-                                <X className="w-3.5 h-3.5" />
+                                <X className="w-4 h-4" />
                             </button>
                         )}
                     </div>
                 </div>
 
                 {globalQuery.trim() ? (
-                    <div className="space-y-2 animate-in fade-in duration-150">
+                    <div className="space-y-2.5 animate-in fade-in duration-150 pb-4">
                         <div className="flex items-center justify-between px-1">
-                            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                            <span className="text-xs font-black uppercase tracking-wider text-slate-400">
                                 Schnellzugriff ({quickResults.length})
                             </span>
                             <button
                                 type="button"
                                 onClick={() => setGlobalQuery('')}
-                                className="text-[11px] font-bold text-indigo-600 hover:underline"
+                                className="text-xs font-bold text-indigo-600 hover:underline"
                             >
                                 Zurück zu Kacheln
                             </button>
@@ -13499,44 +13586,44 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                                     key={res.id}
                                     type="button"
                                     onClick={() => handleResultClick(res.action)}
-                                    className="w-full bg-white p-2.5 rounded-xl shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all active:scale-[0.99] flex items-center gap-3 text-left"
+                                    className="w-full bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all active:scale-[0.99] flex items-center gap-3.5 text-left"
                                 >
-                                    <div className={`p-2 rounded-xl ${res.iconBg} shrink-0`}>
-                                        <res.icon className={`w-5 h-5 ${res.iconColor}`} />
+                                    <div className={`p-2.5 rounded-xl ${res.iconBg} shrink-0`}>
+                                        <res.icon className={`w-6 h-6 ${res.iconColor}`} />
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-1.5 mb-0.5">
-                                            <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md shrink-0 ${res.badgeClass}`}>
+                                            <span className={`text-[10px] font-black uppercase px-1.5 py-0.5 rounded-md shrink-0 ${res.badgeClass}`}>
                                                 {res.group}
                                             </span>
-                                            <span className="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                                            <span className="font-bold text-slate-800 text-sm truncate">
                                                 {res.title}
                                             </span>
                                         </div>
-                                        <p className="text-[11px] text-slate-500 truncate">{res.subtitle}</p>
+                                        <p className="text-xs text-slate-500 truncate">{res.subtitle}</p>
                                     </div>
-                                    <ChevronRight className="w-4 h-4 text-slate-300 shrink-0" />
+                                    <ChevronRight className="w-5 h-5 text-slate-300 shrink-0" />
                                 </button>
                             ))
                         ) : (
-                            <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">
+                            <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">
                                 Keine Treffer für „{globalQuery}“ gefunden.
                             </div>
                         )}
                     </div>
                 ) : (
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="flex-1 grid grid-cols-2 grid-rows-4 gap-[clamp(0.625rem,2.4vw,1rem)]">
                         {tiles.map(tile => (
                             <button 
                                 key={tile.id} 
                                 onClick={() => onSelect(tile.id)} 
-                                className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group"
+                                className="h-full min-h-[clamp(100px,14.5dvh,175px)] bg-white p-[clamp(0.65rem,2.8vw,1.1rem)] rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group"
                             >
-                                <div className={`p-2.5 rounded-xl ${tile.bg} mb-2 shadow-inner group-hover:scale-110 transition-transform`}>
-                                    <tile.icon className={`w-6 h-6 ${tile.color}`} />
+                                <div className={`p-[clamp(0.65rem,2.4vw,1rem)] rounded-2xl ${tile.bg} mb-[clamp(0.35rem,1.2dvh,0.65rem)] shadow-inner group-hover:scale-110 transition-transform`}>
+                                    <tile.icon className={`w-[clamp(1.65rem,7vw,2.25rem)] h-[clamp(1.65rem,7vw,2.25rem)] ${tile.color}`} />
                                 </div>
-                                <h3 className="font-bold text-slate-800 text-[13px] mb-0.5 leading-tight">{tile.title}</h3>
-                                {tile.desc && <p className="text-[10px] text-slate-500 font-medium leading-tight">{tile.desc}</p>}
+                                <h3 className="font-bold text-slate-800 text-[clamp(0.85rem,3.6vw,1.02rem)] mb-0.5 leading-tight">{tile.title}</h3>
+                                {tile.desc && <p className="text-[clamp(0.65rem,2.6vw,0.75rem)] text-slate-500 font-medium leading-snug">{tile.desc}</p>}
                             </button>
                         ))}
                     </div>
@@ -14155,10 +14242,10 @@ export default function App() {
     <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode: () => setIsDarkMode(!isDarkMode) }}>
       <div className={isDarkMode ? 'dark' : ''}>
         <style>{darkThemeCSS}</style>
-        <div className="app-shell min-h-screen font-sans text-slate-800 flex flex-col relative selection:bg-indigo-100 transition-colors duration-300 bg-slate-50">
+        <div className="app-shell min-h-[100dvh] font-sans text-slate-800 flex flex-col relative selection:bg-indigo-100 transition-colors duration-300 bg-slate-50">
           <PrintStyles />
 
-          <div className="app-content flex-1 relative pb-24">
+          <div className="app-content flex-1 relative pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))]">
             <div className={activeTab === 'home' ? 'block' : 'hidden'}><HomeView onSelect={handleTabChange} onQuickJump={handleQuickJump} /></div>
             <div className={activeTab === 'weight' ? 'block' : 'hidden'}><WeightModule onBack={() => handleTabChange('home')} /></div>
             <div className={activeTab === 'speed' ? 'block' : 'hidden'}><SpeedCalculator onBack={() => handleTabChange('home')} /></div>
@@ -14182,7 +14269,7 @@ export default function App() {
             <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule onBack={() => handleTabChange('home')} deepLink={bkatDeepLink} /></div>
           </div>
           <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] pb-safe z-50 no-print transition-colors duration-300">
-            <div className="max-w-md mx-auto flex justify-evenly items-center p-2">
+            <div className="w-full max-w-lg mx-auto flex justify-evenly items-center p-2">
               <button onClick={() => handleTabChange('home')} className={`w-20 flex flex-col items-center gap-1 p-2 rounded-xl transition-all duration-300 ${activeTab === 'home' ? 'text-indigo-600 bg-indigo-50 shadow-sm' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'}`}>
                 <Home className="w-6 h-6" />
                 <span className="text-[10px] font-bold uppercase tracking-widest mt-0.5">Home</span>
