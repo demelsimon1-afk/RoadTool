@@ -1024,6 +1024,46 @@ const ConstructionConeIcon = ({ className }) => (
   </svg>
 );
 
+// Startbildschirm-Icon für den Bußgeldkatalog (Richterhammer mit Euro-Plakette)
+const BkatHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Richterhammer */}
+    <g transform="rotate(-40 11 11)">
+      <rect x="7" y="5.5" width="8.5" height="5.2" rx="1.2" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="6.4" y1="4.8" x2="6.4" y2="11.4" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+      <line x1="16.1" y1="4.8" x2="16.1" y2="11.4" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+      <rect x="10.1" y="10.7" width="2.3" height="11.5" rx="1.15" fill="currentColor" />
+    </g>
+    {/* Sockel */}
+    <rect x="2.8" y="21.5" width="11.2" height="2.8" rx="1.4" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.7" />
+    {/* Euro-Bußgeld-Plakette */}
+    <circle cx="21" cy="8.5" r="4.8" fill="currentColor" />
+    <path d="M22.7 7.0 A2.1 2.1 0 1 0 22.7 10.0" stroke="#ffffff" strokeWidth="1.45" strokeLinecap="round" />
+    <line x1="18.4" y1="7.9" x2="21.7" y2="7.9" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="18.4" y1="9.1" x2="21.3" y2="9.1" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
+// Startbildschirm-Icon für den Aufenthaltsrechner (Biometrischer Reisepass mit Globus & Prüf-Häkchen)
+const StayPassportIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Reisepass-Umschlag */}
+    <rect x="4" y="2.5" width="16.5" height="23" rx="2.8" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.9" />
+    {/* Pass-Rückenlinie */}
+    <line x1="7.2" y1="2.8" x2="7.2" y2="25.2" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.4" />
+    {/* Globus-Emblem */}
+    <circle cx="13.5" cy="11.3" r="4.2" stroke="currentColor" strokeWidth="1.5" />
+    <ellipse cx="13.5" cy="11.3" rx="2" ry="4.2" stroke="currentColor" strokeWidth="1.2" />
+    <line x1="9.4" y1="11.3" x2="17.6" y2="11.3" stroke="currentColor" strokeWidth="1.2" />
+    {/* Biometrisches Reisepass-Symbol */}
+    <rect x="10.8" y="18.4" width="5.4" height="3.2" rx="0.8" stroke="currentColor" strokeWidth="1.2" />
+    <circle cx="13.5" cy="20" r="0.85" fill="currentColor" />
+    {/* Visum- / Einreise-Prüfzeichen */}
+    <circle cx="20.8" cy="20.5" r="4.6" fill="currentColor" />
+    <path d="M18.8 20.5l1.35 1.35 2.75-2.85" stroke="#ffffff" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 const SpiritLevelIcon = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <rect x="2" y="8" width="20" height="8" rx="2" />
@@ -1671,7 +1711,7 @@ const TrafficSign = ({ value, selected, onClick }) => {
 const HeaderLogo = () => {
   const { isDarkMode, toggleDarkMode } = React.useContext(ThemeContext);
   return (
-    <div className="flex items-center gap-3 no-print">
+    <div className="flex items-center gap-3 shrink-0 no-print">
         <button 
             onClick={toggleDarkMode}
             className="p-1.5 rounded-full bg-white/20 hover:bg-white/30 transition-colors border border-white/10 shadow-sm"
@@ -1679,16 +1719,29 @@ const HeaderLogo = () => {
         >
             {isDarkMode ? <Sun className="w-4 h-4 text-yellow-300" /> : <Moon className="w-4 h-4 text-white" />}
         </button>
-        <span className="text-base font-black text-white/50 tracking-wider italic select-none border border-white/20 px-3 py-1 rounded-md backdrop-blur-sm">
+        <span className="text-base font-black text-white/85 bg-white/10 tracking-wider italic select-none border border-white/35 px-3 py-1 rounded-md backdrop-blur-sm shadow-sm">
             Demel
         </span>
     </div>
   );
 };
 
+// Einheitlicher Zurück-Button für die Kopfzeile aller Module
+const HeaderBackButton = ({ onClick, title = "Zurück" }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    title={title}
+    aria-label={title}
+    className="p-2 -ml-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition-all border border-white/15 flex items-center justify-center shrink-0 shadow-sm"
+  >
+    <ChevronLeft className="w-5 h-5 text-white" />
+  </button>
+);
+
 const AppVersionFooter = () => (
     <div className="text-center text-[10px] text-slate-300 font-mono py-2 select-none no-print">
-        Version 4.2
+        Version 4.3
     </div>
 );
 
@@ -2555,9 +2608,7 @@ const AngleMeasureModal = ({ isOpen, onClose, onApply, activeField }) => {
     );
 };
 
-
-
-function AgeCalculator() {
+function AgeCalculator({ onBack }) {
     const [birthDate, setBirthDate] = useState('');
     const [ageInfo, setAgeInfo] = useState(null);
     const dateTime = useDateTime();
@@ -2577,8 +2628,14 @@ function AgeCalculator() {
 
     return (
         <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-             <div className="bg-purple-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-purple-900/10 no-print">
-                <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><Calendar className="w-6 h-6 shrink-0" />Altersrechner</h1><p className="text-purple-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+             <div className="bg-purple-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-purple-900/10 no-print">
+                <div className="flex items-center gap-2 min-w-0">
+                    {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+                    <div className="min-w-0">
+                        <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Calendar className="w-5 h-5 shrink-0" /><span className="truncate">Altersrechner</span></h1>
+                        <p className="text-purple-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+                    </div>
+                </div>
                 <HeaderLogo />
             </div>
             <div className="p-2 space-y-2 mt-4 no-print">
@@ -2604,7 +2661,7 @@ function AgeCalculator() {
     );
 }
 
-function SpeedCalculator() {
+function SpeedCalculator({ onBack }) {
     const [mode, setMode] = useState('laser'); 
     const [location, setLocation] = useState('autobahn'); // NEU: 'igo' (Innerorts), 'ago' (Außerorts) oder 'autobahn' (Autobahn)
     const [vehicleType, setVehicleType] = useState('pkw'); 
@@ -2744,8 +2801,14 @@ function SpeedCalculator() {
 
     return (
         <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-            <div className="bg-amber-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-amber-900/10 no-print">
-                <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><Gauge className="w-6 h-6 shrink-0" />Geschwindigkeitsrechner</h1><p className="text-amber-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+            <div className="bg-amber-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-amber-900/10 no-print">
+                <div className="flex items-center gap-2 min-w-0">
+                    {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+                    <div className="min-w-0">
+                        <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Gauge className="w-5 h-5 shrink-0" /><span className="truncate">Geschwindigkeitsrechner</span></h1>
+                        <p className="text-amber-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+                    </div>
+                </div>
                 <HeaderLogo />
             </div>
 
@@ -2851,7 +2914,7 @@ function SpeedCalculator() {
     );
 }
 
-function WoodCalculator({ onSwitch }) {
+function WoodCalculator({ onSwitch, onBack }) {
   const [vehicleType, setVehicleType] = useState('semi'); 
   const [allowedWeight, setAllowedWeight] = useState('');
   const [emptyWeight, setEmptyWeight] = useState('');
@@ -3063,14 +3126,21 @@ function WoodCalculator({ onSwitch }) {
                 <tr><th>Festmeter</th><td>{solidVolume.toFixed(2)} m³</td></tr>
                 <tr><th>Berechnetes Holzgewicht</th><td><strong>{calculatedLoadWeight.toLocaleString()} kg</strong></td></tr>
                 <tr><th>Berechnetes Gesamtgewicht</th><td>{totalWeight.toLocaleString()} kg</td></tr>
-                <tr><th>Differenz zu zGM</th><td>{difference > 0 ? <span className="print-warning">+{difference.toLocaleString()} kg (Verdacht auf Überladung)</span> : `${difference.toLocaleString()} kg (OK)`}</td></tr>
+                {isOverloaded && (
+                <tr><th>Status</th><td className="print-warning"><strong>Verdacht auf Überladung (+{difference.toLocaleString()} kg)</strong></td></tr>
+                )}
             </tbody>
         </table>
       </div>
-      {/* END PRINT VIEW */}
 
-      <div className="bg-emerald-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-emerald-900/10 no-print">
-        <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><Trees className="w-6 h-6 shrink-0" />Holzgewichtsrechner</h1><p className="text-emerald-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+      <div className="bg-emerald-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-emerald-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Trees className="w-5 h-5 shrink-0" /><span className="truncate">Holzgewichtsrechner</span></h1>
+            <p className="text-emerald-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+          </div>
+        </div>
         <HeaderLogo />
       </div>
       <div className="p-2 space-y-2 no-print">
@@ -3422,7 +3492,7 @@ const FineDisplay = ({ result, isTrailer, isCombination }) => {
     );
 }
  
-function OverloadCalculator({ onSwitch }) {
+function OverloadCalculator({ onSwitch, onBack }) {
   const [mode, setMode] = useState('single'); 
   const [isCommercial, setIsCommercial] = useState(false);
   const [useCustomTolerance, setUseCustomTolerance] = useState(false); 
@@ -3638,10 +3708,15 @@ function OverloadCalculator({ onSwitch }) {
         </>
         )}
       </div>
-      {/* END PRINT VIEW */}
- 
-      <div className="bg-blue-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-blue-900/10 no-print">
-       <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><Scale className="w-6 h-6 shrink-0" />Überladungsrechner</h1><p className="text-blue-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+
+      <div className="bg-blue-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-blue-900/10 no-print">
+       <div className="flex items-center gap-2 min-w-0">
+         {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+         <div className="min-w-0">
+           <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Scale className="w-5 h-5 shrink-0" /><span className="truncate">Überladungsrechner</span></h1>
+           <p className="text-blue-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+         </div>
+       </div>
         {typeof HeaderLogo !== 'undefined' && <HeaderLogo />}
       </div>
       
@@ -3899,16 +3974,16 @@ function OverloadCalculator({ onSwitch }) {
 }
  
 // --- WEIGHT MODULE (COMBINED) ---
-function WeightModule() {
+function WeightModule({ onBack }) {
   const [subTab, setSubTab] = useState('overload');
   return subTab === 'overload' ? (
-      <OverloadCalculator onSwitch={() => setSubTab('wood')} />
+      <OverloadCalculator onSwitch={() => setSubTab('wood')} onBack={onBack} />
   ) : (
-      typeof WoodCalculator !== 'undefined' ? <WoodCalculator onSwitch={() => setSubTab('overload')} /> : <div>WoodCalculator nicht geladen</div>
+      typeof WoodCalculator !== 'undefined' ? <WoodCalculator onSwitch={() => setSubTab('overload')} onBack={onBack} /> : <div>WoodCalculator nicht geladen</div>
   );
 }
 // --- LASHING CALCULATOR ---
-function LashingCalculator({ onOpenKnowledge }) {
+function LashingCalculator({ onOpenKnowledge, onBack }) {
   const [lashingType, setLashingType] = useState('nieder'); // Toggle zwischen 'nieder', 'diagonal', 'pkw'
   
   const [allowedWeight, setAllowedWeight] = useState('');
@@ -4002,7 +4077,7 @@ function LashingCalculator({ onOpenKnowledge }) {
       }
   });
   
-  const [showFines, setShowFines] = useState(false);
+  const [showFines, setShowFines] = useState(true);
   const dateTime = useDateTime();
   
   const handleBlur = (type, val, setter) => {
@@ -4045,8 +4120,8 @@ function LashingCalculator({ onOpenKnowledge }) {
     if (bodyCert === 'XL') {
       return { 
         front: Math.round(payload * 0.50), 
-        side: Math.round(payload * 0.30), 
-        rear: Math.round(payload * 0.40) 
+        side: Math.round(payload * 0.40), 
+        rear: Math.round(payload * 0.30) 
       };
     }
     return { front: 0, side: 0, rear: 0 };
@@ -4086,17 +4161,13 @@ function LashingCalculator({ onOpenKnowledge }) {
     }
     
     let groups = [];
-    if (maxWeight > 0) {
-        if (maxWeight > 3500) {
-           groups.push({ title: 'LKW bzw. dessen Anhänger (> 3,5t)', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
-        } else {
-           if (bodyCert === 'L' || bodyCert === 'XL') {
-               groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
-           } else {
-               groups.push({ title: 'PKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122100', cost: '35 €', points: '' }, { role: 'Halter', code: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
-               groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
-           }
-        }
+    if (maxWeight > 3500) {
+        groups.push({ title: 'LKW bzw. dessen Anhänger (> 3,5t)', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+    } else if (lashingType === 'nieder' && (bodyCert === 'L' || bodyCert === 'XL')) {
+        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+    } else {
+        groups.push({ title: 'PKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122100', cost: '35 €', points: '' }, { role: 'Halter', code: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
     }
     setFineGroups(groups);
   
@@ -4115,8 +4186,8 @@ function LashingCalculator({ onOpenKnowledge }) {
         accFwd = 0.80; accSide = 0.50; accRear = 0.50;
     }
 
+    // Kippgefährdete Ladung (VDI 2700 Blatt 2): Faktor 1,2 gilt nur für Seiten und Heck, nach vorne bleibt c unverändert
     if (isTippingHazard) {
-        accFwd = Number((accFwd * 1.2).toFixed(3));
         accSide = Number((accSide * 1.2).toFixed(3));
         accRear = Number((accRear * 1.2).toFixed(3));
     }
@@ -4210,7 +4281,7 @@ function LashingCalculator({ onOpenKnowledge }) {
         { label: 'Hinten', mu: mu, c: accRear, angle: angle, hasFit: fitRear, force: fitRear ? wallRear : 0, safetyFactor: isSpecialFormula ? 1.0 : 1.1, result: nRear },
       ]
     });
-  }, [loadWeight, friction, stf, angle, angleBeta, allowedWeight, emptyWeight, fitFront, fitSide, fitRear, wallFront, wallSide, wallRear, bodyCert, isTippingHazard]);
+  }, [loadWeight, friction, stf, angle, angleBeta, allowedWeight, emptyWeight, fitFront, fitSide, fitRear, wallFront, wallSide, wallRear, bodyCert, isTippingHazard, lashingType]);
   
   const renderUnsecured = (directionLabel, numN, strapForceN, c, muVal, loadWeightStr) => {
       if (numN <= 0) return null; 
@@ -4270,7 +4341,7 @@ function LashingCalculator({ onOpenKnowledge }) {
       return 'Kein geprüfter Aufbau';
     }
     if (bodyCert === 'XL') {
-      return 'Code XL (Zertifizierter Aufbau nach DIN EN 12642 XL - Stirn: 50%, Seite: 30%, Heck: 40% der Nutzlast)';
+      return 'Code XL (Zertifizierter Aufbau nach DIN EN 12642 XL - Stirn: 50%, Seite: 40%, Heck: 30% der Nutzlast)';
     }
     if (bodyCert === 'L') {
       if (codeLType === 'planenauflieger') {
@@ -4326,7 +4397,7 @@ function LashingCalculator({ onOpenKnowledge }) {
                 <th>Rechnerische Nutzlast</th>
                 <td>{calculatedPayload > 0 ? `${calculatedPayload.toLocaleString('de-DE')} kg` : '-'}</td>
                 <th>Gewichtsklasse (c-Werte)</th>
-                <td>{lashingResult?.weightClassInfo || '-'}{isTippingHazard ? ' (Kippgefährdet)' : ''}</td>
+                <td>{lashingResult?.weightClassInfo || '-'}{isTippingHazard ? ' (Kippgefährdet: Seite/Heck × 1,2; Vorne unverändert)' : ''}</td>
               </tr>
               <tr>
                 <th>Ladungsgewicht (m)</th>
@@ -4371,7 +4442,7 @@ function LashingCalculator({ onOpenKnowledge }) {
                        ? `Planen-Transporter: ${[fitBordwand ? 'Ladebordwand (24%)' : '', fitPlane ? 'Planenaufbau (6%)' : ''].filter(Boolean).join(' + ')}`
                        : 'Planen-Transporter (Kein seitl. Formschluss)'
                    )}
-                   {bodyCert === 'XL' && 'Code XL (30% Nutzlast)'}
+                   {bodyCert === 'XL' && 'Code XL (40% Nutzlast)'}
                    {bodyCert === 'NONE' && 'Manuell / Kein Prüfnachweis'}
                  </td>
                </tr>
@@ -4379,7 +4450,7 @@ function LashingCalculator({ onOpenKnowledge }) {
                  <td><strong>Rückwand (Heck)</strong></td>
                  <td>{fitRear ? 'Ja (Aktiv)' : 'Nein'}</td>
                  <td><strong>{fitRear ? `${Number(wallRear || 0).toLocaleString('de-DE')} daN` : '0 daN'}</strong></td>
-                 <td>{bodyCert === 'L' ? 'Code L (25% Nutzlast, max. 3.100 daN)' : bodyCert === 'XL' ? 'Code XL (40% Nutzlast)' : 'Manuell / Kein Prüfnachweis'}</td>
+                 <td>{bodyCert === 'L' ? 'Code L (25% Nutzlast, max. 3.100 daN)' : bodyCert === 'XL' ? 'Code XL (30% Nutzlast)' : 'Manuell / Kein Prüfnachweis'}</td>
                </tr>
            </tbody>
         </table>
@@ -4696,18 +4767,20 @@ function LashingCalculator({ onOpenKnowledge }) {
           </div>
       </div>
       )}
-      {/* END PRINT VIEW */}
-  
-      <div className={`${lashingType === 'nieder' ? 'bg-indigo-600/95 shadow-indigo-900/10' : lashingType === 'diagonal' ? 'bg-cyan-600/95 shadow-cyan-900/10' : 'bg-rose-600/95 shadow-rose-900/10'} backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg no-print transition-colors duration-300`}>
-        <div>
-          <h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight">
-           {lashingType === 'nieder' ? <LashingStrapIcon className="w-5 h-5 shrink-0" /> : lashingType === 'diagonal' ? <DiagonalLashingIcon className="w-5 h-5 shrink-0" /> : <Car className="w-5 h-5 shrink-0" />}
-           LaSi-Rechner
-          </h1>
-          <p className={`${lashingType === 'nieder' ? 'text-indigo-100' : lashingType === 'diagonal' ? 'text-cyan-100' : 'text-rose-100'} text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-7 transition-colors duration-300`}>
-             <Clock className="w-3 h-3" />
-            {dateTime}
-          </p>
+
+      <div className={`${lashingType === 'nieder' ? 'bg-indigo-600/95 shadow-indigo-900/10' : lashingType === 'diagonal' ? 'bg-cyan-600/95 shadow-cyan-900/10' : 'bg-rose-600/95 shadow-rose-900/10'} backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg no-print transition-colors duration-300`}>
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate">
+             {lashingType === 'nieder' ? <LashingStrapIcon className="w-5 h-5 shrink-0" /> : lashingType === 'diagonal' ? <DiagonalLashingIcon className="w-5 h-5 shrink-0" /> : <Car className="w-5 h-5 shrink-0" />}
+             <span className="truncate">LaSi-Rechner</span>
+            </h1>
+            <p className={`${lashingType === 'nieder' ? 'text-indigo-100' : lashingType === 'diagonal' ? 'text-cyan-100' : 'text-rose-100'} text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 transition-colors duration-300`}>
+               <Clock className="w-3 h-3 shrink-0" />
+              {dateTime}
+            </p>
+          </div>
         </div>
         <HeaderLogo />
       </div>
@@ -4968,7 +5041,7 @@ function LashingCalculator({ onOpenKnowledge }) {
                   <div className="flex items-center gap-3 justify-between">
                     <div className="flex-1 leading-relaxed font-medium space-y-1.5">
                       <p>1. Wenn <strong>b größer c</strong> (Schwerpunkthöhe <em>b</em> größer als halbe Standbreite <em>c</em>), dann besteht <strong className="text-red-600">Kippgefahr</strong>.</p>
-                      <p>2. Somit müssen alle Beschleunigungswerte gemäß VDI 2700 erhöht werden (Faktor <strong>1,2</strong>).</p>
+                      <p>2. Gemäß VDI 2700 Blatt 2 werden die Beschleunigungswerte <strong>zu den Seiten und nach hinten</strong> mit dem Faktor <strong>1,2</strong> multipliziert. Der Beschleunigungswert <strong>nach vorne bleibt unverändert</strong>.</p>
                     </div>
                     <div className="flex-shrink-0 bg-white p-2 rounded-lg border border-amber-200 shadow-sm w-[95px]">
                       <svg viewBox="0 0 200 240" className="w-full h-auto mx-auto block">
@@ -5074,7 +5147,7 @@ function LashingCalculator({ onOpenKnowledge }) {
   
            {/* RESULTAT NIEDERZURREN */}
            {lashingResult !== null && (
-              <div className="space-y-3 pb-20 break-inside-avoid print-full-width">
+              <div className="space-y-3 pb-2 break-inside-avoid print-full-width">
                <div className="border-2 rounded-2xl p-4 mt-4 shadow-xl bg-white border-indigo-100 shadow-indigo-100">
                  
                  <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
@@ -5317,7 +5390,7 @@ function LashingCalculator({ onOpenKnowledge }) {
   
                {/* RESULTAT DIAGONALZURREN */}
                {lashingResult !== null && (
-                 <div className="space-y-3 pb-20 break-inside-avoid print-full-width">
+                 <div className="space-y-3 pb-2 break-inside-avoid print-full-width">
                    <div className="border-2 rounded-2xl p-4 mt-4 shadow-xl bg-white border-indigo-100 shadow-indigo-100">
                      <div className="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
                        <h3 className="text-sm font-black uppercase tracking-wider text-slate-400">Erforderliche Zugkraft (LC)</h3>
@@ -5369,7 +5442,7 @@ function LashingCalculator({ onOpenKnowledge }) {
                 )}
            </>
         ) : lashingType === 'pkw' ? (
-            <div className="animate-in fade-in duration-300 pb-20">
+            <div className="animate-in fade-in duration-300 pb-4">
                {/* OBERE EBENE */}
                <div className="mb-6">
                    <div className="flex items-center justify-between bg-slate-800 text-white p-3 rounded-xl mb-3 shadow-md">
@@ -5486,36 +5559,62 @@ function LashingCalculator({ onOpenKnowledge }) {
            </div>
         ) : null}
         
-        {/* STRAFTATBESTÄNDE - SICHTBAR FÜR BEIDE RECHNERARTEN */}
-        {lashingType !== 'pkw' && lashingResult !== null && fineGroups.length > 0 && (
-          <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col gap-3 shadow-sm mt-3 pb-20 break-inside-avoid print-full-width">
-            <button onClick={() => setShowFines(!showFines)} className="flex items-center justify-between w-full no-print">
-               <div className="flex items-center gap-2">
-                   <Gavel className="w-5 h-5 text-slate-400" />
-                   <h4 className="font-bold text-slate-600 text-xs uppercase">Mögliches Bußgeld (bei Verstoß)</h4>
-               </div>
-               {showFines ? <EyeOff className="w-4 h-4 text-slate-400"/> : <Eye className="w-4 h-4 text-slate-400"/>}
-           </button>
-            
-            <div className={showFines ? 'block' : 'hidden print-visible'}>
-               <div className="bg-white p-2 sm:p-3 rounded-xl border border-slate-200">
-                   {fineGroups.map((group, gIdx) => (
-                      <BkatRow 
-                           key={gIdx} 
-                           title={group.title} 
-                           fines={group.items.map(item => ({ 
-                                role: item.role, 
-                                tbnr: item.code,
-                                cost: item.cost, 
-                                points: item.points, 
-                                note: item.note
-                           }))} 
-                       />
-                   ))}
-              </div>
-           </div>
-          </div>
-        )}
+        {/* MÖGLICHES BUSSGELD - AUTOMATISCH SICHTBAR IN ALLEN LASI-REITERN */}
+        {(() => {
+          const displayedFineGroups =
+            lashingType === 'pkw'
+              ? (carsTop.length > 0 || carsBottom.length > 0
+                  ? [
+                      {
+                        title: 'LKW bzw. dessen Anhänger (> 3,5t)',
+                        items: [
+                          { role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' },
+                          { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                        ]
+                      },
+                      {
+                        title: 'PKW bzw. dessen Anhänger (≤ 3,5t)',
+                        items: [
+                          { role: 'Fahrer', code: '122100', cost: '35 €', points: '' },
+                          { role: 'Halter', code: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                        ]
+                      }
+                    ]
+                  : [])
+              : (lashingResult !== null ? fineGroups : []);
+
+          if (displayedFineGroups.length === 0) return null;
+
+          return (
+            <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col gap-3 shadow-sm mt-3 break-inside-avoid print-full-width">
+              <button onClick={() => setShowFines(!showFines)} className="flex items-center justify-between w-full no-print">
+                 <div className="flex items-center gap-2">
+                     <Gavel className="w-5 h-5 text-slate-400" />
+                     <h4 className="font-bold text-slate-600 text-xs uppercase">Mögliches Bußgeld (bei Verstoß)</h4>
+                 </div>
+                 {showFines ? <EyeOff className="w-4 h-4 text-slate-400"/> : <Eye className="w-4 h-4 text-slate-400"/>}
+             </button>
+              
+              <div className={showFines ? 'block' : 'hidden print-visible'}>
+                 <div className="bg-white p-2 sm:p-3 rounded-xl border border-slate-200">
+                     {displayedFineGroups.map((group, gIdx) => (
+                        <BkatRow 
+                             key={gIdx} 
+                             title={group.title} 
+                             fines={group.items.map(item => ({ 
+                                  role: item.role, 
+                                  tbnr: item.code,
+                                  cost: item.cost, 
+                                  points: item.points, 
+                                  note: item.note
+                             }))} 
+                         />
+                     ))}
+                </div>
+             </div>
+            </div>
+          );
+        })()}
         
         {/* Print-Button für alle Reiter */}
         {((lashingType === 'nieder' && lashingResult !== null) || (lashingType === 'diagonal' && lashingResult !== null) || (lashingType === 'pkw' && (carsTop.length > 0 || carsBottom.length > 0))) && (
@@ -5815,15 +5914,17 @@ const ESCOOTER_TUNING_MODELS = [
       besitz: {
         level: 'verboten',
         label: 'Grundsätzlich verboten (§ 2 Abs. 3)',
-        detail: 'Ausnahme nur, wenn die Klinge seitlich herausspringt, höchstens 8,5 cm lang und nicht zweiseitig geschliffen ist UND ein berechtigtes Interesse für einhändige Nutzung oder Berufsausübung besteht.'
+        detail: 'Ausnahme nur, wenn die Klinge seitlich herausspringt, höchstens 8,5 cm lang und nicht zweiseitig geschliffen ist UND ein berechtigtes Interesse für einhändige Nutzung oder Berufsausübung besteht.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz verbotener Waffe – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1). Bei Ausnahme (seitl. ≤ 8,5 cm): Nr. 1 (Erwerb/Besitz < 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
       },
       fuehren: {
         level: 'verboten',
         label: 'Verboten',
-        detail: 'Bei verbotenen Springmessern generell verboten (§ 2 Abs. 3). Bei erlaubter Ausnahme greift das Führverbot nach § 42a Abs. 1 Nr. 3 sowie §§ 42 Abs. 4a, 42b WaffG.'
-      },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4: bis 1 Jahr oder Geldstrafe). Einziehung nach § 54 Abs. 1.',
-      owi: 'Bei Vorliegen der Ausnahme (Nr. 1.4.1): § 53 Abs. 1 Nr. 21b (§ 42a), Nr. 21a (§ 42 Abs. 4a), Nr. 21c (§ 42b) oder Nr. 23 (Verbotszone) – bis 10.000 €.'
+        detail: 'Bei verbotenen Springmessern generell verboten (§ 2 Abs. 3). Bei erlaubter Ausnahme greift das Führverbot nach § 42a Abs. 1 Nr. 3 sowie §§ 42 Abs. 4a, 42b WaffG.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen verbotener Waffe – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1 – Führen einer Waffe).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 3 – einhändig feststellbare Klinge), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'fallmesser',
@@ -5833,10 +5934,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Messer, deren Klingen beim Lösen einer Sperrvorrichtung durch Schwerkraft oder Schleuderbewegung aus dem Griff hervorschnellen und festgestellt werden (Anl. 1 Abschn. 1 UA 2 Nr. 2.1.2).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang (Erwerb, Besitz, Überlassen, Verbringen) ist ohne Ausnahme verboten (nur BKA-Ausnahme nach § 40 Abs. 4 möglich).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat nach § 52 Abs. 3 Nr. 1 WaffG).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang (Erwerb, Besitz, Überlassen, Verbringen) ist ohne Ausnahme verboten (nur BKA-Ausnahme nach § 40 Abs. 4 möglich).',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Zuwiderhandlung gegen Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 3 – einhändig feststellbare Klinge), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'faustmesser',
@@ -5846,10 +5957,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Messer mit einem quer zur feststehenden oder feststellbaren Klinge verlaufenden Griff, die bestimmungsgemäß in der geschlossenen Faust geführt werden (Anl. 1 Abschn. 1 UA 2 Nr. 2.1.3).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahme nach § 40 Abs. 3 Satz 1 WaffG nur für Inhaber einer jagdrechtlichen Erlaubnis und Angehörige Leder oder Pelz verarbeitender Berufe zur Berufsausübung.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Nur im Rahmen der gesetzlichen Ausnahme nach § 40 Abs. 3 Satz 1 zulässig.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat; im Ausnahmefall §§ 42 Abs. 4a, 42b beachten).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahme nach § 40 Abs. 3 Satz 1 WaffG nur für Inhaber einer jagdrechtlichen Erlaubnis und Angehörige Leder oder Pelz verarbeitender Berufe zur Berufsausübung.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz ohne Ausnahme § 40 Abs. 3 – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Nur im Rahmen der gesetzlichen Ausnahme nach § 40 Abs. 3 Satz 1 zulässig.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen ohne Ausnahme § 40 Abs. 3); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5); bei Klinge > 12 cm zusätzlich Nr. 21b (§ 42a Abs. 1 Nr. 3) – bis 10.000 €.'
+      }
     },
     {
       id: 'butterfly',
@@ -5859,10 +5980,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Faltmesser mit zweigeteilten, schwenkbaren Griffen (Anl. 1 Abschn. 1 UA 2 Nr. 2.1.4).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Erwerb, Besitz, Überlassen, Verbringen und Handel sind verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Erwerb, Besitz, Überlassen, Verbringen und Handel sind verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 3 – einhändig feststellbare Klinge), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'einhandmesser',
@@ -5872,10 +6003,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'fuehrverbot',
       badge: 'Führverbot § 42a',
       definition: 'Klappmesser mit einhändig feststellbarer Klinge (unabhängig von der Klingenlänge), sofern keine Hieb- und Stoßwaffe nach § 1 Abs. 2 Nr. 2a.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei', detail: 'Erwerb und Besitz sind nach dem WaffG frei (keine Waffe i.S.d. § 1 Abs. 2, sofern nicht als Hieb-/Stoßwaffe eingestuft).' },
-      fuehren: { level: 'verboten', label: 'Führverbot (§ 42a Abs. 1 Nr. 3)', detail: 'Verboten, außer bei berechtigtem Interesse (§ 42a Abs. 2 Nr. 3, Abs. 3: Beruf, Brauchtum, Sport, allgemein anerkannter Zweck) oder Transport im verschlossenen Behältnis. Zusätzliche Verbote nach §§ 42 Abs. 4a, 42b.' },
-      straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
-      owi: '§ 53 Abs. 1 Nr. 21b (§ 42a), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – jeweils bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei',
+        detail: 'Erwerb und Besitz sind nach dem WaffG frei (keine Waffe i.S.d. § 1 Abs. 2, sofern nicht als Hieb-/Stoßwaffe eingestuft).',
+        straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
+        owi: 'Keine nach dem WaffG (Erwerb und Besitz sind frei).'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Führverbot (§ 42a Abs. 1 Nr. 3)',
+        detail: 'Verboten, außer bei berechtigtem Interesse (§ 42a Abs. 2 Nr. 3, Abs. 3: Beruf, Brauchtum, Sport, allgemein anerkannter Zweck) oder Transport im verschlossenen Behältnis. Zusätzliche Verbote nach §§ 42 Abs. 4a, 42b.',
+        straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 3), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – jeweils bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      }
     },
     {
       id: 'feststehend12',
@@ -5885,10 +6026,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'fuehrverbot',
       badge: 'Führverbot § 42a',
       definition: 'Messer mit feststehender Klinge über 12 cm Klingenlänge (z. B. lange Küchen-, Fahrten- oder Jagdmesser), sofern keine Hieb- und Stoßwaffe.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei', detail: 'Erwerb und Besitz sind nach dem WaffG frei.' },
-      fuehren: { level: 'verboten', label: 'Führverbot (§ 42a Abs. 1 Nr. 3)', detail: 'Verboten, außer bei berechtigtem Interesse (§ 42a Abs. 2 Nr. 3, Abs. 3) oder Transport im verschlossenen Behältnis. Zusätzliche Verbote nach §§ 42 Abs. 4a, 42b.' },
-      straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
-      owi: '§ 53 Abs. 1 Nr. 21b (§ 42a), Nr. 21a (§ 42 Abs. 4a), Nr. 21c (§ 42b), Nr. 23 (Verbotszone) – jeweils bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei',
+        detail: 'Erwerb und Besitz sind nach dem WaffG frei.',
+        straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
+        owi: 'Keine nach dem WaffG (Erwerb und Besitz sind frei).'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Führverbot (§ 42a Abs. 1 Nr. 3)',
+        detail: 'Verboten, außer bei berechtigtem Interesse (§ 42a Abs. 2 Nr. 3, Abs. 3) oder Transport im verschlossenen Behältnis. Zusätzliche Verbote nach §§ 42 Abs. 4a, 42b.',
+        straftat: 'Keine nach dem WaffG (sofern keine Hieb- und Stoßwaffe).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 3), Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – jeweils bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      }
     },
     {
       id: 'alltagsmesser',
@@ -5898,10 +6049,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei (Zonen beachten)',
       definition: 'Zweihändig zu öffnende Taschenmesser (auch feststellbar), nicht feststellbare Einhandmesser oder feststehende Messer bis 12 cm Klingenlänge (keine Waffe).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei', detail: 'Erwerb und Besitz sind frei.' },
-      fuehren: { level: 'frei', label: 'Grundsätzlich erlaubt (Ausnahme: Verbotsbereiche)', detail: 'Führen im Alltag erlaubt, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 4a), im öffentlichen Personenfernverkehr (§ 42b) und in Messerverbotszonen (§ 42 Abs. 5) – außer nicht zugriffsbereit (> 3 Handgriffe) oder gesetzliche Ausnahme.' },
-      straftat: 'Keine nach dem WaffG.',
-      owi: '§ 53 Abs. 1 Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei',
+        detail: 'Erwerb und Besitz sind frei.',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Grundsätzlich erlaubt (Ausnahme: Verbotsbereiche)',
+        detail: 'Führen im Alltag erlaubt, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 4a), im öffentlichen Personenfernverkehr (§ 42b) und in Messerverbotszonen (§ 42 Abs. 5) – außer nicht zugriffsbereit (> 3 Handgriffe) oder gesetzliche Ausnahme.',
+        straftat: 'Keine nach dem WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 21a (öff. Veranstaltung § 42 Abs. 4a), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Messerverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
 
     // ==================== 2. HIEB- & SCHLAGWAFFEN ====================
@@ -5913,10 +6074,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'fuehrverbot',
       badge: 'Frei ab 18 / § 42a',
       definition: 'Gegenstände, die ihrem Wesen nach dazu bestimmt sind, unter unmittelbarer Ausnutzung der Muskelkraft durch Hieb, Stoß, Stich, Schlag oder Wurf Verletzungen beizubringen (z. B. Dolche, Bajonette, Kampfmesser, Schwerter, Teleskopschlagstöcke, Tonfas).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb und Besitz sind für volljährige Personen ohne Erlaubnis zulässig.' },
-      fuehren: { level: 'verboten', label: 'Führverbot (§ 42a Abs. 1 Nr. 2)', detail: 'Führen verboten (Ausnahmen: berechtigtes Interesse nach § 42a Abs. 2 Nr. 3 / Abs. 3 oder Transport im verschlossenen Behältnis). Generelles Verbot bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5).' },
-      straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlichen Veranstaltungen nach § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe); § 52 Abs. 1 Nr. 3 (Vertrieb im Reisegewerbe/auf Märkten § 35 Abs. 3).',
-      owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige), Nr. 21b (Führen § 42a), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb und Besitz sind für volljährige Personen ohne Erlaubnis zulässig.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1); § 52 Abs. 1 Nr. 3 (Vertrieb im Reisegewerbe/auf Märkten § 35 Abs. 3).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige § 34 Abs. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Führverbot (§ 42a Abs. 1 Nr. 2)',
+        detail: 'Führen verboten (Ausnahmen: berechtigtes Interesse nach § 42a Abs. 2 Nr. 3 / Abs. 3 oder Transport im verschlossenen Behältnis). Generelles Verbot bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlichen Veranstaltungen § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 2), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      }
     },
     {
       id: 'getarnte_hieb',
@@ -5926,10 +6097,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Hieb- oder Stoßwaffen, die ihrer Form nach geeignet sind, einen anderen Gegenstand vorzutäuschen oder mit Gegenständen des täglichen Gebrauchs verkleidet sind (z. B. Stockdegen, Gürtelschnallenmesser, Schirmdegen).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 2 – Hieb-/Stoßwaffe), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5); bei Messerklinge zudem Nr. 21a (§ 42 Abs. 4a) – bis 10.000 €.'
+      }
     },
     {
       id: 'schlagring',
@@ -5939,10 +6120,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Verbotene Schlagwaffen nach Anlage 2 Abschnitt 1 Nr. 1.3.2 WaffG (auch Modelle aus Kunststoff oder mit Deko-/Gürtelschnallen-Optik, wenn als Schlagring einsetzbar).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang (Erwerb, Besitz, Überlassen, Verbringen) ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang (Erwerb, Besitz, Überlassen, Verbringen) ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 2 – Hieb-/Stoßwaffe), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'stahlrute',
@@ -5952,10 +6143,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Biegsame Schlagwaffen (z. B. aus Spiralfedern/Stahlgliedern mit beschwertem Kopf) zur Verstärkung der Schlagwucht (Anl. 2 Abschn. 1 Nr. 1.3.2).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 2 – Hieb-/Stoßwaffe), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'wurfstern',
@@ -5965,10 +6166,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Sternförmige Scheiben, die nach ihrer Beschaffenheit und Handhabung zum Wurf auf ein Ziel bestimmt und geeignet sind, die Gesundheit zu beschädigen.',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (§ 42a Abs. 1 Nr. 2 – Hieb-/Stoßwaffe), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'nunchaku',
@@ -5978,10 +6189,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Gegenstände, die nach ihrer Beschaffenheit und Handhabung dazu bestimmt sind, durch Drosseln die Gesundheit zu schädigen (Anl. 1 Abschn. 1 UA 2 Nr. 1.2.6; auch Soft-Nunchakus mit fester Verbindung).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'praezisionsschleuder',
@@ -5991,10 +6212,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Schleudern, die zur Erreichung einer höchstmöglichen Bewegungsenergie eine Armstütze oder vergleichbare Vorrichtung besitzen oder dafür eingerichtet sind – einschließlich einzelner Armstützen (Anl. 1 Abschn. 1 UA 2 Nr. 1.3).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Verboten sind die Schleudern sowie die Armstützen/Vorrichtungen selbst (einfache Schleudern ohne Armstütze fallen nicht unter das WaffG).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Das Führen ist ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung nach § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Verboten sind die Schleudern sowie die Armstützen/Vorrichtungen selbst (einfache Schleudern ohne Armstütze fallen nicht unter das WaffG).',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Das Führen ist ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
 
     // ==================== 3. VERBOTENE SCHUSSWAFFEN ====================
@@ -6006,11 +6237,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten (§ 52 Abs. 1)',
       definition: 'Waffen (§ 1 Abs. 2) aus der Kriegswaffenliste (außer halbautomatische tragbare Schusswaffen) nach Verlust der Kriegswaffeneigenschaft (solange Kriegswaffe: KrWaffKontrG nach § 57 WaffG).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Umgang mit Ausnahme der Unbrauchbarmachung verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 1 Nr. 1 WaffG (FS 6 Monate bis 5 Jahre; besonders schwerer Fall Abs. 5: 1–10 Jahre; Versuch strafbar Abs. 2; fahrlässig Abs. 4: bis 2 Jahre). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Umgang mit Ausnahme der Unbrauchbarmachung verboten.',
+        straftat: '§ 52 Abs. 1 Nr. 1 WaffG (FS 6 Mon. bis 5 J.; bes. schwer Abs. 5: 1–10 J.; Versuch Abs. 2; fahrlässig Abs. 4: bis 2 J.). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 1 Nr. 1 WaffG (Führen – FS 6 Mon. bis 5 J.); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 52 Abs. 1 Nr. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'vollautomat',
@@ -6020,11 +6267,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verbrechen (§ 51)',
       definition: 'Schusswaffen, bei denen durch einmalige Betätigung des Abzugs mehrere Schüsse aus demselben Lauf abgegeben werden können (auch leicht rückbaubare Halbautomaten; Anl. 1 UA 1 Nr. 2.2).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist streng verboten (sofern Kriegswaffe: vorrangig KrWaffKontrG).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN bei Patronenmunition: Freiheitsstrafe 1 bis 5 Jahre; besonders schwerer Fall Abs. 2: 1–10 Jahre; minder schwer Abs. 3; fahrlässig Abs. 4: bis 2 Jahre). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang des Verbrechenstatbestands).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist streng verboten (sofern Kriegswaffe: zusätzlich KrWaffKontrG prüfen).',
+        straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN bei Patronenmunition: FS 1–5 J.; bes. schwer Abs. 2: 1–10 J.; minder schwer Abs. 3; fahrlässig Abs. 4: bis 2 J.). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN – Führen); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 51 Abs. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'pumpgun',
@@ -6034,11 +6297,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verbrechen (§ 51)',
       definition: 'Vorderschaftrepetierflinten (Pumpguns), bei denen statt des Hinterschafts ein Kurzwaffengriff vorhanden ist ODER die Gesamtlänge < 95 cm ODER die Lauflänge < 45 cm beträgt.',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten (reguläre Vorderschaftrepetierflinten mit Hinterschaft, ≥ 95 cm Gesamt- und ≥ 45 cm Lauflänge sind WBK-pflichtig).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN bei Patronenmunition: Freiheitsstrafe 1 bis 5 Jahre; besonders schwerer Fall Abs. 2: 1–10 Jahre; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang des Verbrechenstatbestands).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten (reguläre Vorderschaftrepetierflinten mit Hinterschaft, ≥ 95 cm Gesamt- und ≥ 45 cm Lauflänge sind WBK-pflichtig).',
+        straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN bei Patronenmunition: FS 1–5 J.; bes. schwer Abs. 2: 1–10 J.; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 51 Abs. 1 WaffG (VERBRECHEN – Führen); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 51 Abs. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'getarnte_sw',
@@ -6048,11 +6327,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Schusswaffen, die ihrer Form nach geeignet sind, einen anderen Gegenstand vorzutäuschen oder mit Gegenständen des täglichen Gebrauchs verkleidet sind (z. B. Schießkugelschreiber, Stockgewehre, Koppelschloss- oder Taschenlampenpistolen).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 52 Abs. 3 Nr. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'wildererwaffe',
@@ -6062,11 +6357,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Schusswaffen, die über den für Jagd- und Sportzwecke allgemein üblichen Umfang hinaus zusammengeklappt, zusammengeschoben, verkürzt oder schnell zerlegt werden können.',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 52 Abs. 3 Nr. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'kurzwaffe_63',
@@ -6076,11 +6387,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Mehrschüssige Kurzwaffen mit Baujahr nach dem 01.01.1970 für Zentralfeuermunition in Kalibern unter 6,3 mm, sofern der Geschossantrieb nicht ausschließlich durch den Zündsatz erfolgt.',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 52 Abs. 3 Nr. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'halbautomat_mag',
@@ -6090,11 +6417,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Halbautomatische Zentralfeuerwaffen mit fest eingebautem Magazin über 20 Patronen bei Kurzwaffen (Nr. 1.2.6) bzw. über 10 Patronen bei Langwaffen (Nr. 1.2.7).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Umgang verboten (Altbesitz vor 13.06.2017 mit WBK nach § 58 Abs. 18 oder BKA-Ausnahme nach § 40 Abs. 4).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ohne Ausnahme nach § 40 Abs. 4 verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ohne Ausnahme verboten.' },
-      straftat: 'Bei unerlaubtem Besitz/Führen der Waffe ohne WBK/Waffenschein: § 52 Abs. 1 Nr. 2b (KW) bzw. § 52 Abs. 3 Nr. 2a (LW). Zudem Sicherstellung/Einziehung nach § 46 Abs. 3, 4 und 7 WaffG.',
-      owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen vollziehbare Anordnung nach § 46 Abs. 3 Satz 1) – bis 10.000 €.'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Umgang verboten (Altbesitz vor 13.06.2017 mit WBK nach § 58 Abs. 18 oder BKA-Ausnahme nach § 40 Abs. 4).',
+        straftat: 'Ohne WBK: § 52 Abs. 1 Nr. 2b (Kurzwaffe) bzw. § 52 Abs. 3 Nr. 2a (Langwaffe). Sicherstellung/Einziehung § 46 Abs. 3, 4, 7 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen Anordnung § 46 Abs. 3 S. 1), Nr. 8 (Fund-/Erb-Anzeige § 40 Abs. 5 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ohne Ausnahme nach § 40 Abs. 4 verboten.',
+        straftat: 'Ohne Waffenschein: § 52 Abs. 1 Nr. 2b (Kurzwaffe) bzw. § 52 Abs. 3 Nr. 2a (Langwaffe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5), Nr. 20 (Ausweispflicht § 38) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ohne Ausnahme verboten.',
+        straftat: 'Über etwaigen unerlaubten Besitz/Führen: § 52 Abs. 1 Nr. 2b / Abs. 3 Nr. 2a WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'verbotene_salut',
@@ -6104,11 +6447,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Nach Anlage 2 Abschnitt 1 verbotene Schusswaffen (z. B. Vollautomaten), die zu Salutwaffen nach Anlage 1 Abschnitt 1 UA 1 Nr. 1.5 umgebaut wurden.',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Umgang verboten (ohne BKA-Ausnahme nach § 40 Abs. 4; Altbesitzregelung § 58 Abs. 16).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: 'Sicherstellung/Einziehung nach § 46 Abs. 3, 4 und 7 WaffG; bei fehlender Erlaubnis für Salutwaffen zudem § 52 Abs. 3 Nr. 2a WaffG prüfen.',
-      owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen vollziehbare Anordnung nach § 46 Abs. 3 Satz 1) – bis 10.000 €.'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Umgang verboten (ohne BKA-Ausnahme nach § 40 Abs. 4; Altbesitzregelung § 58 Abs. 16).',
+        straftat: 'Bei fehlender Erlaubnis für Salutwaffen: § 52 Abs. 3 Nr. 2a WaffG. Sicherstellung/Einziehung nach § 46 Abs. 3, 4, 7 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen Anordnung § 46 Abs. 3 S. 1), Nr. 8 (Fund-/Erb-Anzeige § 40 Abs. 5 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Erlaubnis); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz/das Führen: § 52 Abs. 3 Nr. 2a WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
 
     // ==================== 4. ERLAUBNISPFLICHTIGE SCHUSSWAFFEN ====================
@@ -6120,11 +6479,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Waffenschein',
       definition: 'Selbstladende Kurzwaffen (Lauf + Verschluss ≤ 30 cm oder Gesamtlänge ≤ 60 cm), bei denen pro Abzugsbetätigung ein Schuss abgegeben wird (Anl. 1 UA 1 Nr. 2.2, 2.5).',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Erwerb und Besitz nur mit Waffenbesitzkarte (WBK) und Bedürfnis (§ 4, §§ 13 ff.).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Ausnahmen: nicht schuss- und nicht zugriffsbereiter Transport im verschlossenen Behältnis zu bedürfnisumfasstem Zweck (§ 12 Abs. 3 Nr. 2), befugte Jagdausübung (§ 13 Abs. 6).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei auf zugelassenen Schießstätten (§ 12 Abs. 4) sowie zur befugten Jagd (§ 13 Abs. 6).' },
-      straftat: '§ 52 Abs. 1 Nr. 2b WaffG (erhöhter Strafrahmen bei Patronenmunition: Freiheitsstrafe 6 Monate bis 5 Jahre; fahrlässig Abs. 4: bis 2 Jahre). § 52 Abs. 3 Nr. 9 (öff. Veranstaltung). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis), Nr. 20 (Ausweis-/WBK-Mitführpflicht § 38) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Erwerb und Besitz nur mit Waffenbesitzkarte (WBK) und Bedürfnis (§ 4, §§ 13 ff.).',
+        straftat: '§ 52 Abs. 1 Nr. 2b WaffG (bei Patronenmunition: FS 6 Mon.–5 J.; fahrlässig Abs. 4: bis 2 J.); § 52 Abs. 3 Nr. 7 (Überlassen an Nichtberechtigte), Nr. 7a (Aufbewahrung § 36). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 7 (Erb-WBK-Frist § 20 Abs. 1), Nr. 8 (Anzeigepflichten §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Ausnahmen: nicht schuss- und nicht zugriffsbereiter Transport im verschlossenen Behältnis zu bedürfnisumfasstem Zweck (§ 12 Abs. 3 Nr. 2), befugte Jagdausübung (§ 13 Abs. 6).',
+        straftat: '§ 52 Abs. 1 Nr. 2b WaffG (Führen ohne Waffenschein – FS 6 Mon.–5 J.; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweis-/WBK-/WS-Mitführpflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei auf zugelassenen Schießstätten (§ 12 Abs. 4) sowie zur befugten Jagd (§ 13 Abs. 6).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (zugrunde liegenden Besitz/Führen nach § 52 Abs. 1 Nr. 2b prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis), Nr. 20 (Schießerlaubnis nicht mitgeführt § 38) – bis 10.000 €.'
+      }
     },
     {
       id: 'revolver_langwaffe',
@@ -6134,11 +6509,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Waffenschein',
       definition: 'Double-Action-/Single-Action-Revolver (keine Halbautomaten nach Anl. 1 UA 1 Nr. 2.2), Repetierwaffen, Einzellader sowie erlaubte halbautomatische Langwaffen.',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Erwerb und Besitz nur mit WBK (Jäger dürfen Langwaffen auf Jahresjagdschein erwerben und müssen binnen 2 Wochen WBK beantragen, § 13 Abs. 3).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Ausnahmen: Transport nicht schuss-/zugriffsbereit zu bedürfnisumfasstem Zweck (§ 12 Abs. 3 Nr. 2), befugte Jagdausübung (§ 13 Abs. 6), Sportwettkämpfe (§ 12 Abs. 3 Nr. 3).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei auf Schießstätten (§ 12 Abs. 4) und zur befugten Jagd (§ 13 Abs. 6).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). § 52 Abs. 3 Nr. 9 (öff. Veranstaltung). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis), Nr. 7 (WBK-Frist § 13 Abs. 3), Nr. 20 (Ausweispflicht § 38) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Erwerb und Besitz nur mit WBK (Jäger dürfen Langwaffen auf Jahresjagdschein erwerben und müssen binnen 2 Wochen WBK beantragen, § 13 Abs. 3).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); § 52 Abs. 3 Nr. 7 (Überlassen), Nr. 7a (Aufbewahrung § 36). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 7 (WBK-Frist § 13 Abs. 3 / § 20 Abs. 1), Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Ausnahmen: Transport nicht schuss-/zugriffsbereit zu bedürfnisumfasstem Zweck (§ 12 Abs. 3 Nr. 2), befugte Jagdausübung (§ 13 Abs. 6), Sportwettkämpfe (§ 12 Abs. 3 Nr. 3).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweis-/WBK-/WS-/Jagdschein-Mitführpflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei auf Schießstätten (§ 12 Abs. 4) und zur befugten Jagd (§ 13 Abs. 6).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (zugrunde liegenden Besitz/Führen nach § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis), Nr. 20 (Schießerlaubnis nicht mitgeführt § 38) – bis 10.000 €.'
+      }
     },
     {
       id: 'feuerwaffe_75j',
@@ -6148,11 +6539,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK (ohne Bedürfnis)',
       definition: 'Feuerwaffen (Antrieb durch heiße Gase, z. B. Kal. 4 mm M20 / 4 mm Randzünder), deren Geschossen max. 7,5 Joule erteilt werden und die das F-im-Fünfeck tragen.',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (ohne Bedürfnisnachweis)', detail: 'Erleichterte Erlaubnis nach Anl. 2 Abschn. 2 UA 3 Nr. 1.1: Bedürfnis (§ 4 Abs. 1 Nr. 4) entfällt, aber Alter, Zuverlässigkeit, Eignung und Sachkunde sind erforderlich.' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Ausnahme: Transport nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei auf Schießstätten sowie im befriedeten Besitztum, sofern Geschosse das Grundstück nicht verlassen können (§ 12 Abs. 4 Nr. 1a).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb, Besitz oder Führen ohne Erlaubnis – FS bis 3 J. oder Geldstrafe).',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen außerhalb der Ausnahmen), Nr. 20 (Ausweispflicht § 38) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (ohne Bedürfnisnachweis)',
+        detail: 'Erleichterte Erlaubnis nach Anl. 2 Abschn. 2 UA 3 Nr. 1.1: Bedürfnis (§ 4 Abs. 1 Nr. 4) entfällt, aber Alter, Zuverlässigkeit, Eignung und Sachkunde sind erforderlich.',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); § 52 Abs. 3 Nr. 7a (Aufbewahrung). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Ausnahme: Transport nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei auf Schießstätten sowie im befriedeten Besitztum, sofern Geschosse das Grundstück nicht verlassen können (§ 12 Abs. 4 Nr. 1a).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen außerhalb der Ausnahmen des § 12 Abs. 4) – bis 10.000 €.'
+      }
     },
     {
       id: 'druckluft_erlaubnis',
@@ -6162,11 +6569,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Waffenschein',
       definition: 'Druckluft-, Federdruck- und Kaltgaswaffen mit > 7,5 Joule, ohne F-Zeichen (ohne Altbestand vor 1970 / DDR vor 02.04.1991) ODER mehrschüssig für Geschosse über 30 mm Länge (Nr. 1.1a).',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Erlaubnispflichtig wie scharfe Schusswaffen (vollständige Voraussetzungen des § 4 WaffG).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Ausnahme: Transport nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei nur auf zugelassenen Schießstätten (§ 12 Abs. 4).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis), Nr. 20 (Ausweispflicht) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Erlaubnispflichtig wie scharfe Schusswaffen (vollständige Voraussetzungen des § 4 WaffG).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); § 52 Abs. 3 Nr. 7a (Aufbewahrung). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Ausnahme: Transport nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei nur auf zugelassenen Schießstätten (§ 12 Abs. 4).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'pfeilabschuss',
@@ -6176,11 +6599,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Waffenschein',
       definition: 'Den Schusswaffen gleichgestellte tragbare Gegenstände (keine Armbrüste), die feste Körper (Pfeile) gezielt verschießen, wobei die Antriebsenergie gespeichert/gehalten werden kann (z. B. Pressluft-Pfeilabschussgeräte).',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Nicht von der Erlaubnispflicht freigestellt (anders als Armbrüste!). Erwerb und Besitz erfordern eine WBK.' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Transport nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei nur auf Schießstätten (§ 12 Abs. 4).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis), Nr. 20 (Ausweispflicht) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Nicht von der Erlaubnispflicht freigestellt (anders als Armbrüste!). Erwerb und Besitz erfordern eine WBK.',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Transport nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei nur auf Schießstätten (§ 12 Abs. 4).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'salutwaffe',
@@ -6190,11 +6629,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK (§ 39b)',
       definition: 'Dauerhaft für Kartuschenmunition abgeänderte Langwaffen (mit Prüfzeichen nach BeschV), sofern Ursprungswaffe nicht nach Anlage 2 Abschn. 1 verboten war.',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 39b WaffG)', detail: 'Bedürfnis insbesondere für Theater, Film/TV, Kultur oder Brauchtum (§ 39b Abs. 1). Kein Sachkundenachweis erforderlich (§ 39b Abs. 2).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Ausnahmen für Theateraufführungen (§ 42 Abs. 4 Nr. 1), Brauchtumsschützen (§ 16 Abs. 2, 4) und Transport (§ 12 Abs. 3 Nr. 2).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei im befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (§ 12 Abs. 4 Nr. 1b) oder bei Theateraufführungen (§ 12 Abs. 4 Nr. 3a).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen), Nr. 20 (Ausweispflicht) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 39b WaffG)',
+        detail: 'Bedürfnis insbesondere für Theater, Film/TV, Kultur oder Brauchtum (§ 39b Abs. 1). Kein Sachkundenachweis erforderlich (§ 39b Abs. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV für freie Waffen nach § 39b Abs. 3) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Ausnahmen für Theateraufführungen (§ 42 Abs. 4 Nr. 1), Brauchtumsschützen (§ 16 Abs. 2, 4) und Transport (§ 12 Abs. 3 Nr. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei im befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (§ 12 Abs. 4 Nr. 1b) oder bei Theateraufführungen (§ 12 Abs. 4 Nr. 3a).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'wesentliche_teile',
@@ -6204,10 +6659,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'Wie Hauptwaffe',
       definition: 'Lauf/Gaslauf, Verschluss, Patronen-/Kartuschenlager, Gehäuse/Griffstück (Ober- & Unterteil), Verbrennungskammer, vorgearbeitete Teile sowie Schalldämpfer stehen der jeweiligen Schusswaffe gleich.',
-      besitz: { level: 'erlaubnis', label: 'Erlaubnispflicht wie zugehörige Waffe', detail: 'Für erlaubnispflichtige Waffen ist WBK erforderlich. Ausnahmen für WBK-Inhaber: Wechselsysteme gleichen/kleineren Kalibers & Einsteckläufe (Anl. 2 Abschn. 2 UA 2 Nr. 2, 2a; Anzeige § 37a). Jäger: Schalldämpfer für Zentralfeuer-Langwaffen (§ 13 Abs. 9).' },
-      fuehren: { level: 'erlaubnis', label: 'Wie zugehörige Waffe', detail: 'Ausnahme nach § 12 Abs. 3 Nr. 6 bei vorübergehender Aufbewahrung außerhalb der Wohnung (Entnahme eines wesentlichen Teils, sofern nicht schussfähig zusammenfügbar).' },
-      straftat: 'Wie Hauptwaffe: § 51 Abs. 1 (Teile verbotener Vollautomaten/Pumpguns), § 52 Abs. 1 Nr. 2b (Teile halbautomatischer Kurzwaffen), § 52 Abs. 3 Nr. 1 oder Nr. 2a.',
-      owi: '§ 53 Abs. 1 Nr. 8 (fehlende Anzeige nach § 37a) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'Erlaubnispflicht wie zugehörige Waffe',
+        detail: 'Für erlaubnispflichtige Waffen ist WBK erforderlich. Ausnahmen für WBK-Inhaber: Wechselsysteme gleichen/kleineren Kalibers & Einsteckläufe (Anl. 2 Abschn. 2 UA 2 Nr. 2, 2a; Anzeige § 37a). Jäger: Schalldämpfer für Zentralfeuer-Langwaffen (§ 13 Abs. 9).',
+        straftat: 'Wie Hauptwaffe: § 51 Abs. 1 (Teile von Vollautomaten/Pumpguns), § 52 Abs. 1 Nr. 2b (Teile von HA-Kurzwaffen), § 52 Abs. 3 Nr. 1 (sonst. verbotene) oder § 52 Abs. 3 Nr. 2a (erlaubnispflichtige).',
+        owi: '§ 53 Abs. 1 Nr. 8 (fehlende Anzeige § 37a bei Erwerb/Austausch), Nr. 19 (WBK-Vorlage § 37g) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Wie zugehörige Waffe',
+        detail: 'Ausnahme nach § 12 Abs. 3 Nr. 6 bei vorübergehender Aufbewahrung außerhalb der Wohnung (Entnahme eines wesentlichen Teils, sofern nicht schussfähig zusammenfügbar).',
+        straftat: 'Wie Hauptwaffe (§ 51 Abs. 1 / § 52 Abs. 1 Nr. 2b / § 52 Abs. 3 Nr. 1 oder Nr. 2a); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'srs_ohne_ptb',
@@ -6217,11 +6682,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Großer WS',
       definition: 'Schreckschuss-, Reizstoff- und Signalwaffen, die weder das deutsche PTB-Zulassungszeichen noch eine notifizierte EU-Konformität nach RL (EU) 2019/69 besitzen.',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Ohne Prüfzeichen entfällt die Erlaubnisfreiheit nach Anl. 2 Abschn. 2 UA 2 Nr. 1.3 vollständig.' },
-      fuehren: { level: 'erlaubnis', label: 'Großer Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Der Kleine Waffenschein gilt hier NICHT!' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Nur mit Schießerlaubnis oder auf Schießstätten (§ 12 Abs. 4).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Ohne Prüfzeichen entfällt die Erlaubnisfreiheit nach Anl. 2 Abschn. 2 UA 2 Nr. 1.3 vollständig.',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Großer Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Der Kleine Waffenschein gilt hier NICHT!',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Großen Waffenschein – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Nur mit Schießerlaubnis oder auf Schießstätten (§ 12 Abs. 4).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'schussgeraet_ohne_ptb',
@@ -6231,11 +6712,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'WBK / Waffenschein',
       definition: 'Tragbare Befestigungsgeräte mit Treibladung, Bolzensetz- oder Schlachtgeräte ohne Bauartzulassung (§ 7 BeschG / PTB) und ohne EG-Maschinenrichtlinien-Nachweis.',
-      besitz: { level: 'erlaubnis', label: 'WBK erforderlich (§ 10 Abs. 1)', detail: 'Den Schusswaffen gleichgestellt und erlaubnispflichtig (mit PTB-/EG-Nachweis vom WaffG ausgenommen).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Führen außerhalb befriedeten Besitztums nur mit Erlaubnis.' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Ausnahme nur im Rahmen § 12 Abs. 4.' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4).',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'WBK erforderlich (§ 10 Abs. 1)',
+        detail: 'Den Schusswaffen gleichgestellt und erlaubnispflichtig (mit PTB-/EG-Nachweis vom WaffG ausgenommen).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Erwerb/Besitz ohne WBK – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4).',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflicht §§ 37a–37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Führen außerhalb befriedeten Besitztums nur mit Erlaubnis.',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Ausnahme nur im Rahmen § 12 Abs. 4.',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Besitz-/Führ-Straftat § 52 Abs. 3 Nr. 2a prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
 
     // ==================== 5. FREIE SCHUSSWAFFEN & SONSTIGE ====================
@@ -6247,11 +6744,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'Frei ab 18 / KWS',
       definition: 'Schreckschuss-, Reizstoff- und Signalwaffen mit PTB-Zeichen im Kreis oder notifizierter EU-Zulassung nach RL (EU) 2019/69 (Anl. 1 UA 1 Nr. 2.6–2.8).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz sowie Verbringen/Mitnahme nach DE sind ab 18 Jahren erlaubnisfrei.' },
-      fuehren: { level: 'erlaubnis', label: 'Kleiner Waffenschein (KWS) erforderlich', detail: 'Führen nur mit KWS (§ 10 Abs. 4 Satz 4) + Personalausweis/Pass (§ 38). Transport ohne KWS nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2). VERBOTEN bei öff. Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5 – KWS ist dort keine Ausnahme!).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Ohne Erlaubnis zulässig nur im eigenen befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (§ 12 Abs. 4 Nr. 1b), auf Schießstätten, zur Vogelabwehr in der Landwirtschaft, im Theater oder als Startzeichen (§ 12 Abs. 4 Nr. 3–5) sowie bei Notwehr.' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Kleinen Waffenschein! FS bis 3 J. oder Geldstrafe); § 52 Abs. 3 Nr. 9 (Führen bei öff. Veranstaltung § 42 Abs. 1). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 3 (Schießen ohne Erlaubnis), Nr. 20 (KWS/Ausweis nicht mitgeführt), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz sowie Verbringen/Mitnahme nach DE sind ab 18 Jahren erlaubnisfrei.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige § 34 Abs. 1), Nr. 23 (unsichere Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Kleiner Waffenschein (KWS) erforderlich',
+        detail: 'Führen nur mit KWS (§ 10 Abs. 4 Satz 4) + Personalausweis/Pass (§ 38). Transport ohne KWS nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2). VERBOTEN bei öff. Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5 – KWS ist dort keine Ausnahme!).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Kleinen Waffenschein – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 20 (KWS/Ausweis nicht mitgeführt § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Ohne Erlaubnis zulässig nur im eigenen befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (§ 12 Abs. 4 Nr. 1b), auf Schießstätten, zur Vogelabwehr in der Landwirtschaft, im Theater oder als Startzeichen (§ 12 Abs. 4 Nr. 3–5) sowie bei Notwehr.',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (bei gleichzeitigem Führen ohne KWS: § 52 Abs. 3 Nr. 2a).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis außerhalb der Ausnahmen des § 12 Abs. 4) – bis 10.000 €.'
+      }
     },
     {
       id: 'druckluft_frei',
@@ -6261,11 +6774,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'Frei ab 18 / Führen WS',
       definition: 'Druckluft-, Federdruck- und Kaltgaswaffen (inkl. Paintball/Softair > 0,5 J bis 7,5 J) mit F-im-Fünfeck (nicht mehrschüssig > 30 mm Geschosslänge) sowie Altbestand vor 01.01.1970 (DDR: vor 02.04.1991).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz und Verbringen sind ab 18 Jahren erlaubnisfrei.' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Kein Führen ohne Waffenschein (auch nicht mit KWS!). Transport nur nicht schuss- und nicht zugriffsbereit im verschlossenen Behältnis (§ 12 Abs. 3 Nr. 2). Häufig zudem Anscheinswaffe (§ 42a).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)', detail: 'Erlaubnisfrei auf Schießstätten oder im befriedeten Besitztum, sofern Geschosse das Grundstück nicht verlassen können (§ 12 Abs. 4 Nr. 1a).' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein – FS bis 3 J. oder Geldstrafe); § 52 Abs. 3 Nr. 9 (öff. Veranstaltung § 42 Abs. 1).',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 3 (Schießen außerhalb der Ausnahmen), Nr. 21b (Anscheinswaffe § 42a), Nr. 21c (§ 42b) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz und Verbringen sind ab 18 Jahren erlaubnisfrei.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige), Nr. 23 (unsichere Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Kein Führen ohne Waffenschein (auch nicht mit KWS!). Transport nur nicht schuss- und nicht zugriffsbereit im verschlossenen Behältnis (§ 12 Abs. 3 Nr. 2). Häufig zudem Anscheinswaffe (§ 42a).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21b (Anscheinswaffe § 42a Abs. 1 Nr. 1), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5), Nr. 20 (Ausweispflicht § 38) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis erforderlich (§ 10 Abs. 5)',
+        detail: 'Erlaubnisfrei auf Schießstätten oder im befriedeten Besitztum, sofern Geschosse das Grundstück nicht verlassen können (§ 12 Abs. 4 Nr. 1a).',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (bei gleichzeitigem Führen ohne WS: § 52 Abs. 3 Nr. 2a).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen außerhalb der Ausnahmen des § 12 Abs. 4 Nr. 1a) – bis 10.000 €.'
+      }
     },
     {
       id: 'armbrust',
@@ -6275,11 +6804,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei ab 18',
       definition: 'Den Schusswaffen gleichgestellte tragbare Gegenstände, bei denen Muskelkraft durch eine Sperrvorrichtung gespeichert wird (Anl. 1 Abschn. 1 UA 1 Nr. 1.2.3).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz, Herstellung, Handel und Verbringen sind ab 18 Jahren erlaubnisfrei (Nr. 1.8, 4.2, 7.7).' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (Nr. 3.2)', detail: 'Führen ist erlaubnisfrei, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).' },
-      schiessen: { level: 'frei', label: 'Kein Schießen i.S.d. WaffG', detail: 'Keine waffenrechtliche Schießerlaubnis erforderlich (kein Lauf, keine Munition nach Anl. 1 Abschn. 2 Nr. 7).' },
-      straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 16 (Überlassen an Minderjährige), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz, Herstellung, Handel und Verbringen sind ab 18 Jahren erlaubnisfrei (Nr. 1.8, 4.2, 7.7).',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige), Nr. 23 (unsichere Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (Nr. 3.2)',
+        detail: 'Führen ist erlaubnisfrei, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'frei',
+        label: 'Kein Schießen i.S.d. WaffG',
+        detail: 'Keine waffenrechtliche Schießerlaubnis erforderlich (kein Lauf, keine Munition nach Anl. 1 Abschn. 2 Nr. 7).',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG.'
+      }
     },
     {
       id: 'lunte_funken',
@@ -6289,11 +6834,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei ab 18',
       definition: 'Schusswaffen mit Lunten- oder Funkenzündung (z. B. Steinschlosspistole/-gewehr), deren historisches Modell vor dem 01.01.1871 entwickelt worden ist.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz, Herstellung und Handel sind ab 18 Jahren erlaubnisfrei (Nr. 1.6, 4.1).' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (Nr. 3.1)', detail: 'Führen erlaubnisfrei, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis + SprengG erforderlich', detail: 'Schießen nur auf Schießstätten (§ 12 Abs. 4) oder mit Schießerlaubnis (§ 10 Abs. 5); für Schwarzpulver ist eine sprengstoffrechtliche Erlaubnis (§ 27 SprengG) nötig.' },
-      straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öff. Veranstaltung § 42 Abs. 1); ggf. § 40 SprengG bei unerlaubtem Schwarzpulverbesitz.',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 3 (Schießen ohne Erlaubnis), Nr. 21c (§ 42b), Nr. 23 (Verbotszone) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz, Herstellung und Handel sind ab 18 Jahren erlaubnisfrei (Nr. 1.6, 4.1).',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (Nr. 3.1)',
+        detail: 'Führen erlaubnisfrei, aber VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öff. Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis + SprengG erforderlich',
+        detail: 'Schießen nur auf Schießstätten (§ 12 Abs. 4) oder mit Schießerlaubnis (§ 10 Abs. 5); für Schwarzpulver ist eine sprengstoffrechtliche Erlaubnis (§ 27 SprengG) nötig.',
+        straftat: 'Bei unerlaubtem Schwarzpulverumgang: § 40 SprengG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'perkussion',
@@ -6303,11 +6864,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'Frei ab 18 / Führen WS',
       definition: 'Einläufige Einzelladerwaffen mit Zündhütchenzündung (Perkussionswaffen, Nr. 1.5) sowie Schusswaffen mit Zündnadelzündung (Nr. 1.7), deren Modell vor dem 01.01.1871 entwickelt wurde.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz und Handel sind ab 18 Jahren erlaubnisfrei (mehrschüssige Perkussionsrevolver sind hingegen WBK-pflichtig!).' },
-      fuehren: { level: 'erlaubnis', label: 'Waffenschein erforderlich (§ 10 Abs. 4)', detail: 'Im Gegensatz zu Funkenzündung ist das Führen NICHT erlaubnisfrei! Transport nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).' },
-      schiessen: { level: 'erlaubnis', label: 'Schießerlaubnis + SprengG erforderlich', detail: 'Schießen nur auf Schießstätten (§ 12 Abs. 4) oder mit Schießerlaubnis (§ 10 Abs. 5) + § 27 SprengG für Schwarzpulver.' },
-      straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein – FS bis 3 J. oder Geldstrafe); § 52 Abs. 3 Nr. 9 (öff. Veranstaltung).',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 3 (Schießen ohne Erlaubnis) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz und Handel sind ab 18 Jahren erlaubnisfrei (mehrschüssige Perkussionsrevolver sind hingegen WBK-pflichtig!).',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen Waffenverbot § 41 Abs. 1). Bei mehrschüssigen Perkussionsrevolvern ohne WBK: § 52 Abs. 3 Nr. 2a WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Waffenschein erforderlich (§ 10 Abs. 4)',
+        detail: 'Im Gegensatz zu Funkenzündung ist das Führen NICHT erlaubnisfrei! Transport nur nicht schuss- und nicht zugriffsbereit (§ 12 Abs. 3 Nr. 2).',
+        straftat: '§ 52 Abs. 3 Nr. 2a WaffG (Führen ohne Waffenschein – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweispflicht § 38), Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Schießerlaubnis + SprengG erforderlich',
+        detail: 'Schießen nur auf Schießstätten (§ 12 Abs. 4) oder mit Schießerlaubnis (§ 10 Abs. 5) + § 27 SprengG für Schwarzpulver.',
+        straftat: 'Bei unerlaubtem Schwarzpulverumgang: § 40 SprengG (ggf. zusätzlich Führen ohne WS § 52 Abs. 3 Nr. 2a).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'dekowaffe',
@@ -6317,11 +6894,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'fuehrverbot',
       badge: 'Anzeige § 37d / § 42a',
       definition: 'Nach Durchführungsverordnung (EU) 2015/2403 dauerhaft unbrauchbar gemachte Schusswaffen mit EU-Deaktivierungsbescheinigung und amtlicher Kennzeichnung.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 J., aber anzeigepflichtig', detail: 'Erwerb, Besitz und Überlassen sind erlaubnisfrei (Anl. 2 UA 2 Nr. 2b), aber binnen 2 Wochen der Waffenbehörde anzuzeigen (§ 37d Abs. 1, 3).' },
-      fuehren: { level: 'verboten', label: 'Führverbot als Anscheinswaffe (§ 42a)', detail: 'Zwar nach Anl. 2 UA 2 Nr. 3.3 vom Waffenschein befreit, aber als Anscheinswaffe nach Anl. 1 UA 1 Nr. 1.6.3 gilt das Führverbot des § 42a Abs. 1 Nr. 1 (Transport nur verschlossen).' },
-      schiessen: { level: 'verboten', label: 'Technisch ausgeschlossen', detail: 'Dauerhaft unbrauchbar gemacht.' },
-      straftat: 'Keine (bei ordnungsgemäßer EU-Deaktivierung; fehlt diese, gilt sie waffenrechtlich als scharfe Schusswaffe → § 51 / § 52 WaffG).',
-      owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Anzeige nach § 37d), Nr. 21b (Führen als Anscheinswaffe § 42a) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 J., aber anzeigepflichtig',
+        detail: 'Erwerb, Besitz und Überlassen sind erlaubnisfrei (Anl. 2 UA 2 Nr. 2b), aber binnen 2 Wochen der Waffenbehörde anzuzeigen (§ 37d Abs. 1, 3).',
+        straftat: 'Keine bei ordnungsgemäßer EU-Deaktivierung (fehlt diese, gilt sie als scharfe Waffe → §§ 51, 52 WaffG).',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Anzeige nach § 37d Abs. 1/2), Nr. 1 (< 18 J.) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Führverbot als Anscheinswaffe (§ 42a)',
+        detail: 'Zwar nach Anl. 2 UA 2 Nr. 3.3 vom Waffenschein befreit, aber als Anscheinswaffe nach Anl. 1 UA 1 Nr. 1.6.3 gilt das Führverbot des § 42a Abs. 1 Nr. 1 (Transport nur verschlossen).',
+        straftat: 'Keine nach dem WaffG (sofern ordnungsgemäß nach EU-Standard deaktiviert).',
+        owi: '§ 53 Abs. 1 Nr. 21b (Führen als Anscheinswaffe § 42a Abs. 1 Nr. 1) – bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Technisch ausgeschlossen',
+        detail: 'Dauerhaft unbrauchbar gemacht.',
+        straftat: 'Nicht anwendbar (schussunfähig).',
+        owi: 'Nicht anwendbar (schussunfähig).'
+      }
     },
     {
       id: 'anscheinswaffe',
@@ -6331,11 +6924,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'fuehrverbot',
       badge: 'Führverbot § 42a',
       definition: 'Spielzeug-Schusswaffen ≤ 0,5 J (Anl. 2 Abschn. 3 UA 2 Nr. 1) und Nachbildungen (Nr. 4), die wie echte Feuerwaffen aussehen (ausgenommen erkennbares Spielzeug wie Neonfarben oder ±50 % Größe).',
-      besitz: { level: 'frei', label: 'Vom WaffG ausgenommen (außer § 42a)', detail: 'Erwerb und Besitz sind frei (kein gesetzliches Mindestalter nach WaffG).' },
-      fuehren: { level: 'verboten', label: 'Führverbot (§ 42a Abs. 1 Nr. 1)', detail: 'Führen in der Öffentlichkeit verboten. Ausnahmen nur für Film-/Theateraufnahmen oder Transport im verschlossenen Behältnis (§ 42a Abs. 2 Nr. 1, 2).' },
-      schiessen: { level: 'frei', label: 'Vom WaffG ausgenommen (≤ 0,5 J)', detail: 'Kein waffenrechtliches Schießverbot.' },
-      straftat: 'Keine nach dem WaffG.',
-      owi: '§ 53 Abs. 1 Nr. 21b WaffG (Führen entgegen § 42a Abs. 1 Nr. 1) – Geldbuße bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      besitz: {
+        level: 'frei',
+        label: 'Vom WaffG ausgenommen (außer § 42a)',
+        detail: 'Erwerb und Besitz sind frei (kein gesetzliches Mindestalter nach WaffG).',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Führverbot (§ 42a Abs. 1 Nr. 1)',
+        detail: 'Führen in der Öffentlichkeit verboten. Ausnahmen nur für Film-/Theateraufnahmen oder Transport im verschlossenen Behältnis (§ 42a Abs. 2 Nr. 1, 2).',
+        straftat: 'Keine nach dem WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 21b WaffG (Führen entgegen § 42a Abs. 1 Nr. 1) – Geldbuße bis 10.000 €. Einziehung möglich (§ 54 Abs. 2).'
+      },
+      schiessen: {
+        level: 'frei',
+        label: 'Vom WaffG ausgenommen (≤ 0,5 J)',
+        detail: 'Kein waffenrechtliches Schießverbot.',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG (beachte jedoch Führverbot § 42a im öffentlichen Raum!).'
+      }
     },
     {
       id: 'blasrohr_harpune',
@@ -6345,11 +6954,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei (Harpune ab 18)',
       definition: 'Unterwassersportgeräte/Harpunen ohne Munitionsantrieb (Abschn. 3 UA 1), Blasrohre ohne Energiespeicherung (UA 2 Nr. 2) sowie Spielzeug für Zündblättchen/Amorces/Knallkorken (UA 2 Nr. 3).',
-      besitz: { level: 'frei', label: 'Frei (Harpunengeräte erst ab 18 J.)', detail: 'Blasrohre und Amorces sind vom WaffG ausgenommen (außer § 42a). Für Harpunengeräte gelten § 2 Abs. 1 (ab 18 J.) und § 41 (Einzelfallverbot).' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei (außer Anscheinswaffe § 42a)', detail: 'Sofern eine Amorces-Spielzeugwaffe wie eine echte Feuerwaffe aussieht, greift das Führverbot des § 42a Abs. 1 Nr. 1.' },
-      schiessen: { level: 'frei', label: 'Vom WaffG ausgenommen', detail: 'Keine waffenrechtliche Schießerlaubnis erforderlich.' },
-      straftat: 'Keine nach dem WaffG.',
-      owi: '§ 53 Abs. 1 Nr. 1 (Harpunen unter 18 J.), Nr. 21b (falls Anscheinswaffe nach § 42a) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Frei (Harpunengeräte erst ab 18 J.)',
+        detail: 'Blasrohre und Amorces sind vom WaffG ausgenommen (außer § 42a). Für Harpunengeräte gelten § 2 Abs. 1 (ab 18 J.) und § 41 (Einzelfallverbot).',
+        straftat: 'Bei Harpunengeräten: § 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: 'Bei Harpunengeräten: § 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei (außer Anscheinswaffe § 42a)',
+        detail: 'Sofern eine Amorces-Spielzeugwaffe wie eine echte Feuerwaffe aussieht, greift das Führverbot des § 42a Abs. 1 Nr. 1.',
+        straftat: 'Keine nach dem WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 21b WaffG (sofern Anscheinswaffe nach § 42a Abs. 1 Nr. 1) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'frei',
+        label: 'Vom WaffG ausgenommen',
+        detail: 'Keine waffenrechtliche Schießerlaubnis erforderlich.',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG.'
+      }
     },
 
     // ==================== 6. REIZSTOFF, ELEKTRO & BRAND ====================
@@ -6361,10 +6986,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei ab 14 J.',
       definition: 'Reizstoffsprühgeräte mit Reichweite bis 2 m (Anl. 1 UA 2 Nr. 1.2.2), die amtlich als gesundheitlich unbedenklich zugelassen sind und das PTB-Prüfzeichen tragen.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 14 Jahren (§ 3 Abs. 2)', detail: 'Jugendliche ab 14 Jahren dürfen abweichend von § 2 Abs. 1 mit geprüften Reizstoffsprühgeräten umgehen.' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei ab 14 J. (Verbotszonen!)', detail: 'Führen ist erlaubnisfrei, aber als Waffe (§ 1 Abs. 2 Nr. 2a) VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).' },
-      straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
-      owi: '§ 53 Abs. 1 Nr. 1 (unter 14 Jahren), Nr. 16 (Überlassen an Kinder < 14 J.), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 14 Jahren (§ 3 Abs. 2)',
+        detail: 'Jugendliche ab 14 Jahren dürfen abweichend von § 2 Abs. 1 mit geprüften Reizstoffsprühgeräten umgehen.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 14 J.), Nr. 16 (Überlassen an Kinder < 14 J.) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 14 J. (Verbotszonen!)',
+        detail: 'Führen ist erlaubnisfrei, aber als Waffe (§ 1 Abs. 2 Nr. 2a) VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'tierabwehrspray',
@@ -6374,10 +7009,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei (kein WaffG)',
       definition: 'Pfefferspray (OC), das vom Hersteller eindeutig und ausschließlich zur Tierabwehr bestimmt und entsprechend gekennzeichnet ist (keine Waffe nach § 1 Abs. 2 WaffG).',
-      besitz: { level: 'frei', label: 'Frei (kein WaffG)', detail: 'Kein gesetzliches Mindestalter und keine Erlaubnispflicht nach dem WaffG.' },
-      fuehren: { level: 'frei', label: 'Frei nach WaffG', detail: 'Waffenrechtlich nicht erfasst (Versammlungsrecht / Hausrecht bleiben unberührt; fehlt die Tierabwehr-Kennzeichnung, handelt es sich um eine verbotene Waffe nach Nr. 1.3.5!).' },
-      straftat: 'Keine nach dem WaffG (bei unberechtigtem Einsatz gegen Menschen: § 224 StGB).',
-      owi: 'Keine nach dem WaffG.'
+      besitz: {
+        level: 'frei',
+        label: 'Frei (kein WaffG)',
+        detail: 'Kein gesetzliches Mindestalter und keine Erlaubnispflicht nach dem WaffG (fehlt die Tierabwehr-Kennzeichnung, handelt es sich um eine verbotene Waffe nach Nr. 1.3.5!).',
+        straftat: 'Keine nach dem WaffG.',
+        owi: 'Keine nach dem WaffG.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Frei nach WaffG',
+        detail: 'Waffenrechtlich nicht erfasst (Versammlungsrecht / Hausrecht bleiben unberührt).',
+        straftat: 'Keine nach dem WaffG (bei unberechtigtem Einsatz gegen Menschen: § 224 StGB; auf Versammlungen ggf. VersammlG).',
+        owi: 'Keine nach dem WaffG.'
+      }
     },
     {
       id: 'reizstoff_verboten',
@@ -6387,10 +7032,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Gegenstände mit Reiz- oder anderen Wirkstoffen gegen Menschen ohne amtliches PTB-Prüfzeichen oder ohne Reichweiten-/Sprühdauerbegrenzung (Anl. 1 UA 2 Nr. 1.2.2, 1.2.3a).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten (gilt auch für Pfefferspray ohne eindeutige Tierabwehr-Kennzeichnung).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten (gilt auch für Pfefferspray ohne eindeutige Tierabwehr-Kennzeichnung).',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'elektro_ptb',
@@ -6400,10 +7055,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei ab 18 J.',
       definition: 'Tragbare Kontakt-Elektroimpulsgeräte (Elektroschocker), die als gesundheitlich unbedenklich amtlich zugelassen sind und das PTB-Prüfzeichen tragen (Anl. 1 UA 2 Nr. 1.2.1).',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb und Besitz sind für Volljährige ohne Erlaubnis zulässig.' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei ab 18 J. (Verbotszonen!)', detail: 'Führen erlaubnisfrei, aber als Waffe VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).' },
-      straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 16 (Überlassen an Minderjährige), Nr. 21c (Fernverkehr § 42b), Nr. 23 (Verbotszone § 42 Abs. 5) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb und Besitz sind für Volljährige ohne Erlaubnis zulässig.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Waffenverbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 J. (Verbotszonen!)',
+        detail: 'Führen erlaubnisfrei, aber als Waffe VERBOTEN bei öffentlichen Veranstaltungen (§ 42 Abs. 1), im Personenfernverkehr (§ 42b) und in Waffenverbotszonen (§ 42 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 9 WaffG (Führen bei öffentlicher Veranstaltung § 42 Abs. 1 – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'elektro_verboten',
@@ -6413,10 +7078,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Elektroimpulsgeräte ohne PTB-Prüfzeichen (auch getarnt als Taschenlampe/Handy), Distanz-Elektroimpulsgeräte (Taser mit Draht-Elektroden oder Flüssigkeitsstrahl) sowie ungeprüfte Tier-Elektroimpulsgeräte außerhalb der Tierhaltung (Nr. 1.4.4).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe); bei öff. Veranstaltung zusätzlich § 52 Abs. 3 Nr. 9 WaffG (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
     {
       id: 'brand_flamme',
@@ -6426,10 +7101,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten (§ 52 Abs. 1)',
       definition: 'Nr. 1.3.4: Gegenstände mit leicht entflammbaren Stoffen für schlagartige Brände oder explosionsfähigen Stoffen (Anl. 1 UA 2 Nr. 1.2.5). Nr. 1.2.4: Gegenstände mit gezielter Flamme > 20 cm Länge (Waffe ab 18 J.).',
-      besitz: { level: 'verboten', label: 'Nr. 1.3.4: Verboten (§ 2 Abs. 3)', detail: 'Umgang sowie Anleitung/Aufforderung zur Herstellung (§ 40 Abs. 1) sind verboten (Ausnahme § 40 Abs. 3 für SprengG-Inhaber). Geräte nach Anl. 1 Nr. 1.2.4 (> 20 cm Flamme) sind Waffen ab 18 J.' },
-      fuehren: { level: 'verboten', label: 'Verboten', detail: 'Bei Nr. 1.3.4 ausnahmslos verboten; bei Nr. 1.2.4 verboten u. a. nach §§ 42 Abs. 1, 42b.' },
-      straftat: 'Nr. 1.3.4: § 52 Abs. 1 Nr. 1 (FS 6 Monate bis 5 Jahre; bes. schwerer Fall Abs. 5: 1–10 J.; Versuch strafbar) sowie § 52 Abs. 1 Nr. 4 (Anleitung entgegen § 40 Abs. 1). Nr. 1.2.4: § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
-      owi: 'Bei Nr. 1.2.4: § 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 21c (§ 42b), Nr. 23 (Verbotszone) – bis 10.000 €.'
+      besitz: {
+        level: 'verboten',
+        label: 'Nr. 1.3.4: Verboten (§ 2 Abs. 3)',
+        detail: 'Umgang sowie Anleitung/Aufforderung zur Herstellung (§ 40 Abs. 1) sind verboten (Ausnahme § 40 Abs. 3 für SprengG-Inhaber). Geräte nach Anl. 1 Nr. 1.2.4 (> 20 cm Flamme) sind Waffen ab 18 J.',
+        straftat: 'Nr. 1.3.4: § 52 Abs. 1 Nr. 1 (FS 6 Mon.–5 J.; bes. schwer Abs. 5: 1–10 J.; Versuch strafbar) sowie § 52 Abs. 1 Nr. 4 (Herstellungsanleitung § 40 Abs. 1). Nr. 1.2.4: § 52 Abs. 3 Nr. 8 (Waffenverbot § 41).',
+        owi: 'Nr. 1.3.4: § 53 Abs. 1 Nr. 8 (Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1). Nr. 1.2.4: Nr. 1 (< 18 J.), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Bei Nr. 1.3.4 ausnahmslos verboten; bei Nr. 1.2.4 verboten u. a. bei öff. Veranstaltungen (§ 42 Abs. 1), im Fernverkehr (§ 42b) und in Verbotszonen (§ 42 Abs. 5).',
+        straftat: 'Nr. 1.3.4: § 52 Abs. 1 Nr. 1 WaffG (Führen) + bei öff. Veranstaltung § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1). Nr. 1.2.4: § 52 Abs. 3 Nr. 9 (§ 42 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 21c (Personenfernverkehr § 42b Abs. 1), Nr. 23 (Waffenverbotszone § 42 Abs. 5) – bis 10.000 €.'
+      }
     },
 
     // ==================== 7. ZUBEHÖR, MAGAZINE & MUNITION ====================
@@ -6441,10 +7126,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Für Schusswaffen bestimmte Vorrichtungen, die das Ziel beleuchten (sichtbar oder infrarot; Anl. 1 UA 1 Nr. 4.1) oder mittels Zielpunkt markieren (Laser/Zielpunktprojektoren; Nr. 4.2).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Bereits der Besitz der für Schusswaffen bestimmten Vorrichtung allein ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Bereits der Besitz der für Schusswaffen bestimmten Vorrichtung allein ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 40 Abs. 5 S. 2 / § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4).',
+        owi: '§ 53 Abs. 1 Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      }
     },
     {
       id: 'nachtsicht_montage',
@@ -6454,10 +7149,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten (Ausn. Jäger)',
       definition: 'Nachtsicht-/Nachtzielgeräte mit Montagevorrichtung für Schusswaffen sowie Nachtsichtvorsätze/-aufsätze für Zielfernrohre mit elektronischer Verstärkung oder Bildwandler (Anl. 1 UA 1 Nr. 4.3).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahme nach § 40 Abs. 3 Satz 4 WaffG: Inhaber eines gültigen Jagdscheins (und Händler § 21) dürfen Umgang mit Nachtsichtvorsätzen und -aufsätzen zu jagdlichen Zwecken haben (nicht Komplett-Nachtzielgeräte!).' },
-      fuehren: { level: 'verboten', label: 'Verboten (außer Jagd-Ausnahme)', detail: 'Nur für Vorsätze/Aufsätze im Rahmen der Ausnahme des § 40 Abs. 3 Satz 4 zulässig.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (jagdrechtliche Beschränkungen bleiben unberührt).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahme nach § 40 Abs. 3 Satz 4 WaffG: Inhaber eines gültigen Jagdscheins (und Händler § 21) dürfen Umgang mit Nachtsichtvorsätzen und -aufsätzen zu jagdlichen Zwecken haben (nicht Komplett-Nachtzielgeräte!).',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz ohne Ausnahme § 40 Abs. 3 S. 4 – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 € (jagdrechtliche OWis bleiben unberührt).'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (außer Jagd-Ausnahme)',
+        detail: 'Nur für Vorsätze/Aufsätze im Rahmen der Ausnahme des § 40 Abs. 3 Satz 4 zulässig.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen ohne Ausnahme § 40 Abs. 3 S. 4 – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      }
     },
     {
       id: 'verbotene_magazine',
@@ -6467,10 +7172,20 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten (Altbesitz)',
       definition: 'Wechselmagazine (und Magazingehäuse) für Zentralfeuermunition mit Kapazität > 20 Patronen für Kurzwaffen (Nr. 1.2.4.3) oder > 10 Patronen für Langwaffen (Nr. 1.2.4.4 / 1.2.4.5).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Umgang verboten (Ausnahmen: fristgerecht angezeigter Altbesitz vor 13.06.2017 nach § 58 Abs. 17 oder BKA-Ausnahmegenehmigung nach § 40 Abs. 4).' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ohne Altbesitzanzeige / BKA-Ausnahme verboten.' },
-      straftat: 'Nr. 1.2.4.3–1.2.4.5 sind in § 52 Abs. 3 Nr. 1 nicht strafbewehrt; es drohen jedoch Sicherstellung/Einziehung (§ 46 Abs. 3, 4, 7) sowie Wegfall der waffenrechtlichen Zuverlässigkeit (§ 5).',
-      owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen vollziehbare Anordnung nach § 46 Abs. 3 Satz 1) – bis 10.000 €.'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Umgang verboten (Ausnahmen: fristgerecht angezeigter Altbesitz vor 13.06.2017 nach § 58 Abs. 17 oder BKA-Ausnahmegenehmigung nach § 40 Abs. 4).',
+        straftat: 'Nr. 1.2.4.3–1.2.4.5 sind in § 52 Abs. 3 Nr. 1 nicht strafbewehrt; Sicherstellung/Einziehung nach § 46 Abs. 3, 4, 7 WaffG sowie Prüfung waffenrechtlicher Zuverlässigkeit (§ 5).',
+        owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen Anordnung § 46 Abs. 3 S. 1), Nr. 8 (Fund-/Erb-Anzeige § 40 Abs. 5 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ohne Altbesitzanzeige / BKA-Ausnahme verboten.',
+        straftat: 'Keine eigenständige Straftat (bei Einsetzen in passende HA-Waffe jedoch Kat.-A-Waffe / Besitz- und Führvorschriften prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      }
     },
     {
       id: 'munition_erlaubnis',
@@ -6480,11 +7195,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'erlaubnis',
       badge: 'MES / WBK-Eintrag',
       definition: 'Patronenmunition (Hülse, Ladung, Geschoss), hülsenlose Munition und erlaubnispflichtige pyrotechnische Munition (Klasse PM II, z. B. Vogelschreck).',
-      besitz: { level: 'erlaubnis', label: 'Erlaubnispflichtig (§ 10 Abs. 3)', detail: 'Erwerb und Besitz nur mit Eintrag in der WBK oder Munitionserwerbsschein (MES); Jäger: Langwaffenmunition mit gültigem Jagdschein (§ 13 Abs. 5).' },
-      fuehren: { level: 'erlaubnis', label: 'Nur für Berechtigte', detail: 'Mitführen im Rahmen der Besitzberechtigung; getrennt/sicher zu verwahren (§ 36).' },
-      schiessen: { level: 'erlaubnis', label: 'Wie zugehörige Schusswaffe', detail: 'Verschießen nur im Rahmen des § 10 Abs. 5 bzw. § 12 Abs. 4 / § 13 Abs. 6.' },
-      straftat: '§ 52 Abs. 3 Nr. 2b WaffG (unerlaubter Erwerb oder Besitz von Munition – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); § 52 Abs. 3 Nr. 7 (Überlassen an Nichtberechtigte). Einziehung § 54 Abs. 1.',
-      owi: '§ 53 Abs. 1 Nr. 3 (Schießen ohne Erlaubnis), Nr. 20 (Ausweispflicht § 38) – bis 10.000 €.'
+      besitz: {
+        level: 'erlaubnis',
+        label: 'Erlaubnispflichtig (§ 10 Abs. 3)',
+        detail: 'Erwerb und Besitz nur mit Eintrag in der WBK oder Munitionserwerbsschein (MES); Jäger: Langwaffenmunition mit gültigem Jagdschein (§ 13 Abs. 5).',
+        straftat: '§ 52 Abs. 3 Nr. 2b WaffG (unerlaubter Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4); § 52 Abs. 3 Nr. 7 (Überlassen an Nichtberechtigte), Nr. 7a (Aufbewahrung). Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (Anzeigepflichten §§ 37b Abs. 3, 37c), Nr. 23 (Aufbewahrung AWaffV) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'erlaubnis',
+        label: 'Nur für Berechtigte',
+        detail: 'Mitführen im Rahmen der Besitzberechtigung; getrennt/sicher zu verwahren (§ 36).',
+        straftat: 'Ohne Besitzberechtigung: § 52 Abs. 3 Nr. 2b WaffG (Besitz).',
+        owi: '§ 53 Abs. 1 Nr. 20 (Ausweis-/Erlaubnisdokumente § 38) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Wie zugehörige Schusswaffe',
+        detail: 'Verschießen nur im Rahmen des § 10 Abs. 5 bzw. § 12 Abs. 4 / § 13 Abs. 6.',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (ggf. Munitionsbesitz § 52 Abs. 3 Nr. 2b sowie Waffe prüfen).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'munition_frei',
@@ -6494,11 +7225,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'frei',
       badge: 'Frei ab 18 J.',
       definition: 'Kartuschenmunition (Platz-/Reizstoffkartuschen mit Prüfzeichen) für PTB-SRS, Salutwaffen und BeschG-Schussapparate sowie pyrotechnische Signalmunition der Klasse PM I.',
-      besitz: { level: 'frei', label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)', detail: 'Erwerb, Besitz und Verbringen sind ab 18 Jahren erlaubnisfrei.' },
-      fuehren: { level: 'frei', label: 'Erlaubnisfrei ab 18 J.', detail: 'Für die Munition allein kein KWS erforderlich (für die geladene oder ungeladene SRS-Waffe hingegen zwingend KWS!).' },
-      schiessen: { level: 'erlaubnis', label: 'Nur nach § 12 Abs. 4 WaffG', detail: 'Abschießen nur im befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (PM I-Geschosse dürfen Grundstück nicht verlassen) oder mit Schießerlaubnis.' },
-      straftat: 'Keine für Erwerb/Besitz der Munition.',
-      owi: '§ 53 Abs. 1 Nr. 1 (< 18 J.), Nr. 3 (unerlaubtes Schießen z. B. auf öffentlicher Straße), Nr. 16 (Überlassen an Minderjährige) – bis 10.000 €.'
+      besitz: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 Jahren (§ 2 Abs. 1)',
+        detail: 'Erwerb, Besitz und Verbringen sind ab 18 Jahren erlaubnisfrei.',
+        straftat: '§ 52 Abs. 3 Nr. 8 WaffG (Verstoß gegen vollziehbares Einzelfall-Verbot § 41 Abs. 1).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Erwerb/Besitz unter 18 J.), Nr. 16 (Überlassen an Minderjährige § 34 Abs. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'frei',
+        label: 'Erlaubnisfrei ab 18 J.',
+        detail: 'Für die Munition allein kein KWS erforderlich (für die geladene oder ungeladene SRS-Waffe hingegen zwingend KWS!).',
+        straftat: 'Keine für die Munition allein (Waffe gesondert prüfen!).',
+        owi: '§ 53 Abs. 1 Nr. 1 (Umgang unter 18 J.) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'erlaubnis',
+        label: 'Nur nach § 12 Abs. 4 WaffG',
+        detail: 'Abschießen nur im befriedeten Besitztum mit Zustimmung des Hausrechtsinhabers (PM I-Geschosse dürfen Grundstück nicht verlassen) oder mit Schießerlaubnis.',
+        straftat: 'Keine eigenständige Schieß-Straftat im WaffG (bei Führen der SRS-Waffe ohne KWS außerhalb befriedeten Besitztums: § 52 Abs. 3 Nr. 2a).',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis, z. B. auf öffentlicher Straße) – bis 10.000 €.'
+      }
     },
     {
       id: 'munition_verboten_strafbar',
@@ -6508,11 +7255,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Treibspiegelmunition (1.5.3), Hartkern-/panzerbrechende/Spreng-/Brand-/Leuchtspurmunition & -geschosse (1.5.4), verletzende Knall-/Reizkartuschen > 1,5 m (1.5.5), Kleinschrot bis 12,5 mm (1.5.6), Kriegswaffen-/Behördenmunition (1.5.7).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Freiheitsstrafe bis 3 Jahre oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
-      owi: 'Keine (Vorrang der Straftat).'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Erwerb/Besitz – FS bis 3 J. oder Geldstrafe; fahrlässig Abs. 4). Zwingende Einziehung § 54 Abs. 1.',
+        owi: '§ 53 Abs. 1 Nr. 8 (unterlassene Fund-/Erb-Anzeige § 40 Abs. 5 S. 1), Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: '§ 52 Abs. 3 Nr. 1 WaffG (Führen/Besitz – FS bis 3 J. oder Geldstrafe).',
+        owi: '§ 53 Abs. 1 Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Über den zugrunde liegenden Besitz: § 52 Abs. 3 Nr. 1 WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     },
     {
       id: 'munition_betaeubung_reiz',
@@ -6522,11 +7285,27 @@ const ESCOOTER_TUNING_MODELS = [
       status: 'verboten',
       badge: 'Verboten',
       definition: 'Geschosse mit Betäubungsstoffen zu Angriffs-/Verteidigungszwecken (Nr. 1.5.1) sowie Geschosse oder Kartuschenmunition mit Reizstoffen ohne amtliches Prüfzeichen (Nr. 1.5.2).',
-      besitz: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Jeglicher Umgang ist verboten.' },
-      fuehren: { level: 'verboten', label: 'Verboten (§ 2 Abs. 3)', detail: 'Ausnahmslos verboten.' },
-      schiessen: { level: 'verboten', label: 'Verboten', detail: 'Ausnahmslos verboten.' },
-      straftat: 'Sicherstellung/Einziehung nach § 46 Abs. 3, 4, 7 WaffG; bei erlaubnispflichtiger Munition ohne Erlaubnis zusätzlich § 52 Abs. 3 Nr. 2b WaffG (Nr. 1.5.1/1.5.2 selbst sind nicht in § 52 Abs. 3 Nr. 1 genannt).',
-      owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen vollziehbare Anordnung nach § 46 Abs. 3 Satz 1) – bis 10.000 €.'
+      besitz: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Jeglicher Umgang ist verboten.',
+        straftat: 'Bei erlaubnispflichtiger Munition ohne Erlaubnis: § 52 Abs. 3 Nr. 2b WaffG (Nr. 1.5.1/1.5.2 selbst sind nicht in § 52 Abs. 3 Nr. 1 genannt). Sicherstellung/Einziehung § 46 Abs. 3, 4, 7.',
+        owi: '§ 53 Abs. 1 Nr. 4 (Zuwiderhandlung gegen Anordnung § 46 Abs. 3 S. 1), Nr. 8 (Fund-/Erb-Anzeige § 40 Abs. 5 S. 1) – bis 10.000 €.'
+      },
+      fuehren: {
+        level: 'verboten',
+        label: 'Verboten (§ 2 Abs. 3)',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Bei fehlender Besitzberechtigung für erlaubnispflichtige Munition: § 52 Abs. 3 Nr. 2b WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 4 (Anordnung § 46 Abs. 3 S. 1) – bis 10.000 €.'
+      },
+      schiessen: {
+        level: 'verboten',
+        label: 'Verboten',
+        detail: 'Ausnahmslos verboten.',
+        straftat: 'Bei fehlender Erlaubnis für Munition/Waffe: § 52 Abs. 3 Nr. 2a/2b WaffG.',
+        owi: '§ 53 Abs. 1 Nr. 3 WaffG (Schießen ohne Schießerlaubnis) – bis 10.000 €.'
+      }
     }
   ];
 
@@ -6930,16 +7709,27 @@ const ESCOOTER_TUNING_MODELS = [
       default:
         return (
           <svg viewBox="0 0 120 56" className={className} fill="none">
-            <circle cx="60" cy="28" r="18" fill="#f1f5f9" stroke="#64748b" strokeWidth="2" />
+            <rect x="20" y="16" width="80" height="24" rx="6" fill="#e2e8f0" stroke="#475569" strokeWidth="2" />
+            <text x="60" y="31" textAnchor="middle" fontSize="9" fontWeight="900" fill="#334155">WAFFG</text>
           </svg>
         );
     }
   };
 
-  function WaffgKnowledgeSection() {
-    const [activeCat, setActiveCat] = useState('messer');
-    const [searchTerm, setSearchTerm] = useState('');
-    const [selectedItem, setSelectedItem] = useState(null);
+  function WaffgKnowledgeSection({ initialCategory = null, initialWeaponId = null, initialSearch = '' } = {}) {
+    const [activeCat, setActiveCat] = useState(() => {
+      if (initialCategory) return initialCategory;
+      if (initialWeaponId) {
+        const found = WAFFG_ITEMS.find((i) => i.id === initialWeaponId);
+        if (found) return found.category;
+      }
+      return 'messer';
+    });
+    const [searchTerm, setSearchTerm] = useState(initialSearch || '');
+    const [selectedItem, setSelectedItem] = useState(() => {
+      if (!initialWeaponId) return null;
+      return WAFFG_ITEMS.find((i) => i.id === initialWeaponId) || null;
+    });
     const [openDefGroups, setOpenDefGroups] = useState({ abschn2: true });
 
     const toggleDefGroup = (groupId) => {
@@ -6962,17 +7752,56 @@ const ESCOOTER_TUNING_MODELS = [
     const filteredItems = React.useMemo(() => {
       const q = searchTerm.trim().toLowerCase();
       if (q) {
-        return WAFFG_ITEMS.filter(
-          (item) =>
+        return WAFFG_ITEMS.filter((item) => {
+          const actionText = [item.besitz, item.fuehren, item.schiessen]
+            .filter(Boolean)
+            .map((a) => `${a.label || ''} ${a.detail || ''} ${a.straftat || ''} ${a.owi || ''}`)
+            .join(' ')
+            .toLowerCase();
+          return (
             item.name.toLowerCase().includes(q) ||
             item.shortRef.toLowerCase().includes(q) ||
             item.definition.toLowerCase().includes(q) ||
-            item.straftat.toLowerCase().includes(q) ||
-            item.owi.toLowerCase().includes(q)
-        );
+            actionText.includes(q)
+          );
+        });
       }
       return WAFFG_ITEMS.filter((item) => item.category === activeCat);
     }, [activeCat, searchTerm]);
+
+    const renderActionCard = (title, data) => {
+      if (!data) return null;
+      const s = actionBoxStyle(data.level);
+      return (
+        <div className={`p-3 rounded-xl border space-y-2 ${s.bg}`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className={`text-[11px] font-black uppercase tracking-wide ${s.title}`}>{title}</span>
+            <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full shrink-0 ${s.pill}`}>{data.label}</span>
+          </div>
+          <p className={`text-xs leading-relaxed ${s.text}`}>{data.detail}</p>
+          {(data.straftat || data.owi) && (
+            <div className="pt-2 border-t border-black/10 space-y-1.5">
+              {data.straftat && (
+                <div className="bg-white/80 border border-red-200/80 rounded-lg p-2">
+                  <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-red-800 mb-0.5">
+                    <Gavel className="w-3 h-3 shrink-0" /> Straftat (§§ 51, 52 WaffG)
+                  </div>
+                  <p className="text-[11px] text-red-950 leading-snug font-medium">{data.straftat}</p>
+                </div>
+              )}
+              {data.owi && (
+                <div className="bg-white/80 border border-amber-200/80 rounded-lg p-2">
+                  <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-amber-800 mb-0.5">
+                    <AlertTriangle className="w-3 h-3 shrink-0" /> OWi (§ 53 WaffG)
+                  </div>
+                  <p className="text-[11px] text-amber-950 leading-snug font-medium">{data.owi}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    };
 
     const filteredDefinitions = React.useMemo(() => {
       const q = searchTerm.trim().toLowerCase();
@@ -7251,63 +8080,14 @@ const ESCOOTER_TUNING_MODELS = [
                   {selectedItem.definition}
                 </p>
 
-                {/* Besitzen / Erwerben */}
-                {(() => {
-                  const s = actionBoxStyle(selectedItem.besitz.level);
-                  return (
-                    <div className={`p-3 rounded-xl border ${s.bg}`}>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className={`text-[11px] font-black uppercase tracking-wide ${s.title}`}>Besitzen &amp; Erwerben</span>
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${s.pill}`}>{selectedItem.besitz.label}</span>
-                      </div>
-                      <p className={`text-xs leading-relaxed ${s.text}`}>{selectedItem.besitz.detail}</p>
-                    </div>
-                  );
-                })()}
+                {/* Besitzen / Erwerben inkl. Straftat & OWi */}
+                {renderActionCard('Besitzen & Erwerben', selectedItem.besitz)}
 
-                {/* Führen */}
-                {(() => {
-                  const s = actionBoxStyle(selectedItem.fuehren.level);
-                  return (
-                    <div className={`p-3 rounded-xl border ${s.bg}`}>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className={`text-[11px] font-black uppercase tracking-wide ${s.title}`}>Führen</span>
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${s.pill}`}>{selectedItem.fuehren.label}</span>
-                      </div>
-                      <p className={`text-xs leading-relaxed ${s.text}`}>{selectedItem.fuehren.detail}</p>
-                    </div>
-                  );
-                })()}
+                {/* Führen inkl. Straftat & OWi */}
+                {renderActionCard('Führen', selectedItem.fuehren)}
 
-                {/* Schießen (falls einschlägig) */}
-                {selectedItem.schiessen && (() => {
-                  const s = actionBoxStyle(selectedItem.schiessen.level);
-                  return (
-                    <div className={`p-3 rounded-xl border ${s.bg}`}>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className={`text-[11px] font-black uppercase tracking-wide ${s.title}`}>Schießen</span>
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${s.pill}`}>{selectedItem.schiessen.label}</span>
-                      </div>
-                      <p className={`text-xs leading-relaxed ${s.text}`}>{selectedItem.schiessen.detail}</p>
-                    </div>
-                  );
-                })()}
-
-                {/* Straftaten */}
-                <div className="bg-red-50/70 border border-red-200 p-3 rounded-xl">
-                  <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-red-800 mb-1">
-                    <Gavel className="w-3.5 h-3.5" /> Straftaten (§§ 51, 52 WaffG)
-                  </div>
-                  <p className="text-xs text-red-950 leading-relaxed font-medium">{selectedItem.straftat}</p>
-                </div>
-
-                {/* Ordnungswidrigkeiten */}
-                <div className="bg-amber-50/70 border border-amber-200 p-3 rounded-xl">
-                  <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wide text-amber-800 mb-1">
-                    <AlertTriangle className="w-3.5 h-3.5" /> Ordnungswidrigkeiten (§ 53 WaffG)
-                  </div>
-                  <p className="text-xs text-amber-950 leading-relaxed font-medium">{selectedItem.owi}</p>
-                </div>
+                {/* Schießen (falls einschlägig) inkl. Straftat & OWi */}
+                {renderActionCard('Schießen', selectedItem.schiessen)}
               </div>
             </div>
           </div>
@@ -7315,8 +8095,30 @@ const ESCOOTER_TUNING_MODELS = [
       </div>
     );
   }
+
+  // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
+  const KNOWLEDGE_TOPICS = [
+      { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
+      { id: 'btm', label: 'BtM-Mengen', icon: AlertCircle, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
+      { id: 'einziehung', label: 'Einziehung', icon: ScaleLaw, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
+      { id: 'escooter', label: 'E-Scooter', icon: Zap, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
+      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlertTriangle, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger' },
+      { id: 'hu', label: 'Hauptuntersuchung', icon: Search, color: 'text-teal-500', bg: 'bg-teal-50', keywords: 'tüv plakette farbe fristüberschreitung 329' },
+      { id: 'juschg', label: 'Jugendschutz', icon: Users, color: 'text-amber-600', bg: 'bg-amber-50', keywords: 'juschg kinder jugendliche gaststätte disco alkohol tabak kino' },
+      { id: 'kcang', label: 'KCanG (Cannabis)', icon: Trees, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
+      { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: Shield, color: 'text-pink-500', bg: 'bg-pink-50', keywords: 'kindersitzpflicht 150 cm 12 jahre gurtpflicht ausnahmen helmpflicht ece 22 i-size' },
+      { id: 'kz', label: 'Kennzeichen', icon: FileText, color: 'text-cyan-500', bg: 'bg-cyan-50', keywords: 'kurzzeitkennzeichen ausfuhrkennzeichen rote kennzeichen oldtimer versicherungskennzeichen fzv probefahrt überführung' },
+      { id: 'lasi', label: 'Ladungssicherung', icon: LashingStrapIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', keywords: 'vdi 2700 ablegereife gurte ketten antirutschmatte kippgefahr code l xl formschluss reibwert' },
+      { id: 'ebike', label: 'Pedelec & E-Bike', icon: Bike, color: 'text-green-500', bg: 'bg-green-50', keywords: 'pedelec s-pedelec 25 45 kmh mofa fahrrad helmpflicht radweg' },
+      { id: 'pkw', label: 'PKW-Transporter', icon: Car, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'vdi 2700 blatt 8.1 verladebild radkeil vorleger autotransporter mulde brille' },
+      { id: 'rauchverbot', label: 'Rauchverbot', icon: CigaretteOff, color: 'text-slate-500', bg: 'bg-slate-100', keywords: 'lnrschg bw nichtraucherschutz spielplatz haltestelle e-zigarette' },
+      { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
+      { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
+      { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
+      { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
+  ];
   
-  function KnowledgeBaseView({ initialView = 'overview', onBack }) {
+  function KnowledgeBaseView({ initialView = 'overview', initialWaffgCat = null, initialWaffgWeaponId = null, initialWaffgSearch = '', onBack, onGoHome }) {
     const dateTime = useDateTime();
     const [view, setView] = useState(initialView); 
     const [kzView, setKzView] = useState('kurzzeit'); 
@@ -7351,39 +8153,46 @@ const ESCOOTER_TUNING_MODELS = [
       window.scrollTo(0, 0);
   }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, waffgCategory]);
 
-  const tabs = [
-      { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50' },
-      { id: 'btm', label: 'BtM-Mengen', icon: AlertCircle, color: 'text-purple-500', bg: 'bg-purple-50' },
-      { id: 'einziehung', label: 'Einziehung', icon: ScaleLaw, color: 'text-amber-500', bg: 'bg-amber-50' },
-      { id: 'escooter', label: 'E-Scooter', icon: Zap, color: 'text-yellow-500', bg: 'bg-yellow-50' },
-      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlertTriangle, color: 'text-rose-500', bg: 'bg-rose-50' },
-      { id: 'hu', label: 'Hauptuntersuchung', icon: Search, color: 'text-teal-500', bg: 'bg-teal-50' },
-      { id: 'juschg', label: 'Jugendschutz', icon: Users, color: 'text-amber-600', bg: 'bg-amber-50' },
-      { id: 'kcang', label: 'KCanG (Cannabis)', icon: Trees, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-      { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: Shield, color: 'text-pink-500', bg: 'bg-pink-50' },
-      { id: 'kz', label: 'Kennzeichen', icon: FileText, color: 'text-cyan-500', bg: 'bg-cyan-50' },
-      { id: 'lasi', label: 'Ladungssicherung', icon: LashingStrapIcon, color: 'text-indigo-500', bg: 'bg-indigo-50' },
-      { id: 'ebike', label: 'Pedelec & E-Bike', icon: Bike, color: 'text-green-500', bg: 'bg-green-50' },
-      { id: 'pkw', label: 'PKW-Transporter', icon: Car, color: 'text-blue-500', bg: 'bg-blue-50' },
-      { id: 'rauchverbot', label: 'Rauchverbot', icon: CigaretteOff, color: 'text-slate-500', bg: 'bg-slate-100' },
-      { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100' },
-      { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50' },
-      { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50' },
-      { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50' }
-  ];
+  const tabs = KNOWLEDGE_TOPICS;
+  const activeTopic = tabs.find(t => t.id === view);
+  const headerTitle = view === 'overview' ? 'Handbuch' : (activeTopic ? activeTopic.label : 'Handbuch');
+
+  const handleHeaderBack = () => {
+      if (view === 'overview') {
+          if (onGoHome) onGoHome();
+      } else if (onBack) {
+          onBack();
+      } else {
+          setView('overview');
+      }
+  };
 
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen relative">
-      <div className="bg-teal-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-30 shadow-lg shadow-teal-900/10 no-print">
-        <div className="flex items-center gap-3">
+      <div className="bg-teal-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-30 shadow-lg shadow-teal-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+            <HeaderBackButton
+                onClick={handleHeaderBack}
+                title={view === 'overview' ? 'Zurück zu Home' : onBack ? 'Zurück zum vorherigen Rechner' : 'Zurück zur Handbuch-Übersicht'}
+            />
             {view !== 'overview' && (
-                <button onClick={() => setIsMenuOpen(true)} className="p-2 -ml-2 bg-teal-700/50 hover:bg-teal-700 rounded-xl transition-colors border border-teal-500/30 flex items-center justify-center shadow-sm">
-                    <Menu className="w-6 h-6" />
+                <button
+                    type="button"
+                    onClick={() => setIsMenuOpen(true)}
+                    title="Alle Handbuch-Kategorien"
+                    className="p-2 bg-teal-700/50 hover:bg-teal-700 rounded-xl transition-colors border border-teal-500/30 flex items-center justify-center shadow-sm shrink-0"
+                >
+                    <Menu className="w-5 h-5" />
                 </button>
             )}
-            <div>
-                <h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight">Handbuch</h1>
-                <p className="text-teal-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3" />{dateTime}</p>
+            <div className="min-w-0">
+                <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate">
+                    <span className="truncate">{headerTitle}</span>
+                </h1>
+                <p className="text-teal-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5">
+                    <Clock className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{view === 'overview' ? dateTime : `Handbuch · ${dateTime}`}</span>
+                </p>
             </div>
         </div>
         <HeaderLogo />
@@ -7498,18 +8307,18 @@ const ESCOOTER_TUNING_MODELS = [
                                     </li>
                                     <li className="flex gap-3">
                                         <div className="w-6 h-6 rounded bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-black text-[10px] mt-0.5">(1a)</div>
-                                        <div className="pt-1"><strong>3,5 ng/ml</strong> oder mehr THC im Blutserum</div>
+                                        <div className="pt-1"><strong>3,5 ng/ml</strong> oder mehr THC (Cannabis) im Blutserum <span className="text-xs text-slate-500">(seit 22.08.2024)</span></div>
                                     </li>
                                     <li className="flex gap-3">
                                         <div className="w-6 h-6 rounded bg-teal-100 text-teal-700 flex items-center justify-center shrink-0 font-black text-[10px] mt-0.5">(2)</div>
                                         <div className="pt-1">
-                                            Wirkung einer <strong>Anlagensubstanz</strong>:
+                                            Wirkung einer <strong>Anlagensubstanz</strong> (Grenzwerte im Blutserum):
                                             <ul className="mt-2 space-y-1 ml-1 border-l-2 border-teal-100 pl-3">
-                                                <li>Heroin = 10 ng/ml</li>
-                                                <li>Morphin = 10 ng/ml</li>
-                                                <li>Cocain = 75 ng/ml</li>
-                                                <li>Amphetamin = 25 ng/ml</li>
-                                                <li>Methamphetamin = 25 ng/ml</li>
+                                                <li><strong>Morphin / Heroin:</strong> 10 ng/ml</li>
+                                                <li><strong>Benzoylecgonin (Kokain-Abbauprodukt):</strong> 75 ng/ml</li>
+                                                <li><strong>Amphetamin:</strong> 25 ng/ml</li>
+                                                <li><strong>MDMA / MDE / MDA (Ecstasy):</strong> 25 ng/ml</li>
+                                                <li><strong>Methamphetamin:</strong> 25 ng/ml</li>
                                             </ul>
                                             <div className="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl text-xs mt-3 flex gap-2 shadow-sm">
                                                 <Info className="w-5 h-5 shrink-0 text-amber-500" />
@@ -7580,7 +8389,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 <ul className="space-y-3 text-sm text-slate-700 font-medium mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
                                     <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Falsche Dosierung:</strong> Dosierung wird nicht eingehalten oder Konsumvariante ist anders vorgegeben.</span></li>
                                     <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Beikonsum:</strong> Sobald Beikonsum mit anderen Betäubungsmitteln vorliegt.</span></li>
-                                    <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Alkohol:</strong> Sobald Alkohol konsumiert wird. <em className="text-xs text-slate-500 block">(gilt nur bei Anlagensubstanzen, nicht THC)</em></span></li>
+                                    <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Alkohol:</strong> Sobald Alkohol konsumiert wird. <em className="text-xs text-slate-500 block">(Bei ärztlich verordnetem Cannabis schließt § 24a Abs. 1a S. 2 StVG zwar auch den Mischkonsum-Tatbestand § 24a Abs. 2a StVG aus; die 0,5-‰-Grenze nach § 24a Abs. 1 StVG sowie §§ 316, 315c StGB bei Ausfallerscheinungen gelten jedoch unverändert!)</em></span></li>
                                 </ul>
 
                                 <div className="bg-slate-800 text-white p-4 rounded-xl text-sm font-bold flex gap-3 items-center shadow-sm">
@@ -8117,36 +8926,100 @@ const ESCOOTER_TUNING_MODELS = [
             {view === 'btm' && (
                  <div className="space-y-4 animate-in fade-in">
                      <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-                        <div className="flex items-center gap-2 mb-4 text-teal-700 pb-2 border-b border-slate-50">
+                        <div className="flex items-center gap-2 mb-3 text-teal-700 pb-2 border-b border-slate-50">
                             <AlertCircle className="w-5 h-5" />
-                            <h3 className="font-black uppercase tracking-wide text-xs">Nicht geringe Mengen (BtM)</h3>
+                            <h3 className="font-black uppercase tracking-wide text-xs">Nicht geringe Mengen (KCanG &amp; BtMG)</h3>
                         </div>
-                        <ul className="space-y-3 text-sm text-slate-700 mb-5">
-                            <li className="flex justify-between items-center border-b border-slate-50 pb-2">
-                                <span className="font-bold">Marihuana</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 30 g</span><span className="text-[10px] text-slate-400">bis 2024: 150 - 600 g</span></div>
+
+                        <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl mb-4 text-xs text-emerald-900 leading-relaxed">
+                            <strong className="block text-emerald-800 uppercase mb-1">Cannabis (§ 34 Abs. 3 S. 2 Nr. 4 KCanG – kein BtM mehr seit 01.04.2024)</strong>
+                            Verbindlicher Wirkstoffgrenzwert: <strong>7,5 g reines THC</strong>. Der BGH hat diesen Grenzwert ausdrücklich auch für das KCanG bestätigt
+                            <span className="block text-[10px] font-mono text-emerald-700 mt-1">
+                                BGH, Beschl. v. 18.04.2024 – 1 StR 106/24 (sowie Beschl. v. 23.04.2024 – 5 StR 153/24)
+                            </span>
+                        </div>
+
+                        <p className="text-[10px] font-bold uppercase text-slate-400 mb-2">
+                            Verbindliche BGH-Wirkstoffgrenzwerte &amp; grobe Praxis-Bruttoanhaltswerte:
+                        </p>
+
+                        <ul className="space-y-3 text-sm text-slate-700 mb-4">
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Marihuana (KCanG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>7,5 g THC</strong> (BGH 1 StR 106/24)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~30 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach THC-%</span>
+                                </div>
                             </li>
-                            <li className="flex justify-between items-center border-b border-slate-50 pb-2">
-                                <span className="font-bold">Haschisch</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 20 g</span><span className="text-[10px] text-slate-400">bis 2024: 100 g</span></div>
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Haschisch (KCanG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>7,5 g THC</strong> (BGH 1 StR 106/24)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~20 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach THC-%</span>
+                                </div>
                             </li>
-                            <li className="flex justify-between items-center border-b border-slate-50 pb-2">
-                                <span className="font-bold">Ecstasy</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 125 Tab. (~55 g)</span><span className="text-[10px] text-slate-400">bis 2024: 200 KE</span></div>
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Ecstasy / MDMA, MDE, MDA (BtMG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>30 g Base</strong> (BGHSt 42, 255)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~125 Tab.</span>
+                                    <span className="text-[10px] text-slate-400">(~55 g)</span>
+                                </div>
                             </li>
-                            <li className="flex justify-between items-center border-b border-slate-50 pb-2">
-                                <span className="font-bold">Amphetamin</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 15 g</span><span className="text-[10px] text-slate-400">bis 2024: 180 g</span></div>
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Amphetamin (BtMG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>10 g Base</strong> (BGHSt 33, 169)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~15 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach Reinheit</span>
+                                </div>
                             </li>
-                            <li className="flex justify-between items-center border-b border-slate-50 pb-2">
-                                <span className="font-bold">Kokain</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 6 g</span><span className="text-[10px] text-slate-400">bis 2024: 10 g</span></div>
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Methamphetamin / Crystal (BtMG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>5 g Base</strong> (BGHSt 53, 89)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~6–8 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach Reinheit</span>
+                                </div>
                             </li>
-                            <li className="flex justify-between items-center pb-2">
-                                <span className="font-bold">Heroin</span>
-                                <div className="text-right"><span className="font-black text-teal-600 block">ab 3 g</span><span className="text-[10px] text-slate-400">bis 2024: 10 g</span></div>
+                            <li className="flex justify-between items-start gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <span className="font-bold block">Kokain (BtMG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>5 g Hydrochlorid</strong> (BGHSt 33, 133)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~6 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach Reinheit</span>
+                                </div>
+                            </li>
+                            <li className="flex justify-between items-start gap-2 pb-1">
+                                <div>
+                                    <span className="font-bold block">Heroin (BtMG)</span>
+                                    <span className="text-[10px] text-slate-500 block">Wirkstoff: <strong>1,5 g Hydrochlorid</strong> (BGHSt 32, 162)</span>
+                                </div>
+                                <div className="text-right shrink-0">
+                                    <span className="font-black text-teal-600 block">Brutto ~3 g</span>
+                                    <span className="text-[10px] text-slate-400">je nach Reinheit</span>
+                                </div>
                             </li>
                         </ul>
+
+                        <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-[11px] text-amber-900 flex gap-2 items-start">
+                            <Info className="w-4 h-4 shrink-0 text-amber-500 mt-0.5" />
+                            <span>Rechtlich maßgeblich ist stets der <strong>Wirkstoffgehalt</strong> (Gutachten). Die Bruttoangaben dienen lediglich als grober erster Anhaltswert vor Ort.</span>
+                        </div>
                      </div>
                  </div>
             )}
@@ -8281,6 +9154,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <li>Rotes Rücklicht & Reflektor (hinten) (§ 5 eKFV)</li>
                                             <li>Orange Reflektoren (seitlich) (§ 5 eKFV)</li>
                                             <li>Helltönende Glocke (Klingel) (§ 6 eKFV)</li>
+                                            <li><strong>Fahrtrichtungsanzeiger (Blinker):</strong> Pflicht ab <strong>01.01.2027</strong> für neu in den Verkehr gebrachte E-Scooter (§ 15 Abs. 4 eKFV n. F.; keine Nachrüstpflicht für Bestandsfahrzeuge mit Genehmigung vor dem 01.04.2026)</li>
                                         </ul>
                                     </div>
                                     
@@ -9600,7 +10474,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 justify-between">
                                     <div className="flex-1 text-sm text-slate-700 leading-relaxed font-medium space-y-3">
                                         <p>1. Wenn <strong>b größer c</strong>, dann besteht <strong className="text-red-600">Kippgefahr</strong>.</p>
-                                        <p>2. Somit müssen alle Beschleunigungswerte gemäß der VDI 2700 erhöht werden.</p>
+                                        <p>2. Gemäß VDI 2700 Blatt 2 werden die Beschleunigungswerte <strong>zu den Seiten und nach hinten</strong> mit dem Faktor <strong>1,2</strong> erhöht. Der Beschleunigungswert <strong>nach vorne bleibt unverändert</strong>.</p>
                                     </div>
                                     <div className="flex-shrink-0 bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm w-[160px] sm:w-[180px]">
                                         <svg viewBox="0 0 200 240" className="w-full h-auto mx-auto block">
@@ -9661,6 +10535,10 @@ const ESCOOTER_TUNING_MODELS = [
                                             </tr>
                                         </tbody>
                                     </table>
+                                </div>
+                                <div className="mt-3 bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-[11px] text-amber-900 flex gap-2 items-start">
+                                    <RotateCw className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                                    <span><strong>Kippgefährdete Ladung (VDI 2700 Blatt 2):</strong> Nur die Beschleunigungsbeiwerte <strong>zur Seite</strong> und <strong>nach hinten</strong> werden mit dem Faktor <strong>1,2</strong> multipliziert; der Wert <strong>nach vorne</strong> bleibt unverändert.</span>
                                 </div>
                             </div>
 
@@ -9765,8 +10643,8 @@ const ESCOOTER_TUNING_MODELS = [
                                         <div className="font-black text-emerald-800 uppercase mb-1.5">3. Code XL (Zertifizierter Aufbau)</div>
                                         <ul className="space-y-1 text-emerald-900 list-disc list-inside">
                                             <li><strong>Stirnwand:</strong> 50 % der Nutzlast (ohne Deckelung)</li>
-                                            <li><strong>Seite:</strong> 30 % der Nutzlast</li>
-                                            <li><strong>Heck:</strong> 40 % der Nutzlast</li>
+                                            <li><strong>Seite:</strong> 40 % der Nutzlast</li>
+                                            <li><strong>Heck:</strong> 30 % der Nutzlast</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -10374,8 +11252,14 @@ const ESCOOTER_TUNING_MODELS = [
                                 <span className="text-[10px] text-slate-500 leading-tight">Herstellungsdatum:<br/>14. Kalenderwoche 2023</span>
                             </div>
                             <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col items-center text-center">
-                                <span className="font-black text-slate-700 text-sm mb-1 bg-white px-2 py-0.5 rounded shadow-sm">M+S / ????</span>
-                                <span className="text-[10px] text-slate-500 leading-tight">Winterreifen<br/>(Alpine-Symbol Pflicht ab 10/24)</span>
+                                <span className="font-black text-slate-700 text-sm mb-1 bg-white px-2 py-0.5 rounded shadow-sm inline-flex items-center gap-1.5">
+                                    <svg viewBox="0 0 28 24" className="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M2 20 L10 5 L14 11 L18 3 L26 20 Z" />
+                                        <path d="M14 12 V18 M11.5 13.5 L16.5 16.5 M16.5 13.5 L11.5 16.5" strokeWidth="1.5" />
+                                    </svg>
+                                    <span>3PMSF</span>
+                                </span>
+                                <span className="text-[10px] text-slate-500 leading-tight">Winterreifen (Alpine-Symbol)<br/>seit 01.10.2024 allein zulässig (reines M+S genügt nicht mehr)</span>
                             </div>
                         </div>
 
@@ -10504,7 +11388,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
                                     <BkatRow title="Führerschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '204100', cost: '10 €' }]} />
                                     <BkatRow title="Führerschein zur Fahrgastbeförderung nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '248100', cost: '10 €' }]} />
-                                    <BkatRow title="Fahrzeugschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '811100', cost: '10 €' }]} />
+                                    <BkatRow title="Fahrzeugschein (ZB I) nicht mitgeführt (§ 13 Abs. 6 FZV)" fines={[{ role: 'Fahrer', tbnr: '813124', cost: '10 €', note: 'Im Inland erfüllt auch der digitale Fahrzeugschein (i-Kfz-App) die Mitführpflicht (seit 11/2025; seit 03/2026 auch für Unternehmen).' }]} />
                                     <BkatRow title="Genehmigungsurkunde (Gelb) nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: 'P21800', cost: 'Anzeige' }]} />
                                     <BkatRow title="Genehmigungsurkunde (Gelb) abgelaufen / nicht vorhanden" fines={[{ role: 'Fahrer', tbnr: 'P20600', cost: 'Anzeige' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
@@ -10606,18 +11490,21 @@ const ESCOOTER_TUNING_MODELS = [
                                     {/* Geltungsbereich */}
                                     <div className="bg-orange-50 border border-orange-200 p-4 rounded-xl shadow-sm text-sm text-orange-900 leading-relaxed">
                                         <h4 className="font-bold mb-1">Geltungsbereich (Güterverkehr)</h4>
-                                        <p><strong>FPersV (National):</strong> Fahrzeuge über 2,8 t bis 3,5 t zGM.</p>
+                                        <p><strong>FPersV (National):</strong> Fahrzeuge über 2,8 t bis 3,5 t zGM (innerdeutsch, soweit nicht VO (EG) 561/2006 gilt).</p>
 
-                                        <p><strong>VO (EG) 561/2006 (EU):</strong> Fahrzeuge über 3,5 t zGM.</p>
-                                        <p><strong>AETR (Drittstaten) :</strong> Fahrzeuge über 3,5 t zGM.</p>
+                                        <p><strong>VO (EG) 561/2006 (EU / EWR / CH):</strong> Fahrzeuge über 3,5 t zGM sowie <strong>seit 01.07.2026 auch über 2,5 t bis 3,5 t zGM</strong> im grenzüberschreitenden gewerblichen Güterverkehr und bei Kabotage (Art. 2 Abs. 1 lit. aa).</p>
+                                        <p><strong>AETR (Drittstaaten):</strong> Fahrzeuge über 3,5 t zGM.</p>
 
 
-                                        <div className="mt-3 p-3 bg-[#fef3c7] border-2 border-dashed border-emerald-700 rounded-lg shadow-sm">
-                                            <p className="text-[11px] text-slate-800 leading-snug mb-2 font-bold italic">
-                                                Mitgliedsstaaten des AETR: Albanien, Andorra, Armenien, Aserbaidschan, Bosnien und Herzegowina, Georgien, Kasachstan, Liechtenstein, Nordmazedonien, Moldawie, Monaco, Montenegro, Norwegen, die Russische Föderation, San Marino, Schweiz, Serbien, Tadschikistan, Türkei, Turkmenistan, Ukraine, Usbekistan und Weißrussland
+                                        <div className="mt-3 p-3 bg-[#fef3c7] border-2 border-dashed border-emerald-700 rounded-lg shadow-sm space-y-1.5">
+                                            <p className="text-[11px] text-slate-800 leading-snug font-bold italic">
+                                                AETR-Drittstaaten (außerhalb EU/EWR/CH): Albanien, Andorra, Armenien, Aserbaidschan, Bosnien und Herzegowina, Georgien, Kasachstan, Moldau, Monaco, Montenegro, Nordmazedonien, Russische Föderation, San Marino, Serbien, Tadschikistan, Türkei, Turkmenistan, Ukraine, Usbekistan, Vereinigtes Königreich (UK) und Weißrussland.
+                                            </p>
+                                            <p className="text-[11px] text-emerald-900 font-bold">
+                                                Hinweis EU / EWR / Schweiz: Bei Fahrten innerhalb der EU sowie zwischen EU, EWR (Norwegen, Island, Liechtenstein) und der Schweiz gilt die VO (EG) 561/2006 – nicht AETR!
                                             </p>
                                             <p className="text-xs font-black text-red-600">
-                                                Sobald ein Teil der Beförderungsstrecke ein Land des AETR berührt, gilt das AETR auf der gesamten Fahrtstrecke.
+                                                Sobald ein Teil der Beförderungsstrecke ein AETR-Drittland berührt, gilt das AETR auf der gesamten Fahrtstrecke.
                                             </p>
                                         </div>
                                     </div>
@@ -10722,14 +11609,14 @@ const ESCOOTER_TUNING_MODELS = [
 
                                     {/* Nachrüstpflicht DiKO */}
                                     <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm mt-4">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><CreditCard className="w-4 h-4 text-slate-400"/> Nachrüstpflicht Digitales Kontrollgerät</h4>
-                                        <p className="text-[10px] text-slate-500 font-medium mb-3 uppercase tracking-wide">Für den internationalen Verkehr</p>
+                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><CreditCard className="w-4 h-4 text-slate-400"/> Nachrüstpflicht Digitales Kontrollgerät (in Kraft)</h4>
+                                        <p className="text-[10px] text-slate-500 font-medium mb-3 uppercase tracking-wide">Für den internationalen gewerblichen Verkehr</p>
                                         
                                         <div className="space-y-3 text-sm text-slate-700">
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                                                 <span>KFZ mit analogem / digitalem DiKO <strong>über 3,5 t</strong></span>
                                                 <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">ab 31.12.2024</span>
+                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 31.12.2024</span>
                                                     <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
                                                 </div>
                                             </div>
@@ -10737,15 +11624,15 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                                                 <span>KFZ mit intelligentem DiKO <strong>über 3,5 t</strong></span>
                                                 <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">ab 18.08.2025</span>
+                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 18.08.2025</span>
                                                     <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
                                                 </div>
                                             </div>
                                             
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                <span>KFZ <strong>über 2,5 t</strong></span>
+                                                <span>KFZ <strong>über 2,5 t bis 3,5 t</strong> (grenzüberschreitend / Kabotage)</span>
                                                 <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">ab 01.07.2026</span>
+                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 01.07.2026</span>
                                                     <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
                                                 </div>
                                             </div>
@@ -10764,26 +11651,26 @@ const ESCOOTER_TUNING_MODELS = [
                                 </div>
                                 
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1 mb-4">
-                                    <BkatRow title="Tageskontrollblatt nicht ausgefüllt / falsch ausgefüllt (§ 1 (6) FPersV)" fines={[{ tbnr: 'TBNr.: 515 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Bescheinigung über berücksichtigungsfreie Tage nicht mitgeführt (§ 20 (1) FPersV)" fines={[{ tbnr: 'TBNr.: 547 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Abgelaufene Fahrerkarte (muss mind. 28 Tage mitgeführt werden) (§ 6 FPersV)" fines={[{ tbnr: 'TBNr.: 543 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                    <BkatRow title="Tageskontrollblatt nicht ausgefüllt / falsch ausgefüllt (§ 1 (6) FPersV – Mitführpflicht 28 Tage)" fines={[{ tbnr: 'TBNr.: 515 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                    <BkatRow title="Bescheinigung über berücksichtigungsfreie Tage nicht mitgeführt (§ 20 (1) FPersV – 28 Tage)" fines={[{ tbnr: 'TBNr.: 547 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                    <BkatRow title="Abgelaufene Fahrerkarte (EU seit 31.12.2024: mind. 56 Tage mitführen; national 2,8–3,5 t: 28 Tage) (§ 6 FPersV / Art. 36 VO 165/2014)" fines={[{ tbnr: 'TBNr.: 543 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
                                     <BkatRow title="Abgelaufene/keine Berufskraftfahrerqualifikation (§ 2 (1) BKrFQG)" fines={[{ tbnr: 'TBNr (BKrFQG).: 3 ', cost: '500 €', note: 'Klassen C1, C1E, C, CE, D1, D1E, D, DE' }]} />
                                     <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Drittstaatler braucht Fahrerbescheinigung bei Beschäftigung bei einer EU-Firma (auch Beifahrer zur Berufsausbildung)</div>
                                     <div className="h-px bg-slate-200 w-full my-2"></div>
                                     
                                     
-                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle nicht möglich) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EG) 165/2014" fines={[{ tbnr: 'TBNr.: 531 / 315', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle erschwert) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EG) 165/2014" fines={[{ tbnr: 'TBNr.: 315 / 531', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
+                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle nicht möglich) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EU) 165/2014" fines={[{ tbnr: 'TBNr.: 531 / 315', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle erschwert) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EU) 165/2014" fines={[{ tbnr: 'TBNr.: 315 / 531', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
                                     <div className="h-px bg-slate-200 w-full my-2"></div>
 
                                     <BkatRow title="EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) nicht mitgeführt" fines={[{ tbnr: 'TBNr.: (GüKG) II-1.1', cost: '125 €', note: 'ab 21.05.2022 > über 2,5 t im grenzüberschreitenden Güterverkehr' }]} />
                                     <div className="h-px bg-slate-200 w-full my-2"></div>
 
-                                    <BkatRow title="Länderkennung nicht gesetzt (Beginn/Ende)" fines={[{ tbnr: 'TBNr.: 320 (FPersG)', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
-                                    <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Bei VO (EG) 165/2024 nur innerhalb Deutschlands möglich (Beginn/Ende)<br/>Bei AETR innerhalb/außerhalb Deutschlands möglich (Beginn/Ende)</div>
+                                    <BkatRow title="Länderkennung nicht gesetzt (Beginn / Ende / Grenzübertritt)" fines={[{ tbnr: 'TBNr.: 320 (FPersG)', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
+                                    <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Bei VO (EU) 165/2014 (Art. 34 Abs. 7) EU-weit: Beginn/Ende sowie nach jedem Grenzübertritt (sofern kein Smart Tacho 2 automatisch speichert).<br/>Bei AETR innerhalb/außerhalb Deutschlands (Beginn/Ende).</div>
                                     <div className="h-px bg-slate-200 w-full my-2"></div>
 
-                                    <BkatRow title="28 Tage (Tachoscheiben) bei analogem Tachograph nicht vorweisen (Art. 36 (1,2) VO)" fines={[{ tbnr: 'TBNr.: 322 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                    <BkatRow title="56 Tage (laufender Tag + vorangegangene 56 Kalendertage; gilt seit 31.12.2024) Tachoscheiben/Nachweise nicht vorweisen (Art. 36 (1,2) VO (EU) 165/2014)" fines={[{ tbnr: 'TBNr.: 322 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
                                     <BkatRow title="DiKO verbaut, jedoch nicht benutzt (Deutsches Fahrzeug) (§ 2 (1) FPersV)" fines={[{ tbnr: 'TBNr.: 530 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
                                     <BkatRow title="DiKO verbaut, jedoch nicht benutzt (EU) (Art. 3 (1) VO (EG) 165/2014)" fines={[{ tbnr: 'TBNr.: 301 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
                                     <BkatRow title="DiKO verbaut, jedoch nicht benutzt (AETR) (§19 S. 2 FPersV)" fines={[{ tbnr: 'TBNr.: 546 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
@@ -10846,7 +11733,13 @@ const ESCOOTER_TUNING_MODELS = [
             )}
 
             {/* WAFFENGESETZ */}
-            {view === 'waffg' && <WaffgKnowledgeSection />}
+            {view === 'waffg' && (
+                <WaffgKnowledgeSection
+                    initialCategory={initialWaffgCat}
+                    initialWeaponId={initialWaffgWeaponId}
+                    initialSearch={initialWaffgSearch}
+                />
+            )}
       </div>
       <AppVersionFooter />
     </div>
@@ -10854,14 +11747,20 @@ const ESCOOTER_TUNING_MODELS = [
 }
 
 // --- INFO VIEW ---
-function InfoView() {
+function InfoView({ onBack }) {
   const dateTime = useDateTime();
   const [view, setView] = useState('impressum'); 
 
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-      <div className="bg-slate-800/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-slate-900/10 no-print">
-        <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><FileText className="w-6 h-6 shrink-0" />Rechtliche Hinweise</h1><p className="text-slate-400 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+      <div className="bg-slate-800/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-slate-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><FileText className="w-5 h-5 shrink-0" /><span className="truncate">Rechtliche Hinweise</span></h1>
+            <p className="text-slate-400 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+          </div>
+        </div>
         <HeaderLogo />
       </div>
       <div className="p-3">
@@ -10878,7 +11777,7 @@ function InfoView() {
                     <h3 className="font-black uppercase tracking-wide text-slate-700 mb-5 text-center">Impressum</h3>
                     <div className="space-y-5 text-sm text-slate-600">
                         <div>
-                            <p className="font-bold text-slate-800 mb-1">Angaben gemäß § 5 TMG</p>
+                            <p className="font-bold text-slate-800 mb-1">Angaben gemäß § 5 DDG</p>
                             <p>Simon Demel</p>
                             <p>Ellen-Gottlieb Straße 15</p>
                             <p>79106 Freiburg im Breisgau</p>
@@ -10937,13 +11836,19 @@ function InfoView() {
 }
 
 // --- DONATE VIEW (NEU) ---
-function DonateView() {
+function DonateView({ onBack }) {
   const dateTime = useDateTime();
 
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-      <div className="bg-pink-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-pink-900/10 no-print">
-        <div><h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><Heart className="w-6 h-6 shrink-0" />Spenden</h1><p className="text-pink-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" />{dateTime}</p></div>
+      <div className="bg-pink-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-pink-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Heart className="w-5 h-5 shrink-0" /><span className="truncate">Spenden</span></h1>
+            <p className="text-pink-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+          </div>
+        </div>
         <HeaderLogo />
       </div>
       <div className="p-4 animate-in fade-in duration-300 pb-24 no-print">
@@ -11005,6 +11910,7 @@ const FEV_KEYS = [
   { k: '01', t: 'Korrektur des Sehvermögens und/oder Augenschutz', d: 'Übergeordnete Schlüsselzahl für Sehhilfen' },
   { k: '01.01', t: 'Brille', d: 'Korrektur des Sehvermögens durch Brille' },
   { k: '01.02', t: 'Kontaktlinse(n)', d: 'Korrektur des Sehvermögens durch Kontaktlinse(n)' },
+  { k: '01.03', t: 'Schutzbrille', d: 'Korrektur des Sehvermögens durch Schutzbrille' },
   { k: '01.05', t: 'Augenschutz', d: 'Korrektur des Sehvermögens durch Augenschutz' },
   { k: '01.06', t: 'Brille oder Kontaktlinsen', d: 'Korrektur des Sehvermögens durch Brille oder Kontaktlinsen' },
   { k: '01.07', t: 'Spezifische optische Hilfe', d: 'Korrektur des Sehvermögens durch spezifische optische Hilfe' },
@@ -11111,7 +12017,7 @@ const FEV_KEYS = [
   { k: '81', t: 'Alter zweirädrige Kfz (<21)', d: 'Nur für Inhaber einer Fahrerlaubnis für zweirädrige Kraftfahrzeuge der Klasse A, die das 21. Lebensjahr noch nicht vollendet haben' },
   { k: '95', t: 'Berufskraftfahrer (BKrFQG)', d: 'Kraftfahrer, der Inhaber eines Befähigungsnachweises ist (Berufskraftfahrerqualifikationsgesetz)' },
   { k: '96', t: 'Klasse B96 (Gespanne bis 4.250 kg)', d: 'Fahrzeuge der Klasse B mit einem Anhänger über 750 kg zGM, wobei die zGM der Kombination 3.500 kg übersteigt, aber nicht mehr als 4.250 kg beträgt' },
-  { k: '97', t: 'Keine Berechtigung für Klasse C1 (Erweiterung)', d: 'Nicht berechtigt zum Führen von Fahrzeugen der Klasse C1, die in den Geltungsbereich der Verordnung (EWG) Nr. 3821/85 fallen' },
+  { k: '97', t: 'Keine Berechtigung für Klasse C1 (Erweiterung)', d: 'Nicht berechtigt zum Führen eines Fahrzeugs der Klasse C1, das in den Geltungsbereich der Verordnung (EU) Nr. 165/2014 fällt' },
   { k: '104', t: 'Gültiges ärztliches Attest mitführen', d: 'Muss ein gültiges ärztliches Attest mitführen' },
   { k: '171', t: 'Klasse C1 auch gültig für Kraftfahrzeuge der Klasse D', d: 'Klasse C1, auch gültig für Kraftfahrzeuge der Klasse D bis 7.500 kg zGM, jedoch ohne Fahrgäste' },
   { k: '172', t: 'Klasse C auch gültig für Kraftfahrzeuge der Klasse D', d: 'Klasse C, auch gültig für Kraftfahrzeuge der Klasse D, jedoch ohne Fahrgäste' },
@@ -11142,10 +12048,40 @@ const FEV_KEYS = [
   { k: '197', t: 'Prüfung auf Automatik, Schaltkompetenz nachgewiesen', d: 'Die Prüfung wurde auf einem Kraftfahrzeug mit Automatikgetriebe abgelegt und eine praktische Ausbildung zum Führen von Fahrzeugen der Klasse B mit Schaltgetriebe wurde absolviert (§ 17a FeV)' }
 ];
 
-function DriverLicenseModule() {
+// Hilfsfunktion: findet Schlüsselzahlen auch bei weggelassener führender Null (z. B. 1.01 oder 1.1 -> 01.01)
+const normalizeKeySegment = (seg) => {
+  if (!seg) return '';
+  const stripped = seg.replace(/^0+/, '');
+  return stripped === '' ? '0' : stripped;
+};
+
+const matchesFevKey = (keyCode, rawQuery) => {
+  const q = rawQuery.trim();
+  if (!q) return false;
+  if (keyCode.startsWith(q)) return true;
+  const kParts = keyCode.split('.');
+  const qParts = q.split('.');
+  if (qParts.length === 1) {
+    return normalizeKeySegment(kParts[0]).startsWith(normalizeKeySegment(qParts[0]));
+  }
+  if (kParts.length < 2) return false;
+  return (
+    normalizeKeySegment(kParts[0]) === normalizeKeySegment(qParts[0]) &&
+    (kParts[1].startsWith(qParts[1]) || normalizeKeySegment(kParts[1]).startsWith(normalizeKeySegment(qParts[1])))
+  );
+};
+
+function DriverLicenseModule({ onBack, deepLink }) {
   const [subTab, setSubTab] = useState('keys'); // 'keys', 'classes'
   const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Reagiert auf Direktsprünge aus der globalen Startseiten-Suche
+  useEffect(() => {
+    if (!deepLink) return;
+    if (deepLink.subTab) setSubTab(deepLink.subTab);
+    if (typeof deepLink.query === 'string') setSearchQuery(deepLink.query);
+  }, [deepLink]);
 
   const handleSearchChange = (e) => {
     // Erlaubt nur Zahlen und Punkte
@@ -11155,15 +12091,18 @@ function DriverLicenseModule() {
 
   // Gefilterte Keys werden NUR berechnet, wenn auch ein Suchbegriff vorhanden ist
   const filteredKeys = searchQuery 
-    ? FEV_KEYS.filter(k => k.k.startsWith(searchQuery))
+    ? FEV_KEYS.filter(k => matchesFevKey(k.k, searchQuery))
     : [];
 
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
-      <div className="bg-sky-700/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-sky-900/10 no-print">
-        <div>
-          <h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight"><CreditCard className="w-6 h-6 shrink-0" /> Führerschein</h1>
-          <p className="text-sky-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8"><Clock className="w-3 h-3" /> {dateTime}</p>
+      <div className="bg-sky-700/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-sky-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><CreditCard className="w-5 h-5 shrink-0" /><span className="truncate">Führerschein</span></h1>
+            <p className="text-sky-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" /> {dateTime}</p>
+          </div>
         </div>
         <HeaderLogo />
       </div>
@@ -11187,7 +12126,7 @@ function DriverLicenseModule() {
                 <input 
                   type="text" 
                   inputMode="decimal"
-                  placeholder="Suche nach Schlüsselzahl (z. B. 01.01)..." 
+                  placeholder="Suche nach Schlüsselzahl (z. B. 01.01 oder 1.01)..." 
                   value={searchQuery}
                   onChange={handleSearchChange}
                   className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-sky-600 focus:outline-none placeholder:text-slate-400"
@@ -11298,7 +12237,7 @@ const EU_VISA_COUNTRIES = [
   { name: 'Costa Rica', status: 'visa_free' },
   { name: 'Dominica', status: 'visa_free' },
   { name: 'El Salvador', status: 'visa_free', priv41: 2 },
-  { name: 'Georgien', status: 'visa_free', biometricRequired: true },
+  { name: 'Georgien', status: 'visa_free', biometricRequired: true, note: 'Normale biometrische Reisepässe visumfrei; Visumfreiheit für georgische Diplomaten- und Dienstpässe ausgesetzt.' },
   { name: 'Grenada', status: 'visa_free' },
   { name: 'Guatemala', status: 'visa_free' },
   { name: 'Heiliger Stuhl (Vatikanstadt)', status: 'visa_free' },
@@ -11330,7 +12269,7 @@ const EU_VISA_COUNTRIES = [
   { name: 'Salomonen', status: 'visa_free' },
   { name: 'Samoa', status: 'visa_free' },
   { name: 'San Marino', status: 'visa_free', priv41: 2 },
-  { name: 'Serbien', status: 'visa_free', biometricRequired: true, note: 'Ohne Pässe der Koordinationsdirektion Belgrad (Koordinaciona uprava).' },
+  { name: 'Serbien', status: 'visa_free', biometricRequired: true },
   { name: 'Seychellen', status: 'visa_free' },
   { name: 'Singapur', status: 'visa_free' },
   { name: 'St. Kitts und Nevis', status: 'visa_free' },
@@ -11544,7 +12483,7 @@ const BESCHV_EXCEPTIONS = [
   }
 ];
 
-function StayCalculator() {
+function StayCalculator({ onBack }) {
   const dateTime = useDateTime();
   const todayIso = new Date().toISOString().split('T')[0];
 
@@ -11839,14 +12778,17 @@ function StayCalculator() {
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
       {/* HEADER */}
-      <div className="bg-emerald-700/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-emerald-900/10 no-print">
-        <div>
-          <h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight">
-            <Globe className="w-6 h-6 shrink-0" /> Aufenthaltsrechner
-          </h1>
-          <p className="text-emerald-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8">
-            <Clock className="w-3 h-3" /> {dateTime}
-          </p>
+      <div className="bg-emerald-700/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-emerald-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate">
+              <Globe className="w-5 h-5 shrink-0" /> <span className="truncate">Aufenthaltsrechner</span>
+            </h1>
+            <p className="text-emerald-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5">
+              <Clock className="w-3 h-3 shrink-0" /> {dateTime}
+            </p>
+          </div>
         </div>
         <HeaderLogo />
       </div>
@@ -12279,22 +13221,186 @@ function StayCalculator() {
 }
 
 // --- Home VIEW ---
-const HomeView = ({ onSelect }) => {
+const HomeView = ({ onSelect, onQuickJump }) => {
     const dateTime = useDateTime();
+    const [globalQuery, setGlobalQuery] = useState('');
     
     // --- HIER UPDATE TEXT EINTRAGEN ---
-    const updateText = "‼️ Update 4.2: Aufenthaltsrechner integriert";
+    const updateText = "‼️ Update 4.3: Waffengesetz & Aufenthaltsrechner integriert";
 
     const tiles = [
-        { id: 'age', title: 'Altersrechner', icon: Calendar, color: 'text-purple-500', bg: 'bg-purple-50', desc: '' },
-        { id: 'stay', title: 'Aufenthaltsrechner', icon: Globe, color: 'text-emerald-600', bg: 'bg-emerald-50', desc: 'EU-Visum-VO o BeschV' },
-        { id: 'bkat', title: 'BKat', icon: ConstructionConeIcon, color: 'text-orange-500', bg: 'bg-orange-50', desc: 'Bußgeldkatalog' },
-        { id: 'license', title: 'Führerschein', icon: CreditCard, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen o Klassen' },
-        { id: 'speed', title: 'Geschwindigkeit', icon: Gauge, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser o Hinterherfahren' },
-        { id: 'weight', title: 'Gewichte & Holz', icon: Scale, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung o Holzgewicht' },
-        { id: 'lashing', title: 'Ladungssicherung', icon: Truck, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren o Diagonalzurren o PKW-Transporter' },
-        { id: 'knowledge', title: 'Wissensdatenbank', icon: BookOpen, color: 'text-teal-500', bg: 'bg-teal-50', desc: '' }
+        { id: 'age', title: 'Altersrechner', icon: Calendar, color: 'text-purple-500', bg: 'bg-purple-50', desc: '', keywords: 'alter geburtsdatum geburtstag jahre' },
+        { id: 'stay', title: 'Aufenthaltsrechner', icon: StayPassportIcon, color: 'text-emerald-600', bg: 'bg-emerald-50', desc: 'EU-Visum-VO o BeschV', keywords: 'visum schengen 90 180 tage drittstaat beschv aufenthg arbeitserlaubnis pass' },
+        { id: 'bkat', title: 'BKat', icon: BkatHomeIcon, color: 'text-orange-500', bg: 'bg-orange-50', desc: 'Bußgeldkatalog', keywords: 'bußgeld tbnr tatbestand punkte fahrverbot stvo fzv stvzo' },
+        { id: 'license', title: 'Führerschein', icon: CreditCard, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen o Klassen', keywords: 'fahrerlaubnis fev schlüsselzahl klasse am a1 a2 b96 be c1 ce d1 de' },
+        { id: 'speed', title: 'Geschwindigkeit', icon: Gauge, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser o Hinterherfahren', keywords: 'blitzer toleranz tacho tempo überschreitung autobahn innerorts außerorts' },
+        { id: 'weight', title: 'Gewichte & Holz', icon: Scale, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung o Holzgewicht', keywords: 'waage zgm toleranz anhänger zug festmeter raummaß fichte buche eiche' },
+        { id: 'lashing', title: 'Ladungssicherung', icon: Truck, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren o Diagonalzurren o PKW-Transporter', keywords: 'lasi gurt stf lc reibwert winkel formschluss code l xl pkw transporter' },
+        { id: 'knowledge', title: 'Wissensdatenbank', icon: BookOpen, color: 'text-teal-500', bg: 'bg-teal-50', desc: '', keywords: 'handbuch nachschlagewerk wissen regeln gesetze' }
     ];
+
+    // Globale Schnellsuche über Module, Handbuch, WaffG, Führerschein-Schlüsselzahlen/-Klassen & BKat
+    const quickResults = React.useMemo(() => {
+        const raw = globalQuery.trim();
+        const q = raw.toLowerCase();
+        if (!q) return [];
+
+        const results = [];
+
+        // 1. Module / Rechner
+        tiles.forEach((tile) => {
+            const hay = `${tile.title} ${tile.desc} ${tile.keywords}`.toLowerCase();
+            if (hay.includes(q)) {
+                results.push({
+                    id: `mod-${tile.id}`,
+                    group: 'Modul',
+                    badgeClass: 'bg-indigo-100 text-indigo-700',
+                    title: tile.title,
+                    subtitle: tile.desc || 'Rechner & Modul öffnen',
+                    icon: tile.icon,
+                    iconColor: tile.color,
+                    iconBg: tile.bg,
+                    action: { type: 'tab', tabId: tile.id }
+                });
+            }
+        });
+
+        // 2. Handbuch-Themen
+        KNOWLEDGE_TOPICS.forEach((topic) => {
+            const hay = `${topic.label} ${topic.keywords}`.toLowerCase();
+            if (hay.includes(q)) {
+                results.push({
+                    id: `kb-${topic.id}`,
+                    group: 'Handbuch',
+                    badgeClass: 'bg-teal-100 text-teal-700',
+                    title: topic.label,
+                    subtitle: 'Wissensdatenbank',
+                    icon: topic.icon,
+                    iconColor: topic.color,
+                    iconBg: topic.bg,
+                    action: { type: 'knowledge', viewId: topic.id }
+                });
+            }
+        });
+
+        // 3. Waffengesetz – einzelne Waffen (inkl. Direktsprung in Detail-Modal)
+        const waffgMatches = WAFFG_ITEMS.filter((item) =>
+            item.name.toLowerCase().includes(q) ||
+            item.shortRef.toLowerCase().includes(q) ||
+            item.definition.toLowerCase().includes(q) ||
+            item.badge.toLowerCase().includes(q)
+        ).slice(0, 6);
+
+        waffgMatches.forEach((item) => {
+            results.push({
+                id: `waffg-${item.id}`,
+                group: 'WaffG',
+                badgeClass: item.status === 'verboten' ? 'bg-red-100 text-red-700' : item.status === 'erlaubnis' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700',
+                title: item.name,
+                subtitle: `${item.badge} · ${item.shortRef}`,
+                icon: ShieldAlert,
+                iconColor: 'text-red-600',
+                iconBg: 'bg-red-50',
+                action: { type: 'waffg_item', itemId: item.id }
+            });
+        });
+
+        // 4. Waffengesetz – Begriffsbestimmungen (Anlage 1)
+        const defMatches = [];
+        WAFFG_DEFINITIONS.forEach((grp) => {
+            grp.items.forEach((def) => {
+                if (
+                    def.term.toLowerCase().includes(q) ||
+                    def.text.toLowerCase().includes(q)
+                ) {
+                    defMatches.push({ ...def, groupTitle: grp.groupTitle });
+                }
+            });
+        });
+        defMatches.slice(0, 3).forEach((def, idx) => {
+            results.push({
+                id: `waffg-def-${idx}-${def.nr}`,
+                group: 'WaffG-Begriff',
+                badgeClass: 'bg-rose-100 text-rose-700',
+                title: def.term,
+                subtitle: `Anlage 1 (${def.nr})`,
+                icon: BookOpen,
+                iconColor: 'text-rose-600',
+                iconBg: 'bg-rose-50',
+                action: { type: 'waffg_def', search: def.term }
+            });
+        });
+
+        // 5. Führerschein-Schlüsselzahlen (auch ohne führende Null, z. B. 1.01 -> 01.01)
+        const isNumericKeyQuery = /^[0-9.]+$/.test(raw);
+        const keyMatches = FEV_KEYS.filter((item) =>
+            (isNumericKeyQuery && matchesFevKey(item.k, raw)) ||
+            item.k.toLowerCase().includes(q) ||
+            item.t.toLowerCase().includes(q) ||
+            item.d.toLowerCase().includes(q)
+        ).slice(0, 5);
+
+        keyMatches.forEach((item) => {
+            results.push({
+                id: `fev-key-${item.k}`,
+                group: 'Schlüsselzahl',
+                badgeClass: 'bg-sky-100 text-sky-700',
+                title: `${item.k} – ${item.t}`,
+                subtitle: item.d,
+                icon: CreditCard,
+                iconColor: 'text-sky-600',
+                iconBg: 'bg-sky-50',
+                action: { type: 'license_key', query: item.k }
+            });
+        });
+
+        // 6. Führerscheinklassen (§ 6 FeV)
+        const classMatches = FEV_CLASSES.filter((cls) =>
+            cls.c.toLowerCase() === q ||
+            cls.t.toLowerCase().includes(q) ||
+            (q.length >= 2 && cls.c.toLowerCase().startsWith(q))
+        ).slice(0, 3);
+
+        classMatches.forEach((cls) => {
+            results.push({
+                id: `fev-cls-${cls.c}`,
+                group: 'FE-Klasse',
+                badgeClass: 'bg-sky-100 text-sky-700',
+                title: `Klasse ${cls.c} – ${cls.t}`,
+                subtitle: cls.d,
+                icon: CreditCard,
+                iconColor: 'text-sky-600',
+                iconBg: 'bg-sky-50',
+                action: { type: 'license_classes' }
+            });
+        });
+
+        // 7. Direkter BKat-Suchvorschlag (besonders hilfreich bei TBNR-Ziffern oder Verkehrsstichwörtern)
+        if (raw.length >= 2) {
+            results.push({
+                id: 'bkat-direct-jump',
+                group: 'BKat',
+                badgeClass: 'bg-orange-100 text-orange-700',
+                title: `Im Bußgeldkatalog nach „${raw}“ suchen`,
+                subtitle: 'BKat direkt mit diesem Suchbegriff öffnen',
+                icon: Gavel,
+                iconColor: 'text-orange-500',
+                iconBg: 'bg-orange-50',
+                action: { type: 'bkat_search', query: raw }
+            });
+        }
+
+        return results;
+    }, [globalQuery]);
+
+    const handleResultClick = (action) => {
+        setGlobalQuery('');
+        if (action.type === 'tab') {
+            onSelect(action.tabId);
+        } else if (onQuickJump) {
+            onQuickJump(action);
+        }
+    };
 
     return (
         <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
@@ -12339,22 +13445,94 @@ const HomeView = ({ onSelect }) => {
                 </div>
             </div>
 
-            <div className="p-4 animate-in fade-in zoom-in-95 duration-300 pb-20">
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                    {tiles.map(tile => (
-                        <button 
-                            key={tile.id} 
-                            onClick={() => onSelect(tile.id)} 
-                            className="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group"
-                        >
-                            <div className={`p-3 rounded-2xl ${tile.bg} mb-3 shadow-inner group-hover:scale-110 transition-transform`}>
-                                <tile.icon className={`w-7 h-7 ${tile.color}`} />
-                            </div>
-                            <h3 className="font-bold text-slate-800 text-[13px] mb-1 leading-tight">{tile.title}</h3>
-                            {tile.desc && <p className="text-[10px] text-slate-500 font-medium leading-snug">{tile.desc}</p>}
-                        </button>
-                    ))}
+            <div className="p-4 animate-in fade-in zoom-in-95 duration-300 pb-20 space-y-3">
+                {/* GLOBALE SCHNELLSUCHE */}
+                <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200">
+                    <div className="relative">
+                        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                            type="text"
+                            value={globalQuery}
+                            onChange={(e) => setGlobalQuery(e.target.value)}
+                            placeholder="Schnellsuche (z. B. 01.01, Springmesser, E-Scooter, 122600)..."
+                            className="w-full pl-9 pr-9 py-2.5 text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
+                        />
+                        {globalQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setGlobalQuery('')}
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-500 transition-colors"
+                                title="Suche leeren"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                            </button>
+                        )}
+                    </div>
                 </div>
+
+                {globalQuery.trim() ? (
+                    <div className="space-y-2 animate-in fade-in duration-150">
+                        <div className="flex items-center justify-between px-1">
+                            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                                Schnellzugriff ({quickResults.length})
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setGlobalQuery('')}
+                                className="text-[11px] font-bold text-indigo-600 hover:underline"
+                            >
+                                Zurück zu Kacheln
+                            </button>
+                        </div>
+
+                        {quickResults.length > 0 ? (
+                            quickResults.map((res) => (
+                                <button
+                                    key={res.id}
+                                    type="button"
+                                    onClick={() => handleResultClick(res.action)}
+                                    className="w-full bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all active:scale-[0.99] flex items-center gap-3 text-left"
+                                >
+                                    <div className={`p-2.5 rounded-xl ${res.iconBg} shrink-0`}>
+                                        <res.icon className={`w-5 h-5 ${res.iconColor}`} />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5 mb-0.5">
+                                            <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded-md shrink-0 ${res.badgeClass}`}>
+                                                {res.group}
+                                            </span>
+                                            <span className="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                                                {res.title}
+                                            </span>
+                                        </div>
+                                        <p className="text-[11px] text-slate-500 truncate">{res.subtitle}</p>
+                                    </div>
+                                    <ChevronRight className="w-4 h-4 text-slate-300 shrink-0" />
+                                </button>
+                            ))
+                        ) : (
+                            <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">
+                                Keine Treffer für „{globalQuery}“ gefunden.
+                            </div>
+                        )}
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                        {tiles.map(tile => (
+                            <button 
+                                key={tile.id} 
+                                onClick={() => onSelect(tile.id)} 
+                                className="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group"
+                            >
+                                <div className={`p-3 rounded-2xl ${tile.bg} mb-3 shadow-inner group-hover:scale-110 transition-transform`}>
+                                    <tile.icon className={`w-7 h-7 ${tile.color}`} />
+                                </div>
+                                <h3 className="font-bold text-slate-800 text-[13px] mb-1 leading-tight">{tile.title}</h3>
+                                {tile.desc && <p className="text-[10px] text-slate-500 font-medium leading-snug">{tile.desc}</p>}
+                            </button>
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     );
@@ -12362,12 +13540,19 @@ const HomeView = ({ onSelect }) => {
 
 
 
-function BkatModule() {
+function BkatModule({ onBack, deepLink }) {
   const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedTbnr, setCopiedTbnr] = useState(null);
   const [expandedLaw, setExpandedLaw] = useState(null);
   const [expandedPara, setExpandedPara] = useState(null);
+
+  // Reagiert auf Direktsprünge aus der globalen Startseiten-Suche
+  useEffect(() => {
+    if (deepLink && typeof deepLink.query === 'string') {
+      setSearchQuery(deepLink.query);
+    }
+  }, [deepLink]);
 
   // Robuste Daten-Extraktion und Normalisierung für verschiedene JSON-Strukturen
   const data = React.useMemo(() => {
@@ -12699,14 +13884,17 @@ function BkatModule() {
   return (
     <div className="max-w-md mx-auto bg-slate-50 min-h-screen flex flex-col">
       {/* Header */}
-      <div className="bg-orange-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between sticky top-0 z-20 shadow-lg shadow-orange-900/10 no-print">
-        <div>
-          <h1 className="text-xl font-bold flex items-center gap-2 leading-tight tracking-tight">
-            <Gavel className="w-6 h-6 shrink-0" /> Bußgeldkatalog
-          </h1>
-          <p className="text-orange-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5 ml-8">
-            <Clock className="w-3 h-3" /> {dateTime}
-          </p>
+      <div className="bg-orange-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-orange-900/10 no-print">
+        <div className="flex items-center gap-2 min-w-0">
+          {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate">
+              <Gavel className="w-5 h-5 shrink-0" /> <span className="truncate">Bußgeldkatalog</span>
+            </h1>
+            <p className="text-orange-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5">
+              <Clock className="w-3 h-3 shrink-0" /> {dateTime}
+            </p>
+          </div>
         </div>
         <HeaderLogo />
       </div>
@@ -12743,6 +13931,15 @@ function BkatModule() {
                 {filteredResults.length} {filteredResults.length === 1 ? 'Treffer' : 'Treffer'}
               </span>
             )}
+          </div>
+        </div>
+
+        {/* Hinweis zur Verfolgungsverjährung (§ 26 Abs. 3 StVG seit 01.07.2026) */}
+        <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl flex items-start gap-2.5 shadow-sm text-xs text-amber-900">
+          <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="leading-snug">
+            <strong className="text-amber-800 uppercase text-[10px] tracking-wide block mb-0.5">Verfolgungsverjährung (§ 26 Abs. 3 StVG – neu seit 01.07.2026)</strong>
+            Für Verkehrsordnungswidrigkeiten (§ 24 Abs. 1 StVG) gilt einheitlich eine Verjährungsfrist von <strong>6 Monaten</strong> ab Tattag (statt zuvor 3 Monate bis Bußgeldbescheid; absolute Verjährung 2 Jahre nach § 33 Abs. 3 OWiG).
           </div>
         </div>
 
@@ -12861,9 +14058,26 @@ function BkatModule() {
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [knowledgeView, setKnowledgeView] = useState('overview');
+  const [knowledgeWaffgProps, setKnowledgeWaffgProps] = useState({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
   const [knowledgeResetKey, setKnowledgeResetKey] = useState(0); // <--- NEU: Zähler für den Reset
   const [returnTab, setReturnTab] = useState(null);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [licenseDeepLink, setLicenseDeepLink] = useState(null);
+  const [bkatDeepLink, setBkatDeepLink] = useState(null);
+
+  // Idee 6: Nachtmodus dauerhaft im Browser merken (localStorage)
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+      try {
+          const saved = window.localStorage.getItem('demel_dark_mode');
+          if (saved !== null) return saved === 'true';
+      } catch (e) {}
+      return false;
+  });
+
+  useEffect(() => {
+      try {
+          window.localStorage.setItem('demel_dark_mode', String(isDarkMode));
+      } catch (e) {}
+  }, [isDarkMode]);
 
   // Lädt die PDF-Engine direkt beim Start vor, damit Downloads auf iOS ohne Verzögerung sofort ausgelöst werden
   useEffect(() => {
@@ -12872,6 +14086,7 @@ export default function App() {
 
   const handleNavigateKnowledge = (viewId) => {
       setKnowledgeView(viewId);
+      setKnowledgeWaffgProps({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
       setReturnTab(activeTab); // Merkt sich den vorherigen Tab (z.B. den Rechner)
       setActiveTab('knowledge');
       setKnowledgeResetKey(prev => prev + 1); // <--- NEU: Zwingt die Wissensdatenbank zum Neuladen beim Einsprung aus dem Rechner
@@ -12885,7 +14100,44 @@ export default function App() {
       // wird sie immer auf die Startseite ("overview") zurückgesetzt.
       if (tabId === 'knowledge') {
           setKnowledgeView('overview');
+          setKnowledgeWaffgProps({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
           setKnowledgeResetKey(prev => prev + 1); // <--- NEU: Zwingt die Wissensdatenbank zum Neuladen
+      }
+  };
+
+  // Idee 2: Direktsprünge aus der globalen Startseiten-Schnellsuche
+  const handleQuickJump = (action) => {
+      if (!action) return;
+      if (action.type === 'knowledge') {
+          setKnowledgeView(action.viewId);
+          setKnowledgeWaffgProps({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
+          setReturnTab(null);
+          setActiveTab('knowledge');
+          setKnowledgeResetKey(prev => prev + 1);
+      } else if (action.type === 'waffg_item') {
+          setKnowledgeView('waffg');
+          setKnowledgeWaffgProps({ initialCategory: null, initialWeaponId: action.itemId, initialSearch: '' });
+          setReturnTab(null);
+          setActiveTab('knowledge');
+          setKnowledgeResetKey(prev => prev + 1);
+      } else if (action.type === 'waffg_def') {
+          setKnowledgeView('waffg');
+          setKnowledgeWaffgProps({ initialCategory: 'begriffe', initialWeaponId: null, initialSearch: action.search });
+          setReturnTab(null);
+          setActiveTab('knowledge');
+          setKnowledgeResetKey(prev => prev + 1);
+      } else if (action.type === 'license_key') {
+          setLicenseDeepLink({ key: Date.now(), subTab: 'keys', query: action.query });
+          setReturnTab(null);
+          setActiveTab('license');
+      } else if (action.type === 'license_classes') {
+          setLicenseDeepLink({ key: Date.now(), subTab: 'classes', query: '' });
+          setReturnTab(null);
+          setActiveTab('license');
+      } else if (action.type === 'bkat_search') {
+          setBkatDeepLink({ key: Date.now(), query: action.query });
+          setReturnTab(null);
+          setActiveTab('bkat');
       }
   };
 
@@ -12899,17 +14151,27 @@ export default function App() {
           <PrintStyles />
 
           <div className="app-content flex-1 relative pb-24">
-            <div className={activeTab === 'home' ? 'block' : 'hidden'}><HomeView onSelect={handleTabChange} /></div>
-            <div className={activeTab === 'weight' ? 'block' : 'hidden'}><WeightModule /></div>
-            <div className={activeTab === 'speed' ? 'block' : 'hidden'}><SpeedCalculator /></div>
-            <div className={activeTab === 'age' ? 'block' : 'hidden'}><AgeCalculator /></div>
-            <div className={activeTab === 'stay' ? 'block' : 'hidden'}><StayCalculator /></div>
-            <div className={activeTab === 'knowledge' ? 'block' : 'hidden'}><KnowledgeBaseView key={knowledgeResetKey} initialView={knowledgeView} onBack={returnTab ? () => handleTabChange(returnTab) : null} /></div>
-            <div className={activeTab === 'license' ? 'block' : 'hidden'}><DriverLicenseModule /></div>
-            <div className={activeTab === 'info' ? 'block' : 'hidden'}><InfoView /></div>
-            <div className={activeTab === 'donate' ? 'block' : 'hidden'}><DonateView /></div>
-            <div className={activeTab === 'lashing' ? 'block' : 'hidden'}><LashingCalculator onOpenKnowledge={handleNavigateKnowledge} /></div>
-            <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule /></div>
+            <div className={activeTab === 'home' ? 'block' : 'hidden'}><HomeView onSelect={handleTabChange} onQuickJump={handleQuickJump} /></div>
+            <div className={activeTab === 'weight' ? 'block' : 'hidden'}><WeightModule onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'speed' ? 'block' : 'hidden'}><SpeedCalculator onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'age' ? 'block' : 'hidden'}><AgeCalculator onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'stay' ? 'block' : 'hidden'}><StayCalculator onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'knowledge' ? 'block' : 'hidden'}>
+              <KnowledgeBaseView
+                key={knowledgeResetKey}
+                initialView={knowledgeView}
+                initialWaffgCat={knowledgeWaffgProps.initialCategory}
+                initialWaffgWeaponId={knowledgeWaffgProps.initialWeaponId}
+                initialWaffgSearch={knowledgeWaffgProps.initialSearch}
+                onBack={returnTab ? () => handleTabChange(returnTab) : null}
+                onGoHome={() => handleTabChange('home')}
+              />
+            </div>
+            <div className={activeTab === 'license' ? 'block' : 'hidden'}><DriverLicenseModule onBack={() => handleTabChange('home')} deepLink={licenseDeepLink} /></div>
+            <div className={activeTab === 'info' ? 'block' : 'hidden'}><InfoView onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'donate' ? 'block' : 'hidden'}><DonateView onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'lashing' ? 'block' : 'hidden'}><LashingCalculator onOpenKnowledge={handleNavigateKnowledge} onBack={() => handleTabChange('home')} /></div>
+            <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule onBack={() => handleTabChange('home')} deepLink={bkatDeepLink} /></div>
           </div>
           <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] pb-safe z-50 no-print transition-colors duration-300">
             <div className="max-w-md mx-auto flex justify-evenly items-center p-2">
