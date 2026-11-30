@@ -234,7 +234,7 @@ function renderLoginPage(hasError = false) {
 
     <p class="contact-hint">
       Das Passwort kann bei<br />
-      <a href="mailto:simondemel@gmx.de">simondemel@gmx.de</a> angefragt werden.
+      <a href="mailto:roadtool@web.de">roadtool@web.de</a> angefragt werden.
     </p>
   </div>
   <div class="footer">Nur für autorisierte Nutzer</div>
