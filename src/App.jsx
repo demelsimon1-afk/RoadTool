@@ -8564,6 +8564,98 @@ const ESCOOTER_TUNING_MODELS = [
     );
   }
 
+  // ============================================================================
+  // UNFALL – ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN (OHNE SLIDER, WIE WAFFG)
+  // ============================================================================
+  const UNFALL_CATEGORIES = [
+    { id: 'nachlass', label: 'Nachlasssicherung', subtitle: '4-Augen-Prinzip, Wohnung & Standesamt', badge: 'Todesfall', accent: 'bg-slate-100 border-slate-200', badgeColor: 'bg-slate-200 text-slate-700' },
+    { id: 'monobild', label: 'Monobildverfahren', subtitle: 'Maschenmaße, Hochstativ & Drohne', badge: 'Vermessung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
+    { id: 'pkw_person', label: 'PKW vs. Person', subtitle: 'Anstoßphasen, Wurfweite & Abwicklung', badge: 'Fußgänger-VU', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
+    { id: 'arbeitsunfall', label: 'Arbeits- & Betriebsunfall', subtitle: 'BG, BetrSichV, Checkliste & Bericht', badge: 'Arbeitsschutz', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
+  ];
+
+  const UnfallCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'nachlass':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Wohnungstür mit Siegel */}
+            <rect x="22" y="10" width="38" height="52" rx="3" fill="#ffffff" stroke="#334155" strokeWidth="2" />
+            <circle cx="52" cy="36" r="2.2" fill="#334155" />
+            <path d="M18 28 L64 40" stroke="#dc2626" strokeWidth="5" strokeLinecap="round" />
+            <text x="41" y="36" textAnchor="middle" fontSize="5.8" fontWeight="900" fill="#ffffff" transform="rotate(14.5 41 36)">SIEGEL</text>
+            {/* Schloss & 4-Augen-Prinzip */}
+            <rect x="78" y="28" width="40" height="30" rx="5" fill="#e2e8f0" stroke="#334155" strokeWidth="2" />
+            <path d="M88 28 V20 C88 14 108 14 108 20 V28" stroke="#334155" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx="98" cy="40" r="3.2" fill="#334155" />
+            <line x1="98" y1="43" x2="98" y2="49" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        );
+      case 'monobild':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Perspektivische Masche */}
+            <polygon points="36,14 104,14 122,52 18,52" fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
+            <line x1="36" y1="14" x2="122" y2="52" stroke="#93c5fd" strokeWidth="1.4" strokeDasharray="3 2" />
+            <line x1="104" y1="14" x2="18" y2="52" stroke="#93c5fd" strokeWidth="1.4" strokeDasharray="3 2" />
+            {/* 4 Passpunkte */}
+            <circle cx="36" cy="14" r="3.5" fill="#dc2626" />
+            <circle cx="104" cy="14" r="3.5" fill="#dc2626" />
+            <circle cx="18" cy="52" r="3.5" fill="#dc2626" />
+            <circle cx="122" cy="52" r="3.5" fill="#dc2626" />
+            {/* Kamera */}
+            <rect x="56" y="57" width="28" height="11" rx="3" fill="#1e293b" />
+            <circle cx="70" cy="62.5" r="2.8" fill="#38bdf8" />
+          </svg>
+        );
+      case 'pkw_person':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* PKW Seitenansicht */}
+            <path d="M12 48 V36 L22 25 H48 L60 36 L74 39 V48 Z" fill="#ffffff" stroke="#1e293b" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M24 27 H36 V35 H18 Z M38 27 H47 L55 35 H38 Z" fill="#dbeafe" stroke="#475569" strokeWidth="1.1" />
+            <circle cx="25" cy="48" r="6" fill="#1e293b" />
+            <circle cx="62" cy="48" r="6" fill="#1e293b" />
+            {/* Abwickellänge rot gestrichelt */}
+            <path d="M76 54 L76 39 L60 34 L48 24" stroke="#dc2626" strokeWidth="2.5" strokeDasharray="3 2" strokeLinecap="round" />
+            {/* Fußgänger */}
+            <circle cx="98" cy="24" r="4.5" fill="#0f172a" />
+            <line x1="98" y1="29" x2="98" y2="43" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" />
+            <line x1="98" y1="33" x2="90" y2="39" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="98" y1="33" x2="106" y2="39" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+            <line x1="98" y1="43" x2="93" y2="54" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="98" y1="43" x2="103" y2="54" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+            {/* Fahrbahn & Wurfweite */}
+            <line x1="8" y1="55" x2="132" y2="55" stroke="#334155" strokeWidth="2" />
+            <line x1="78" y1="63" x2="124" y2="63" stroke="#eab308" strokeWidth="2.4" />
+            <polygon points="129,63 122,59.5 122,66.5" fill="#eab308" />
+          </svg>
+        );
+      case 'arbeitsunfall':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Schutzhelm (PSA) links */}
+            <path d="M20 44 C20 25 32 16 46 16 C60 16 72 25 72 44 Z" fill="#f59e0b" stroke="#92400e" strokeWidth="2" />
+            <path d="M40 16 V36 M52 16 V36" stroke="#b45309" strokeWidth="1.8" />
+            <path d="M14 44 H78 C78 48 75 50 70 50 H22 C17 50 14 48 14 44 Z" fill="#fbbf24" stroke="#92400e" strokeWidth="1.8" />
+            {/* Warndreieck & BetrSichV rechts */}
+            <polygon points="104,13 126,51 82,51" fill="#fef2f2" stroke="#dc2626" strokeWidth="2.2" strokeLinejoin="round" />
+            <line x1="104" y1="25" x2="104" y2="38" stroke="#dc2626" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx="104" cy="44" r="1.8" fill="#dc2626" />
+            <rect x="22" y="55" width="96" height="12" rx="3" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
+            <text x="70" y="63.5" textAnchor="middle" fontSize="7.2" fontWeight="900" fill="#92400e">BG · BetrSichV · PSA</text>
+          </svg>
+        );
+      default:
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="20" y="16" width="100" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" strokeWidth="2" />
+            <text x="70" y="40" textAnchor="middle" fontSize="11" fontWeight="900" fill="#991b1b">UNFALL</text>
+          </svg>
+        );
+    }
+  };
+
   // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
   const KNOWLEDGE_TOPICS = [
       { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
@@ -8583,6 +8675,7 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
+      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm' },
       { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
@@ -8601,6 +8694,7 @@ const ESCOOTER_TUNING_MODELS = [
     const [taxiView, setTaxiView] = useState('taxi'); 
     const [sozialView, setSozialView] = useState('gueterverkehr'); 
     const [pkwView, setPkwView] = useState('regeln');
+    const [unfallView, setUnfallView] = useState(null);
     const [escooterTuningTab, setEscooterTuningTab] = useState('allgemein');
     const [selectedTuningBrand, setSelectedTuningBrand] = useState('Alle');
     const [expandedTuningIdx, setExpandedTuningIdx] = useState(null);
@@ -8616,10 +8710,15 @@ const ESCOOTER_TUNING_MODELS = [
       if (initialView) setView(initialView);
   }, [initialView]);
 
+  // Beim Öffnen des Unfall-Reiters immer direkt auf die Kachel-Übersicht starten
+  useEffect(() => {
+      if (view === 'unfall') setUnfallView(null);
+  }, [view]);
+
   // Automatisches Scrollen nach ganz oben, wenn das Register gewechselt wird
   useEffect(() => {
       window.scrollTo(0, 0);
-  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, waffgCategory]);
+  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, unfallView, waffgCategory]);
 
   const tabs = KNOWLEDGE_TOPICS;
   const activeTopic = tabs.find(t => t.id === view);
@@ -11926,278 +12025,786 @@ const ESCOOTER_TUNING_MODELS = [
                  </div>
             )}
 
-            {/* SOZIALVORSCHRIFTEN */}
-            {view === 'sozial' && (
-                 <div className="space-y-4 animate-in fade-in">
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'gueterverkehr', label: 'Güterverkehr' },
-                            { id: 'fahrer', label: 'Verstöße Fahrer' },
-                            { id: 'unternehmer', label: 'Verstöße Unternehmer' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setSozialView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${sozialView === sub.id ? 'bg-orange-600 text-white border-orange-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+            {/* UNFALL */}
+            {view === 'unfall' && (
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES UNFALL-UNTERORDNERS */}
+                    {unfallView && (() => {
+                        const activeUnfallCat = UNFALL_CATEGORIES.find(c => c.id === unfallView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setUnfallView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>Unfall-Übersicht</span>
+                                </button>
+                                {activeUnfallCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeUnfallCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeUnfallCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
-                    <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
-                        {sozialView === 'gueterverkehr' && (
-                            <div className="animate-in fade-in">
-                                <div className="flex items-center gap-2 mb-4 text-orange-600 pb-2 border-b border-slate-50">
-                                    <Clock className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Lenk- und Ruhezeiten (VO (EG) 561/2006 & FPersV)</h3>
+                    {/* UNFALL-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER (WIE WAFFG) */}
+                    {!unfallView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-red-50 text-red-600 shrink-0">
+                                    <ConstructionConeIcon className="w-5 h-5" />
                                 </div>
-
-                                <div className="space-y-4">
-                                    {/* Geltungsbereich */}
-                                    <div className="bg-orange-50 border border-orange-200 p-4 rounded-xl shadow-sm text-sm text-orange-900 leading-relaxed">
-                                        <h4 className="font-bold mb-1">Geltungsbereich (Güterverkehr)</h4>
-                                        <p><strong>FPersV (National):</strong> Fahrzeuge über 2,8 t bis 3,5 t zGM (innerdeutsch, soweit nicht VO (EG) 561/2006 gilt).</p>
-
-                                        <p><strong>VO (EG) 561/2006 (EU / EWR / CH):</strong> Fahrzeuge über 3,5 t zGM sowie <strong>seit 01.07.2026 auch über 2,5 t bis 3,5 t zGM</strong> im grenzüberschreitenden gewerblichen Güterverkehr und bei Kabotage (Art. 2 Abs. 1 lit. aa).</p>
-                                        <p><strong>AETR (Drittstaaten):</strong> Fahrzeuge über 3,5 t zGM.</p>
-
-
-                                        <div className="mt-3 p-3 bg-[#fef3c7] border-2 border-dashed border-emerald-700 rounded-lg shadow-sm space-y-1.5">
-                                            <p className="text-[11px] text-slate-800 leading-snug font-bold italic">
-                                                AETR-Drittstaaten (außerhalb EU/EWR/CH): Albanien, Andorra, Armenien, Aserbaidschan, Bosnien und Herzegowina, Georgien, Kasachstan, Moldau, Monaco, Montenegro, Nordmazedonien, Russische Föderation, San Marino, Serbien, Tadschikistan, Türkei, Turkmenistan, Ukraine, Usbekistan, Vereinigtes Königreich (UK) und Weißrussland.
-                                            </p>
-                                            <p className="text-[11px] text-emerald-900 font-bold">
-                                                Hinweis EU / EWR / Schweiz: Bei Fahrten innerhalb der EU sowie zwischen EU, EWR (Norwegen, Island, Liechtenstein) und der Schweiz gilt die VO (EG) 561/2006 – nicht AETR!
-                                            </p>
-                                            <p className="text-xs font-black text-red-600">
-                                                Sobald ein Teil der Beförderungsstrecke ein AETR-Drittland berührt, gilt das AETR auf der gesamten Fahrtstrecke.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* Lenkzeiten */}
-                                    <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><Gauge className="w-4 h-4 text-slate-400"/> Lenkzeiten</h4>
-                                        <div className="space-y-2">
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg">
-                                                <span className="font-bold text-slate-700 text-xs">Tageslenkzeit</span>
-                                                <span className="text-xs text-slate-900 font-bold">Max. 9 Stunden <span className="font-normal text-slate-500">(2x wöchentlich 10 h)</span></span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg">
-                                                <span className="font-bold text-slate-700 text-xs">Wochenlenkzeit</span>
-                                                <span className="text-xs text-slate-900 font-bold">Max. 56 Stunden</span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg">
-                                                <span className="font-bold text-slate-700 text-xs">Doppelwoche (2 aufeinanderf. Wochen)</span>
-                                                <span className="text-xs text-slate-900 font-bold">Max. 90 Stunden</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Lenkzeitunterbrechung */}
-                                    <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><Coffee className="w-4 h-4 text-slate-400"/> Lenkzeitunterbrechung (Pause)</h4>
-                                        <p className="text-xs text-slate-600 mb-2">Nach spätestens <strong>4,5 Stunden</strong> Lenkzeit muss eine Unterbrechung eingelegt werden.</p>
-                                        <div className="flex gap-2">
-                                            <div className="flex-1 bg-slate-50 p-3 rounded-lg text-center border border-slate-100">
-                                                <span className="block text-[10px] text-slate-400 font-bold uppercase mb-0.5">Am Stück</span>
-                                                <span className="font-black text-slate-700 text-sm">mind. 45 Minuten</span>
-                                            </div>
-                                            <div className="flex-1 bg-slate-50 p-3 rounded-lg text-center border border-slate-100">
-                                                <span className="block text-[10px] text-slate-400 font-bold uppercase mb-0.5">Aufgeteilt (Nur in dieser Reihenfolge!)</span>
-                                                <span className="font-black text-slate-700 text-sm">mind. 15 Min. + den Rest der 45 Min.</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Tägliche Ruhezeit */}
-                                    <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><Moon className="w-4 h-4 text-slate-400"/> Tägliche Ruhezeit (TRZ)</h4>
-                                        <p className="text-[10px] text-slate-500 font-medium mb-3 uppercase tracking-wide">Innerhalb von 24 Stunden nach Ende der letzten Ruhezeit</p>
-                                        <div className="space-y-2">
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border-l-4 border-l-emerald-500">
-                                                <span className="font-bold text-slate-700 text-xs">Regulär (Am Stück)</span>
-                                                <span className="text-xs text-slate-900 font-bold">Min. 11 Stunden</span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border-l-4 border-l-emerald-500">
-                                                <span className="font-bold text-slate-700 text-xs">Regulär (Aufgeteilt)</span>
-                                                <span className="text-xs text-slate-900 font-bold">Min. 3 h + Min. 9 h (12 h)</span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-amber-50 p-2.5 rounded-lg border-l-4 border-l-amber-500">
-                                                <span className="font-bold text-amber-900 text-xs">Reduziert (Max. 3x zw. 2 wöchtl. RZ)</span>
-                                                <span className="text-xs text-amber-900 font-bold">Min. 9 Stunden</span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border-l-4 border-l-blue-500">
-                                                <span className="font-bold text-slate-700 text-xs">Mehrfahrerbetrieb (Innerhalb 30h)</span>
-                                                <span className="text-xs text-slate-900 font-bold">Min. 9 Stunden</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Wöchentliche Ruhezeit */}
-                                    <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><Calendar className="w-4 h-4 text-slate-400"/> Wöchentliche Ruhezeit (WRZ)</h4>
-                                        <p className="text-[10px] text-slate-500 font-medium mb-3 uppercase tracking-wide">Spätestens nach 6x 24h-Zeiträumen</p>
-                                        <div className="space-y-2">
-                                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border-l-4 border-l-emerald-500">
-                                                <span className="font-bold text-slate-700 text-xs">Regulär</span>
-                                                <span className="text-xs text-slate-900 font-bold">Min. 45 Stunden</span>
-                                            </div>
-                                            <div className="flex justify-between items-center bg-amber-50 p-2.5 rounded-lg border-l-4 border-l-amber-500">
-                                                <div className="flex flex-col">
-                                                    <span className="font-bold text-amber-900 text-xs">Verkürzte WRZ</span>
-                                                    <span className="text-[9px] text-amber-700">Ausgleich der reduzierten Zeit (Differenz zu 45h)</span>
-                                                </div>
-                                                <span className="text-xs text-amber-900 font-bold">Min. 24 Stunden</span>
-                                            </div>
-                                        </div>
-                                        <div className="mt-3 bg-slate-50 border border-slate-200 p-3 rounded-lg text-xs text-slate-700 font-medium">
-                                            <strong className="block text-slate-800 mb-1">Ausgleich der reduzierten WRZ:</strong>
-                                            Der Ausgleich muss <strong>zusammenhängend vor dem Ende der dritten Woche</strong> erfolgen, die auf die betreffende Woche folgt. Der Ausgleich muss an eine andere Ruhezeit von mindestens 9 Stunden angehängt werden (Art. 8 (6b) VO (EG) 561/2006).
-                                        </div>
-                                        <div className="mt-2 bg-indigo-50 border border-indigo-200 p-3 rounded-lg flex items-start gap-3">
-                                            <Globe className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-                                            <div className="text-xs text-indigo-900">
-                                                <strong>Grenzüberschreitender Güterverkehr:</strong> Wenn die Firma des Fahrers einen anderen Wohnort (Land) hat als der Fahrer, gilt:<br/>
-                                                1. Woche: regelmäßige WRZ<br/>
-                                                2. und 3. Woche: reduzierte WRZ (max. 1 reduzierte, dann wieder regelmäßige WRZ erforderlich).
-                                            </div>
-                                        </div>
-                                        <div className="mt-2 bg-red-50 border border-red-100 p-3 rounded-lg flex items-start gap-3">
-                                            <AlertTriangle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                                            <p className="text-xs text-red-900">In 2 aufeinanderfolgenden Wochen müssen mind. <strong>zwei reguläre (45h)</strong> ODER <strong>eine reguläre (45h) und eine reduzierte (24h)</strong> wöchentliche Ruhezeit eingelegt werden.</p>
-                                        </div>
-                                        <div className="mt-2 bg-red-50 border border-red-100 p-3 rounded-lg flex items-start gap-3">
-                                            <Home className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                                            <p className="text-xs text-red-900">Die <strong>reguläre wöchentliche Ruhezeit (45h)</strong> darf <u>nicht</u> im Fahrzeug verbracht werden.</p>
-                                        </div>
-                                    </div>
-
-                                    {/* Nachrüstpflicht DiKO */}
-                                    <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm mt-4">
-                                        <h4 className="font-black text-slate-800 text-sm mb-3 flex items-center gap-2"><CreditCard className="w-4 h-4 text-slate-400"/> Nachrüstpflicht Digitales Kontrollgerät (in Kraft)</h4>
-                                        <p className="text-[10px] text-slate-500 font-medium mb-3 uppercase tracking-wide">Für den internationalen gewerblichen Verkehr</p>
-                                        
-                                        <div className="space-y-3 text-sm text-slate-700">
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                <span>KFZ mit analogem / digitalem DiKO <strong>über 3,5 t</strong></span>
-                                                <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 31.12.2024</span>
-                                                    <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
-                                                </div>
-                                            </div>
-                                            
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                <span>KFZ mit intelligentem DiKO <strong>über 3,5 t</strong></span>
-                                                <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 18.08.2025</span>
-                                                    <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
-                                                </div>
-                                            </div>
-                                            
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                                <span>KFZ <strong>über 2,5 t bis 3,5 t</strong> (grenzüberschreitend / Kabotage)</span>
-                                                <div className="text-right">
-                                                    <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded shadow-sm border border-slate-200 text-xs">seit 01.07.2026</span>
-                                                    <span className="block text-[10px] text-slate-500 mt-1">mit intelligentem DiKO (Version 2)</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Unfallaufnahme &amp; Betriebsunfall</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle einen Themenbereich aus, um Checklisten, Abläufe und Skizzen zu öffnen.</p>
                                 </div>
                             </div>
-                        )}
-                        
-                        {sozialView === 'fahrer' && (
-                            <div className="animate-in fade-in">
-                                <div className="flex items-center gap-2 mb-4 text-orange-600 pb-2 border-b border-slate-50">
-                                    <User className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Verstöße Fahrer (Auszug Bußgeldkatalog LASI LV 48 Auflage 4)</h3>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {UNFALL_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setUnfallView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-red-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <UnfallCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 3. NACHLASSSICHERUNG */}
+                    {unfallView === 'nachlass' && (
+                        <div className="space-y-4 animate-in fade-in">
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Lock className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Nachlasssicherung (bei tödlichen Unfällen)</h3>
                                 </div>
-                                
-                                <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1 mb-4">
-                                    <BkatRow title="Tageskontrollblatt nicht ausgefüllt / falsch ausgefüllt (§ 1 (6) FPersV – Mitführpflicht 28 Tage)" fines={[{ tbnr: 'TBNr.: 515 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Bescheinigung über berücksichtigungsfreie Tage nicht mitgeführt (§ 20 (1) FPersV – 28 Tage)" fines={[{ tbnr: 'TBNr.: 547 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Abgelaufene Fahrerkarte (EU seit 31.12.2024: mind. 56 Tage mitführen; national 2,8–3,5 t: 28 Tage) (§ 6 FPersV / Art. 36 VO 165/2014)" fines={[{ tbnr: 'TBNr.: 543 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Abgelaufene/keine Berufskraftfahrerqualifikation (§ 2 (1) BKrFQG)" fines={[{ tbnr: 'TBNr (BKrFQG).: 3 ', cost: '500 €', note: 'Klassen C1, C1E, C, CE, D1, D1E, D, DE' }]} />
-                                    <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Drittstaatler braucht Fahrerbescheinigung bei Beschäftigung bei einer EU-Firma (auch Beifahrer zur Berufsausbildung)</div>
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-                                    
-                                    
-                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle nicht möglich) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EU) 165/2014" fines={[{ tbnr: 'TBNr.: 531 / 315', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Manueller Nachtrag nicht getätigt (Kontrolle erschwert) (§ 2 (2) FPersV) / Art. 34 (3b) VO (EU) 165/2014" fines={[{ tbnr: 'TBNr.: 315 / 531', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
 
-                                    <BkatRow title="EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) nicht mitgeführt" fines={[{ tbnr: 'TBNr.: (GüKG) II-1.1', cost: '125 €', note: 'ab 21.05.2022 > über 2,5 t im grenzüberschreitenden Güterverkehr' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-
-                                    <BkatRow title="Länderkennung nicht gesetzt (Beginn / Ende / Grenzübertritt)" fines={[{ tbnr: 'TBNr.: 320 (FPersG)', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]} />
-                                    <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Bei VO (EU) 165/2014 (Art. 34 Abs. 7) EU-weit: Beginn/Ende sowie nach jedem Grenzübertritt (sofern kein Smart Tacho 2 automatisch speichert).<br/>Bei AETR innerhalb/außerhalb Deutschlands (Beginn/Ende).</div>
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-
-                                    <BkatRow title="56 Tage (laufender Tag + vorangegangene 56 Kalendertage; gilt seit 31.12.2024) Tachoscheiben/Nachweise nicht vorweisen (Art. 36 (1,2) VO (EU) 165/2014)" fines={[{ tbnr: 'TBNr.: 322 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="DiKO verbaut, jedoch nicht benutzt (Deutsches Fahrzeug) (§ 2 (1) FPersV)" fines={[{ tbnr: 'TBNr.: 530 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="DiKO verbaut, jedoch nicht benutzt (EU) (Art. 3 (1) VO (EG) 165/2014)" fines={[{ tbnr: 'TBNr.: 301 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="DiKO verbaut, jedoch nicht benutzt (AETR) (§19 S. 2 FPersV)" fines={[{ tbnr: 'TBNr.: 546 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Fahrerkarte nicht mitgeführt (§ 5 (4) S.2 FPersV)" fines={[{ tbnr: 'TBNr.: 542 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <BkatRow title="Fahrerkarte von einem anderen benutzt (§ 23 (2) Nr. 1a FPersV)" fines={[{ tbnr: 'TBNr.: 302 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
-                                    <div className="px-2 py-1 mb-1 bg-red-50 text-red-800 text-[10px] font-bold rounded">Verdacht Straftat § 269 StGB &gt; Fahren auf fremder Fahrerkarte</div>
-                                    <BkatRow title="Fahren ohne eingelegte Fahrerkarte (Art. 34 (1) (EG) 165/2014)" fines={[{ tbnr: 'TBNr.: 313 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]} />
+                                {/* 1. Sicherstellung & Dokumentation */}
+                                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-2">
+                                        <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                                        <span>1. Sicherstellung &amp; Dokumentation</span>
+                                    </div>
+                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                                        <li><strong>Wertgegenstände sicherstellen:</strong> Bargeld, Schmuck, Ausweisdokumente, Mobiltelefone, Schlüssel und sonstige persönliche Wertsachen am Unfallort bzw. beim Verstorbenen sichern.</li>
+                                        <li><strong>Penible Dokumentation im 4-Augen-Prinzip:</strong> Jeder einzelne Gegenstand (inkl. genauer Stückelung von Bargeld und Zustand) ist vollständig, nachvollziehbar und zwingend unter Zeugen / im 4-Augen-Prinzip zu erfassen.</li>
+                                    </ul>
                                 </div>
-                                
-                                <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold text-center shadow-sm">
-                                    Alle Tatbestände beruhen auf Vorsatz. Bei Vorlage von Fahrlässigkeit um 50 % reduzieren (vgl. Nr. 2 LASI LV 48 4. Auflage).
-                                    <br/>
-                                    Liegen mehrere Verstöße vor, so ist der teuerste Verstoß zu 100 % und alle weiteren zu 50 % zu ahnden (vgl. Nr.4 LASI LV 48 4 Auflage).
+
+                                {/* 2. Wohnung des Verstorbenen */}
+                                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-2">
+                                        <Home className="w-4 h-4 text-indigo-600" />
+                                        <span>2. Wohnung aufsuchen &amp; versiegeln</span>
+                                    </div>
+                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                                        <li>Die Wohnung der verstorbenen Person aufsuchen, auf ungesicherte Gefahrenquellen/Werte prüfen und <strong>ggf. amtlich versiegeln</strong>, um unbefugten Zutritt zu verhindern.</li>
+                                        <li><strong>Gefahrenabwehr in der Wohnung:</strong> Erforderliche Maßnahmen bezüglich vorhandener <strong>Haustiere</strong> (z. B. Unterbringung/Tierheim/Veterinäramt) sowie <strong>verderblicher Sachen</strong> einleiten.</li>
+                                    </ul>
+                                </div>
+
+                                {/* 3. Herausgabeverbot (Kritischer Hinweis) */}
+                                <div className="bg-red-50 p-3.5 rounded-xl border border-red-200 space-y-1.5">
+                                    <div className="font-black text-red-800 text-xs uppercase tracking-wide flex items-center gap-2">
+                                        <AlertTriangle className="w-4 h-4 text-red-600" />
+                                        <span>3. Keine eigenmächtige Herausgabe!</span>
+                                    </div>
+                                    <p className="text-xs text-red-950 font-medium leading-relaxed">
+                                        <strong>Keine Herausgabe an selbsternannte Erben!</strong> Selbst bei scheinbar eindeutigen Verwandtschaftsverhältnissen darf der Nachlass nicht ohne rechtliche Grundlage ausgehändigt werden.
+                                    </p>
+                                    <p className="text-xs text-red-900 leading-relaxed">
+                                        Wer tatsächlich erbberechtigt ist, stellt ausschließlich das zuständige <strong>Nachlassgericht</strong> fest.
+                                    </p>
+                                </div>
+
+                                {/* 4. Zuständigkeit & Übergabe */}
+                                <div className="bg-teal-50 p-3.5 rounded-xl border border-teal-200 space-y-1.5">
+                                    <div className="font-black text-teal-900 text-xs uppercase tracking-wide flex items-center gap-2">
+                                        <FileText className="w-4 h-4 text-teal-600" />
+                                        <span>4. Zuständigkeit &amp; Abgabe der Gegenstände</span>
+                                    </div>
+                                    <p className="text-xs text-teal-950 leading-relaxed">
+                                        Zuständig ist das für den <strong>Sterbeort zuständige Standesamt</strong>.
+                                    </p>
+                                    <p className="text-xs text-teal-900 leading-relaxed">
+                                        Sichergestellte Wertgegenstände oder persönliche Sachen können dort abgegeben werden – zwingend mit <strong>lückenloser Übergabedokumentation</strong> (Quittierung)!
+                                    </p>
                                 </div>
                             </div>
-                        )}
-                        
-                        {sozialView === 'unternehmer' && (
-                            <div className="animate-in fade-in">
-                                <div className="flex items-center gap-2 mb-4 text-orange-600 pb-2 border-b border-slate-50">
+                        </div>
+                    )}
+
+                    {/* 4. MONOBILDVERFAHREN */}
+                    {unfallView === 'monobild' && (
+                        <div className="space-y-4 animate-in fade-in">
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Ruler className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Monobildverfahren – Sinnvolle Maschenmaße</h3>
+                                </div>
+
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                                    Beim <strong>Monobildverfahren</strong> werden Fotos einer ebenen Unfallstelle über genau eingemessene Passpunkte (<strong>Maschen</strong>) perspektivisch entzerrt, um maßstabsgetreue Unfallskizzen zu erzeugen. Je höher die Kameraposition, desto größer dürfen Breite und Tiefe (Länge) einer Masche gewählt werden.
+                                </div>
+
+                                {/* Schematische Skizze: Maschenbreite & Maschentiefe (Länge) */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 mb-2 text-center">
+                                        Orientierung: Breite vs. Tiefe (Länge)
+                                    </div>
+                                    <svg viewBox="0 0 280 118" className="w-full max-w-[280px] h-auto mx-auto block">
+                                        {/* Perspektivische Masche */}
+                                        <polygon
+                                            points="75,24 205,24 235,84 45,84"
+                                            fill="#fef2f2"
+                                            stroke="#dc2626"
+                                            strokeWidth="2"
+                                        />
+                                        {/* Kontroll-Diagonalen */}
+                                        <line x1="75" y1="24" x2="235" y2="84" stroke="#fca5a5" strokeWidth="1.2" strokeDasharray="4 3" />
+                                        <line x1="205" y1="24" x2="45" y2="84" stroke="#fca5a5" strokeWidth="1.2" strokeDasharray="4 3" />
+                                        {/* 4 Passpunkte */}
+                                        <circle cx="75" cy="24" r="4" fill="#dc2626" />
+                                        <circle cx="205" cy="24" r="4" fill="#dc2626" />
+                                        <circle cx="45" cy="84" r="4" fill="#dc2626" />
+                                        <circle cx="235" cy="84" r="4" fill="#dc2626" />
+                                        {/* Maßlinie Breite */}
+                                        <line x1="75" y1="13" x2="205" y2="13" stroke="#1e293b" strokeWidth="1.5" />
+                                        <text x="140" y="10" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#1e293b">
+                                            Max. Maschenbreite
+                                        </text>
+                                        {/* Maßlinie Tiefe / Länge */}
+                                        <line x1="248" y1="24" x2="248" y2="84" stroke="#2563eb" strokeWidth="1.5" />
+                                        <text x="255" y="51" fontSize="8.5" fontWeight="800" fill="#1d4ed8">
+                                            Tiefe
+                                        </text>
+                                        <text x="255" y="61" fontSize="7.5" fontWeight="700" fill="#3b82f6">
+                                            (Länge)
+                                        </text>
+                                        {/* Kameraposition unten */}
+                                        <rect x="122" y="96" width="36" height="16" rx="4" fill="#1e293b" />
+                                        <circle cx="140" cy="104" r="4" fill="#38bdf8" />
+                                        <text x="140" y="92" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#64748b">
+                                            Blickrichtung Kamera
+                                        </text>
+                                    </svg>
+                                </div>
+
+                                {/* Tabelle: Sinnvolle Maschenmaße */}
+                                <div className="rounded-xl border border-slate-200 overflow-hidden">
+                                    <table className="w-full table-fixed text-[11px] text-left border-collapse">
+                                        <thead>
+                                            <tr className="bg-slate-800 text-white text-[9px] uppercase leading-tight">
+                                                <th className="w-[28%] px-1.5 py-2 border-r border-slate-700 font-black">
+                                                    Aufnahme&shy;art
+                                                </th>
+                                                <th className="w-[22%] px-1 py-2 border-r border-slate-700 font-black text-center">
+                                                    Kamera-<br />höhe
+                                                </th>
+                                                <th className="w-[25%] px-1 py-2 border-r border-slate-700 font-black text-center">
+                                                    Max.<br />Maschen-<br />breite
+                                                </th>
+                                                <th className="w-[25%] px-1 py-2 font-black text-center">
+                                                    Max.<br />Maschen-<br />tiefe
+                                                    <span className="block text-[8.5px] font-semibold text-slate-300 normal-case mt-0.5">(Länge)</span>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-200 bg-white">
+                                            <tr className="hover:bg-slate-50">
+                                                <td className="px-1.5 py-2 border-r border-slate-200 font-bold text-slate-800 leading-tight">
+                                                    Aus Hand /<br />Stehhöhe
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center font-semibold text-slate-700 whitespace-nowrap">
+                                                    ca. 1,50 m
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center font-black text-xs text-red-700 whitespace-nowrap">
+                                                    5,00 m
+                                                </td>
+                                                <td className="px-1 py-2 text-center font-black text-xs text-indigo-700 whitespace-nowrap">
+                                                    7,00 m
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-slate-50">
+                                                <td className="px-1.5 py-2 border-r border-slate-200 font-bold text-slate-800 leading-tight">
+                                                    Hochstativ /<br />Rüstwagen
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center font-semibold text-slate-700 whitespace-nowrap">
+                                                    ca. 5,00 m
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center font-black text-xs text-red-700 whitespace-nowrap">
+                                                    10,00 m
+                                                </td>
+                                                <td className="px-1 py-2 text-center font-black text-xs text-indigo-700 whitespace-nowrap">
+                                                    15,00 m
+                                                </td>
+                                            </tr>
+                                            <tr className="hover:bg-slate-50">
+                                                <td className="px-1.5 py-2 border-r border-slate-200 font-bold text-slate-800 align-top">
+                                                    Drohne
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center font-semibold text-slate-700 align-top whitespace-nowrap">
+                                                    Bis 120 m
+                                                </td>
+                                                <td className="px-1 py-2 border-r border-slate-200 text-center">
+                                                    <div className="font-black text-xs text-red-700">30,00 m</div>
+                                                    <div className="text-[9px] text-slate-500 leading-tight mb-1">(100 Pixel/m)</div>
+                                                    <div className="font-black text-xs text-red-700 pt-1 border-t border-slate-100">60,00 m</div>
+                                                    <div className="text-[9px] text-slate-500 leading-tight">(50 Pixel/m)</div>
+                                                </td>
+                                                <td className="px-1 py-2 text-center">
+                                                    <div className="font-black text-xs text-indigo-700">40,00 m</div>
+                                                    <div className="text-[9px] text-slate-500 leading-tight mb-1">(100 Pixel/m)</div>
+                                                    <div className="font-black text-xs text-indigo-700 pt-1 border-t border-slate-100">80,00 m</div>
+                                                    <div className="text-[9px] text-slate-500 leading-tight">(50 Pixel/m)</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                {/* Praxishinweise */}
+                                <div className="bg-amber-50 border border-amber-200 p-3.5 rounded-xl space-y-1.5 text-xs text-amber-950">
+                                    <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
+                                        <Info className="w-4 h-4 text-amber-600 shrink-0" />
+                                        <span>Praxishinweise zur Messung</span>
+                                    </div>
+                                    <ul className="list-disc list-inside space-y-1 leading-relaxed">
+                                        <li><strong>4 Passpunkte pro Masche</strong> sauber markieren (alle 4 Seiten + mindestens eine Diagonale einmessen).</li>
+                                        <li>Bei <strong>flachem Aufnahmewinkel</strong> (Stehhöhe ca. 1,50 m) nimmt die Messgenauigkeit in der Tiefe schnell ab – Masche nicht über 5 m × 7 m strecken.</li>
+                                        <li>Spuren sollten möglichst <strong>innerhalb</strong> der aufgespannten Masche auf einer <strong>ebenen Fläche</strong> liegen (starke Gefällewechsel/Kuppen über separate Maschen trennen).</li>
+                                        <li>Bei <strong>Drohnenaufnahmen</strong> bestimmt die benötigte Bodenauflösung (100 Pixel/m für feine Details vs. 50 Pixel/m für größere Übersichten) die maximale Maschengröße.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 5. PKW GEGEN PERSON (FUSSGÄNGERUNFALL) */}
+                    {unfallView === 'pkw_person' && (
+                        <div className="space-y-4 animate-in fade-in">
+                            {/* Karte 1: Anstoßphasen & Querversatz (Draufsicht) */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Car className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">1. Anstoßphasen &amp; Spurenlage am PKW</h3>
+                                </div>
+
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <svg viewBox="0 0 340 165" className="w-full h-auto block">
+                                        {/* Fahrtrichtung PKW links */}
+                                        <text x="10" y="64" fontSize="9" fontWeight="800" fill="#1e293b">Fahrtrichtung</text>
+                                        <text x="10" y="75" fontSize="9" fontWeight="700" fill="#475569">PKW</text>
+                                        <line x1="10" y1="83" x2="58" y2="83" stroke="#0f172a" strokeWidth="2.4" />
+                                        <polygon points="64,83 55,78 55,88" fill="#0f172a" />
+
+                                        {/* PKW-Draufsicht (Fahrtrichtung nach rechts) */}
+                                        {/* Karosserie */}
+                                        <path
+                                            d="M78,34 C82,24 102,22 145,22 H218 C252,22 274,28 281,40 C285,52 285,104 281,116 C274,128 252,134 218,134 H145 C102,134 82,132 78,122 C74,106 74,50 78,34 Z"
+                                            fill="#ffffff"
+                                            stroke="#1e293b"
+                                            strokeWidth="2"
+                                        />
+                                        {/* Dach */}
+                                        <rect x="112" y="38" width="84" height="80" rx="8" fill="#f8fafc" stroke="#64748b" strokeWidth="1.4" />
+                                        {/* Heckscheibe */}
+                                        <path d="M88,42 L110,44 V112 L88,114 C84,96 84,60 88,42 Z" fill="#e2e8f0" stroke="#475569" strokeWidth="1.2" />
+                                        {/* Frontscheibe */}
+                                        <path d="M198,38 L228,33 C235,54 235,102 228,123 L198,118 Z" fill="#dbeafe" stroke="#334155" strokeWidth="1.5" />
+                                        {/* Motorhauben-Linien */}
+                                        <path d="M233,34 L277,42 M233,122 L277,114" stroke="#94a3b8" strokeWidth="1.2" />
+                                        {/* Außenspiegel */}
+                                        <rect x="208" y="13" width="8" height="10" rx="2" fill="#cbd5e1" stroke="#334155" strokeWidth="1.2" />
+                                        <rect x="208" y="133" width="8" height="10" rx="2" fill="#cbd5e1" stroke="#334155" strokeWidth="1.2" />
+
+                                        {/* Bezugslinien (Frontlinie & 0-cm-Kante) */}
+                                        <line x1="291" y1="20" x2="291" y2="138" stroke="#334155" strokeWidth="1.3" />
+                                        <line x1="252" y1="138" x2="291" y2="138" stroke="#dc2626" strokeWidth="1.5" />
+                                        <text x="272" y="150" textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#dc2626">0 cm</text>
+
+                                        {/* Maßlinien von den 4 Kontaktpunkten zur Front-Bezugslinie */}
+                                        <line x1="216" y1="68" x2="291" y2="68" stroke="#dc2626" strokeWidth="1.4" />
+                                        <line x1="252" y1="84" x2="291" y2="84" stroke="#dc2626" strokeWidth="1.4" />
+                                        <line x1="272" y1="108" x2="291" y2="108" stroke="#dc2626" strokeWidth="1.4" />
+                                        <line x1="280" y1="122" x2="291" y2="122" stroke="#dc2626" strokeWidth="1.4" />
+
+                                        {/* Beispielmaße rechts */}
+                                        <text x="295" y="71" fontSize="8.5" fontWeight="900" fill="#1d4ed8">105 cm</text>
+                                        <text x="295" y="87" fontSize="8.5" fontWeight="900" fill="#1d4ed8">82 cm</text>
+                                        <text x="295" y="111" fontSize="8.5" fontWeight="900" fill="#1d4ed8">36 cm</text>
+                                        <text x="295" y="125" fontSize="8.5" fontWeight="900" fill="#1d4ed8">18 cm</text>
+
+                                        {/* Kontaktpunkte 1–4 */}
+                                        <circle cx="280" cy="122" r="7.5" fill="#2563eb" stroke="#ffffff" strokeWidth="1.4" />
+                                        <text x="280" y="125" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">1</text>
+
+                                        <circle cx="272" cy="108" r="7.5" fill="#2563eb" stroke="#ffffff" strokeWidth="1.4" />
+                                        <text x="272" y="111" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">2</text>
+
+                                        <circle cx="252" cy="84" r="7.5" fill="#2563eb" stroke="#ffffff" strokeWidth="1.4" />
+                                        <text x="252" y="87" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">3</text>
+
+                                        <circle cx="216" cy="68" r="7.5" fill="#2563eb" stroke="#ffffff" strokeWidth="1.4" />
+                                        <text x="216" y="71" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">4</text>
+
+                                        {/* Gehrichtung Fußgänger rechts unten */}
+                                        <line x1="308" y1="160" x2="308" y2="140" stroke="#0f172a" strokeWidth="2.2" />
+                                        <polygon points="308,134 303,142 313,142" fill="#0f172a" />
+                                        <text x="316" y="147" fontSize="7.5" fontWeight="800" fill="#1e293b">Gehrichtung</text>
+                                        <text x="316" y="156" fontSize="7.5" fontWeight="700" fill="#475569">Fußgänger</text>
+                                    </svg>
+                                </div>
+
+                                {/* Legende 1–4 */}
+                                <div className="grid grid-cols-1 gap-2 text-xs">
+                                    {[
+                                        { nr: 1, title: 'Primäranstoß', desc: 'PKW-Stoßfänger gegen die Beine des Fußgängers (z. B. 18 cm ab Außenkante)' },
+                                        { nr: 2, title: 'Beckenanstoß', desc: 'Anstoß des Beckens an der Motorhaubenvorderkante (z. B. 36 cm)' },
+                                        { nr: 3, title: 'Oberkörperaufprall', desc: 'Aufprall / Delle / Wischspur des Oberkörpers auf der Motorhaube (z. B. 82 cm)' },
+                                        { nr: 4, title: 'Kopfeinschlag', desc: 'Einschlag des Kopfes in die Frontscheibe bzw. Dachkante (z. B. 105 cm)' }
+                                    ].map(step => (
+                                        <div key={step.nr} className="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                            <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                                                {step.nr}
+                                            </span>
+                                            <div className="leading-snug">
+                                                <strong className="text-slate-800">{step.title}:</strong>{' '}
+                                                <span className="text-slate-600">{step.desc}</span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="bg-blue-50 border border-blue-200 p-2.5 rounded-xl text-[11px] text-blue-950 flex items-start gap-2">
+                                    <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                                    <span>
+                                        <strong>Spuren-Tipp:</strong> Alle 4 Kontaktstellen von der gleichen Fahrzeugaußenkante (0 cm) quer einmessen! Der seitliche Versatz zwischen Punkt 1 und Punkt 4 zeigt die <strong>Gehrichtung</strong> und lässt Rückschlüsse auf die <strong>Gehgeschwindigkeit</strong> des Fußgängers zu.
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* Karte 2: Wurfweite, Abwurfweite & Rutschstrecke */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Ruler className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">2. Wurfweite, Abwurfweite &amp; Rutschstrecke</h3>
+                                </div>
+
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <svg viewBox="0 0 340 138" className="w-full h-auto block">
+                                        {/* Wurfweite (Gelb / Amber oben) */}
+                                        <line x1="72" y1="16" x2="294" y2="16" stroke="#eab308" strokeWidth="3.5" />
+                                        <polygon points="66,16 76,11 76,21" fill="#eab308" />
+                                        <polygon points="300,16 290,11 290,21" fill="#eab308" />
+                                        <text x="183" y="30" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#a16207">Wurfweite</text>
+
+                                        {/* PKW bei Kollision */}
+                                        <g transform="translate(8, 38)">
+                                            <path d="M4,24 V14 L12,5 H33 L42,14 L54,17 V24 Z" fill="#ffffff" stroke="#1e293b" strokeWidth="1.6" strokeLinejoin="round" />
+                                            <path d="M13,7 H22 V13 H8 Z M24,7 H32 L38,13 H24 Z" fill="#e2e8f0" stroke="#475569" strokeWidth="0.9" />
+                                            <circle cx="14" cy="24" r="5" fill="#1e293b" />
+                                            <circle cx="14" cy="24" r="2" fill="#cbd5e1" />
+                                            <circle cx="44" cy="24" r="5" fill="#1e293b" />
+                                            <circle cx="44" cy="24" r="2" fill="#cbd5e1" />
+                                        </g>
+
+                                        {/* PKW Ghost 1 */}
+                                        <g transform="translate(84, 38)" opacity="0.28">
+                                            <path d="M4,24 V14 L12,5 H33 L42,14 L54,17 V24 Z" fill="#ffffff" stroke="#64748b" strokeWidth="1.4" strokeLinejoin="round" />
+                                            <circle cx="14" cy="24" r="5" fill="#64748b" />
+                                            <circle cx="44" cy="24" r="5" fill="#64748b" />
+                                        </g>
+
+                                        {/* Fußgänger stehend an Kollisionsstelle */}
+                                        <circle cx="67" cy="40" r="3.5" fill="#0f172a" />
+                                        <line x1="67" y1="44" x2="67" y2="57" stroke="#0f172a" strokeWidth="3.2" strokeLinecap="round" />
+                                        <line x1="67" y1="47" x2="60" y2="53" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+                                        <line x1="67" y1="47" x2="74" y2="53" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+                                        <line x1="67" y1="57" x2="63" y2="66" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+                                        <line x1="67" y1="57" x2="71" y2="66" stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" />
+
+                                        {/* Fußgänger Erstkontakt Fahrbahn */}
+                                        <circle cx="191" cy="61" r="3.2" fill="#0f172a" />
+                                        <line x1="164" y1="64" x2="188" y2="63" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" />
+                                        <line x1="184" y1="62" x2="179" y2="55" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" />
+
+                                        {/* Fußgänger Endlage */}
+                                        <circle cx="294" cy="63" r="3.2" fill="#0f172a" />
+                                        <line x1="264" y1="65" x2="290" y2="64" stroke="#0f172a" strokeWidth="3.5" strokeLinecap="round" />
+
+                                        {/* Fahrbahnlinie */}
+                                        <line x1="6" y1="68" x2="332" y2="68" stroke="#0f172a" strokeWidth="2.2" />
+
+                                        {/* Abwurfweite (Blau) */}
+                                        <line x1="74" y1="79" x2="174" y2="79" stroke="#2563eb" strokeWidth="3.2" />
+                                        <polygon points="68,79 77,74 77,84" fill="#2563eb" />
+                                        <polygon points="180,79 171,74 171,84" fill="#2563eb" />
+                                        <text x="124" y="93" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#1d4ed8">Abwurfweite</text>
+
+                                        {/* Rutschstrecke (Rot) */}
+                                        <line x1="190" y1="79" x2="292" y2="79" stroke="#dc2626" strokeWidth="3.2" />
+                                        <polygon points="184,79 193,74 193,84" fill="#dc2626" />
+                                        <polygon points="298,79 289,74 289,84" fill="#dc2626" />
+                                        <text x="241" y="93" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#b91c1c">Rutschstrecke</text>
+
+                                        {/* Vertikale Markierungspfeile & Beschriftung */}
+                                        <line x1="67" y1="108" x2="67" y2="85" stroke="#0f172a" strokeWidth="2" />
+                                        <polygon points="67,79 63,87 71,87" fill="#0f172a" />
+                                        <text x="67" y="119" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#0f172a">Kollisionsstelle</text>
+
+                                        <line x1="182" y1="108" x2="182" y2="85" stroke="#0f172a" strokeWidth="2" />
+                                        <polygon points="182,79 178,87 186,87" fill="#0f172a" />
+                                        <text x="182" y="118" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#0f172a">Erstkontakt</text>
+                                        <text x="182" y="127" textAnchor="middle" fontSize="7" fontWeight="700" fill="#475569">Fußgänger mit</text>
+                                        <text x="182" y="135" textAnchor="middle" fontSize="7" fontWeight="700" fill="#475569">der Fahrbahn</text>
+
+                                        <line x1="300" y1="108" x2="300" y2="85" stroke="#0f172a" strokeWidth="2" />
+                                        <polygon points="300,79 296,87 304,87" fill="#0f172a" />
+                                        <text x="300" y="119" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#0f172a">Endlage</text>
+                                    </svg>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
+                                        <strong className="text-amber-900">Wurfweite (Gesamtstrecke):</strong>{' '}
+                                        <span className="text-amber-950">Strecke von der <strong>Kollisionsstelle</strong> bis zur <strong>Endlage</strong> des Fußgängers (= Abwurfweite + Rutschstrecke). Wichtigster Anhaltspunkt für Gutachter zur Berechnung der Kollisionsgeschwindigkeit!</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <div className="bg-blue-50 border border-blue-200 p-2.5 rounded-xl">
+                                            <strong className="text-blue-900 block mb-0.5">Abwurfweite</strong>
+                                            <span className="text-[11px] text-blue-950 leading-snug block">Kollisionsstelle bis zum <strong>Erstkontakt</strong> des Fußgängers mit der Fahrbahn (Aufprall-/Flugphase).</span>
+                                        </div>
+                                        <div className="bg-red-50 border border-red-200 p-2.5 rounded-xl">
+                                            <strong className="text-red-900 block mb-0.5">Rutschstrecke</strong>
+                                            <span className="text-[11px] text-red-950 leading-snug block"><strong>Erstkontakt</strong> mit der Fahrbahn bis zur <strong>Endlage</strong> (Schleif-, Kleidungs- &amp; Blutspuren sichern).</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 3: Abwickellänge */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Ruler className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">3. Abwickellänge (Vermessung am PKW)</h3>
+                                </div>
+
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1.5">
+                                    <p>
+                                        Die <strong>Abwickellänge</strong> ist die Länge zwischen der <strong>Fahrbahn</strong> und der <strong>Kopfaufprallstelle</strong> entlang der Fahrzeugkontur.
+                                    </p>
+                                    <p>
+                                        Ermittelt wird die sogenannte Abwicklung des Fußgängers unter Verwendung eines <strong>Bandmaßes</strong>. Das Bandmaß wird von der Fahrbahn über die Kontaktstellen entlang der Fahrzeugkontur bis zur <strong>Mitte der Kopfanprallstelle</strong> geführt.
+                                    </p>
+                                </div>
+
+                                {/* Schematische Grafik: Abwickellänge mit rot-weißem Maßband */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 mb-2 text-center">
+                                        Messung entlang der Fahrzeugkontur (Seitenansicht)
+                                    </div>
+                                    <svg viewBox="0 0 320 128" className="w-full h-auto block">
+                                        {/* Fahrbahn */}
+                                        <line x1="10" y1="108" x2="310" y2="108" stroke="#0f172a" strokeWidth="2.2" />
+                                        <text x="20" y="121" fontSize="8" fontWeight="800" fill="#475569">Fahrbahn (0 cm)</text>
+
+                                        {/* PKW-Front & Scheibe (Seitenansicht) */}
+                                        <path
+                                            d="M68,94 V72 L78,60 L152,50 L214,22 H292 V94 Z"
+                                            fill="#ffffff"
+                                            stroke="#1e293b"
+                                            strokeWidth="2"
+                                            strokeLinejoin="round"
+                                        />
+                                        {/* Windschutzscheibe & Fenster */}
+                                        <path d="M158,50 L215,25 H225 L170,52 Z" fill="#dbeafe" stroke="#334155" strokeWidth="1.2" />
+                                        <rect x="225" y="29" width="52" height="22" rx="2" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.2" />
+                                        {/* Vorderrad */}
+                                        <circle cx="118" cy="94" r="14" fill="#1e293b" />
+                                        <circle cx="118" cy="94" r="6" fill="#cbd5e1" />
+
+                                        {/* Kopfeinschlag-Mitte (Spinnennetz-Symbol) */}
+                                        <circle cx="192" cy="33" r="6.5" fill="#fee2e2" stroke="#dc2626" strokeWidth="1.8" />
+                                        <line x1="186" y1="33" x2="198" y2="33" stroke="#dc2626" strokeWidth="1.2" />
+                                        <line x1="192" y1="27" x2="192" y2="39" stroke="#dc2626" strokeWidth="1.2" />
+
+                                        {/* Maßband (rot-weiß gestrichelt entlang der Kontur: Fahrbahn -> Stoßfänger -> Motorhaube -> Mitte Kopfeinschlag) */}
+                                        <path
+                                            d="M64,108 L64,71 L76,56 L151,46 L192,33"
+                                            fill="none"
+                                            stroke="#ffffff"
+                                            strokeWidth="5.5"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                        <path
+                                            d="M64,108 L64,71 L76,56 L151,46 L192,33"
+                                            fill="none"
+                                            stroke="#dc2626"
+                                            strokeWidth="4.2"
+                                            strokeDasharray="7 5"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                        {/* Startpunkt Fahrbahn */}
+                                        <circle cx="64" cy="108" r="3.5" fill="#dc2626" />
+
+                                        {/* Beschriftung */}
+                                        <text x="192" y="15" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#dc2626">
+                                            Mitte Kopfanprallstelle
+                                        </text>
+                                        <text x="108" y="39" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#dc2626" transform="rotate(-11 108 39)">
+                                            Bandmaß (Abwickellänge)
+                                        </text>
+                                    </svg>
+                                </div>
+
+                                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-1 text-xs text-amber-950">
+                                    <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
+                                        <CheckSquare className="w-4 h-4 text-amber-600 shrink-0" />
+                                        <span>Tipps für die Fotodokumentation</span>
+                                    </div>
+                                    <ul className="list-disc list-inside space-y-1 leading-relaxed">
+                                        <li>Bandmaß <strong>straff entlang der Kontur</strong> (von der Fahrbahn über Stoßfänger &amp; Haube bis zur Mitte des Kopfeinschlags) anlegen und ablesbar fotografieren.</li>
+                                        <li>Zusätzlich ein <strong>zweites Maßband quer</strong> über das Fahrzeug legen (z. B. am Scheibenansatz), um den seitlichen Abstand jeder Kontaktstelle eindeutig festzuhalten.</li>
+                                        <li>Bei der Einmessung auch die <strong>Körpergröße</strong> und Schuhhöhe des Fußgängers für das spätere Gutachten vermerken.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 6. ARBEITS- & BETRIEBSUNFALL */}
+                    {unfallView === 'arbeitsunfall' && (
+                        <div className="space-y-4 animate-in fade-in">
+                            {/* Karte 1: Meldepflicht & Definition Arbeitsunfall */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
                                     <Briefcase className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Verstöße Unternehmer (Auszug Bußgeldkatalog LASI LV 48 4. Auflage)</h3>
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Arbeits- &amp; Betriebsunfall – Grundlagen</h3>
                                 </div>
 
-                                <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1 mb-4">
-                                    <BkatRow title="Tageskontrollblatt nicht mitgegeben (§ 1 (6) FPersV)" fines={[{ tbnr: 'TBNr.: 517 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 € (Schwierig, da nicht formgebunden)' }]} />
-                                    <BkatRow title="Unternehmenssperre nicht gesetzt (§ 9 (3) FPersV)" fines={[{ tbnr: 'TBNr.: 544 (FPersG)', cost: '250 €', note: 'Mietfahrzeug TBNr.: 533 (FPersG)' }]} />
-                                    <BkatRow title="Download länger als 90 Tage her (§ 2 (5) S.1/2 FPersV + Art. 1 (3) VO (EG) Nr. 581/2010)" fines={[{ tbnr: 'TBNr.: 535 (FPersG)', cost: '750 €', note: 'erster 24 h Zeitraum, danach 375 €.'}]} />
-                                    <BkatRow title="Fahrer hat keine Berufskraftfahrerqualifikation (§ 2 (1) BKrFQG)" fines={[{ tbnr: 'TBNr BKrFQG.: 3', cost: '1.000 €' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-                                    
-                                    <BkatRow title="DiKO nicht eingebaut (EU) Art. 3 (1) VO (EG) 165/2014)" fines={[{ tbnr: 'TBNr.: 301a', cost: '1.500 €' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-                                    <BkatRow title="DiKO nicht eingebaut (AETR) § 19 S. 1 FPersV)" fines={[{ tbnr: 'TBNr.: 545', cost: '1.500 €' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
-                                   
-                                    <BkatRow title="Keine EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) über 2,5 t im grenzüberschreitenden Güterverkehr Art. 1 (5) ca) VO (EG) 1072/2009 / §§ 19 (1) Nr. 1b, 3 (1) GüKG" fines={[{ tbnr: 'TBNr (GüKG).: I - 1.1.1/1.1.4 (GüKG)', cost: '1.250 €', note: 'Achtung: bei Schweizer Fahrzeugen /AETR Fahrzeugen erst über 3,5 t' }]} />
-                                    <BkatRow title="EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) nicht mitgeführt §§ 19 (1) Nr. 3, 7 (1) S. 1 GüKG" fines={[{ tbnr: 'TBNr (GüKG).: I - 2.1/2.2 (GüKG)', cost: '180 €' }]} />
-                                    <div className="h-px bg-slate-200 w-full my-2"></div>
+                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5">
+                                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                                    <p className="text-xs text-red-950 font-bold leading-relaxed">
+                                        Der Unternehmer hat bei schweren und tödlichen Betriebsunfällen <strong>unverzüglich die Berufsgenossenschaft (BG)</strong> zu verständigen.
+                                    </p>
+                                </div>
 
-                                    <BkatRow title="Defektes DiKO muss innerhalb von 7 Tagen repariert werden (Art. 37 VO (EG) 165/2014)" fines={[{ tbnr: 'TBNr.: 311, 312 (FPersG)', cost: '250 €' }]} />
-                                    
-                                    <BkatRow title="Regelmäßige wöchentliche Ruhezeit nicht außerhalb des LKWs verbracht (zGm. über 2,8- 3,5 t) Art. 8 (8) VO (EG) Nr. 561/2006 + § 21 (1) Nr.1 FPersG" fines={[{ tbnr: 'TBNr.: 113 (FPersV)', cost: '3.000 €', note: 'Ahndung bei AETR nicht möglich' }]} />
-                                    <BkatRow title="Regelmäßige wöchentliche Ruhezeit nicht außerhalb der SZM verbracht (zGm. über 3,5 t) Art. 8 (8) VO (EG) Nr. 561/2006 + § 8 (1) Nr. 1a FPersG" fines={[{ tbnr: 'TBNr.: 113 (FPersV)', cost: '3.000 €', note: 'Ahndung bei AETR nicht möglich' }]} />
-                                    
-                                    <div className="flex gap-2 text-xs mt-2 px-1">
-                                        <div className="flex-1 bg-slate-100 p-2 rounded text-center"><span className="block font-bold">Unternehmerhaftung:</span>Art. 10 VO (EG) 561/2006</div>
-                                        <div className="flex-1 bg-slate-100 p-2 rounded text-center"><span className="block font-bold"> Unternehmerhaftung:</span>Art. 33 VO (EG) 165/2014</div>
+                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
+                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-1.5">
+                                        <Info className="w-4 h-4 text-indigo-600 shrink-0" />
+                                        <span>Was ist ein Arbeitsunfall?</span>
+                                    </div>
+                                    <p className="text-xs text-slate-700 leading-relaxed">
+                                        Ein <strong>zeitlich begrenztes, von außen auf den Körper einwirkendes Ereignis</strong>, das zu einem Gesundheitsschaden oder zum Tod führt und das ein Versicherter bei einer <strong>versicherten Tätigkeit</strong> erleidet.
+                                    </p>
+                                    <div className="bg-amber-50 border border-amber-200 text-amber-950 px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-2">
+                                        <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+                                        <span>Hinweis: <strong>Nicht versichert sind Schwarzarbeiter!</strong></span>
                                     </div>
                                 </div>
-                                <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold text-center shadow-sm">
-                                    Alle Tatbestände beruhen auf Vorsatz. Bei Vorlage von Fahrlässigkeit um 50 % reduzieren (vgl. Nr. 2 LASI LV 48 4. Auflage).
-                                    <br/>
-                                    Liegen mehrere Verstöße vor, so ist der teuerste Verstoß zu 100 % und alle weiteren zu 50 % zu ahnden (vgl. Nr.4 LASI LV 48 4 Auflage).
+                            </div>
+
+                            {/* Karte 2: Player & Ansprechpartner vor Ort */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Users className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Player &amp; Ansprechpartner vor Ort</h3>
+                                </div>
+
+                                {/* Player vor Ort */}
+                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
+                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide">Player vor Ort</div>
+                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                                        <li><strong>Gutachter</strong> – durch Staatsanwaltschaft verständigt (oft verfügt die <strong>DEKRA</strong> über entsprechende Gutachter)</li>
+                                        <li><strong>Berufsgenossenschaft (BG)</strong> selbst</li>
+                                        <li><strong>Gewerbeaufsichtsamt</strong></li>
+                                        <li>Eventuell <strong>Gewerbe und Umwelt</strong> vom jeweiligen Polizeipräsidium</li>
+                                    </ul>
+                                </div>
+
+                                {/* Ansprechpartner vor Ort */}
+                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
+                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide">Ansprechpartner vor Ort</div>
+                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
+                                        <li><strong>Zeugen</strong></li>
+                                        <li><strong>Kollegen</strong>, die am Arbeitsprozess beteiligt waren</li>
+                                        <li><strong>Geschädigte</strong></li>
+                                        <li>
+                                            <strong>Mittelbare Beteiligte:</strong> Leitender Geschäftsführer bzw. dessen Vertreter (wenn dieser noch nicht da ist: <strong>Fachkraft für Arbeitssicherheit</strong>)
+                                        </li>
+                                    </ul>
+                                    <div className="bg-indigo-50 border border-indigo-200 p-2.5 rounded-xl text-xs text-indigo-950 space-y-1">
+                                        <div className="font-black text-indigo-900 uppercase text-[10px]">Wichtige Fragen an Geschäftsführung / FaSi:</div>
+                                        <ul className="list-disc list-inside space-y-0.5 font-medium">
+                                            <li>Wie heißt die zuständige <strong>BG</strong> und wurde diese bereits verständigt?</li>
+                                            <li>Wie ist der <strong>betriebliche Arbeitsschutz</strong> in der Firma organisiert?</li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
-                        )}
-                    </div>
-                 </div>
+
+                            {/* Karte 3: Arbeitsschutz, BetrSichV (OWi & Straftat) */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <Gavel className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Recht &amp; Prüfpflichten (BetrSichV)</h3>
+                                </div>
+
+                                <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-blue-950">
+                                    <BookOpen className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                                    <div className="leading-relaxed">
+                                        <strong className="text-blue-900 block mb-0.5">Literaturhinweis zum Arbeitsschutz:</strong>
+                                        Hinweise findet man in der Fachliteratur unter dem Titel <strong>„Haufe Arbeitsschutz“</strong> und dort rechts im <strong>Arbeitsschutzoffice</strong>.
+                                    </div>
+                                </div>
+
+                                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-1.5 text-xs text-amber-950">
+                                    <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
+                                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                                        <span>Jährliche Prüfung &amp; OWi (§§ 17, 22 BetrSichV)</span>
+                                    </div>
+                                    <p className="leading-relaxed">
+                                        Arbeitsmittel müssen <strong>jedes Jahr geprüft</strong> und die Prüfungen dokumentiert werden. Diese <strong>Dokumentation soll erhoben und sichergestellt</strong> werden (<strong>§ 17 Abs. 1 BetrSichV</strong>).
+                                    </p>
+                                    <p className="font-bold text-amber-900">
+                                        ➔ Erfolgte keine rechtzeitige Prüfung: Ordnungswidrigkeit nach <strong>§ 22 BetrSichV</strong>.
+                                    </p>
+                                </div>
+
+                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl space-y-1 text-xs text-red-950">
+                                    <div className="font-black text-red-800 uppercase text-[11px] flex items-center gap-1.5">
+                                        <Gavel className="w-4 h-4 text-red-600 shrink-0" />
+                                        <span>Straftat (§ 23 BetrSichV)</span>
+                                    </div>
+                                    <p className="leading-relaxed font-medium">
+                                        Wer durch eine <strong>vorsätzliche Handlung nach § 22 Abs. 1 BetrSichV</strong> die Gesundheit oder das Leben der Beschäftigten gefährdet, begeht eine <strong>Straftat nach § 23 BetrSichV</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Karte 4: Checkliste vor Ort */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <CheckSquare className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Checkliste am Unfallort</h3>
+                                </div>
+
+                                <ol className="space-y-2 text-xs text-slate-700">
+                                    {[
+                                        'Ermittlung beteiligter Arbeitsmittel und Sicherstellung bzw. Anfertigen von Lichtbildern.',
+                                        'Ermittlung der Prüfungsergebnisse und Prüfungsintervalle der beteiligten Arbeitsmittel sowie Sicherung der Dokumente im aktuellen Zustand.',
+                                        'Bezug auf die Prüfungsergebnisse der letzten drei Jahre nehmen / Sicherung der Dokumente im aktuellen Zustand (Betriebsanweisungen, Aufkleber und Arbeitsanweisungen direkt am Gerät).',
+                                        'Einsicht in das Organigramm nehmen und dokumentieren, wer für was zuständig ist.',
+                                        'Einsicht in Dokumentationen zu Schulungen und Arbeitsschutz.',
+                                        'Prüfen, ob es Berichte über frühere Beinaheunfälle gibt.',
+                                        'Prüfen, ob Drogen, Rauschmittel oder Übermüdung eine Rolle spielen.',
+                                        'Prüfen, ob besondere psychologische Belastungen eine Rolle spielen.',
+                                        'Ermittlung der technischen Grundlagen der beteiligten Geräte.',
+                                        'Vollständigen Bericht verfassen.'
+                                    ].map((point, idx) => (
+                                        <li key={idx} className="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed">
+                                            <span className="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                                                {idx + 1}
+                                            </span>
+                                            <span>{point}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </div>
+
+                            {/* Karte 5: Was kommt in den Bericht? */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
+                                    <FileText className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Was kommt in den Bericht?</h3>
+                                </div>
+
+                                <div className="space-y-2.5 text-xs text-slate-700">
+                                    {/* Block 1: Unfallgeschehen */}
+                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                                        <div className="font-black text-slate-800 uppercase text-[11px]">1. Unfallgeschehen &amp; Personen</div>
+                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
+                                            <li>Was ist wann und wo geschehen?</li>
+                                            <li>Welche Tätigkeit wurde zum Unfallzeitpunkt ausgeübt?</li>
+                                            <li>Genauer Unfallhergang</li>
+                                            <li>Beteiligte Personen &amp; Zeugen</li>
+                                        </ul>
+                                    </div>
+
+                                    {/* Block 2: Betrieb & Verantwortung */}
+                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                                        <div className="font-black text-slate-800 uppercase text-[11px]">2. Arbeitgeber, Weisung &amp; Qualifikation</div>
+                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
+                                            <li>Wer war Arbeitgeber und wer war der verantwortliche Vorgesetzte?</li>
+                                            <li>Welche Tätigkeit war angeordnet?</li>
+                                            <li>Erfolgte eine Unterweisung?</li>
+                                            <li>War der Verunfallte für die Tätigkeit qualifiziert?</li>
+                                        </ul>
+                                    </div>
+
+                                    {/* Block 3: Maschine / Arbeitsmittel */}
+                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                                        <div className="font-black text-slate-800 uppercase text-[11px]">3. Maschine &amp; Arbeitsmittel</div>
+                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
+                                            <li>Welche Maschine / welches Arbeitsmittel wurde benutzt (<strong>Hersteller, Typ, Baujahr</strong>)?</li>
+                                            <li>Lag eine bestimmungsgemäße Verwendung des Arbeitsmittels vor?</li>
+                                            <li>Welche Schutzeinrichtungen sind vorhanden?</li>
+                                            <li>Gibt es technische Mängel?</li>
+                                            <li>Wurden Prüfungen und Wartungen durchgeführt?</li>
+                                            <li>Wurde das Gerät manipuliert / verändert?</li>
+                                        </ul>
+                                    </div>
+
+                                    {/* Block 4: Gefährdungsbeurteilung */}
+                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
+                                        <div className="font-black text-slate-800 uppercase text-[11px]">4. Gefährdungsbeurteilung &amp; Schutzmaßnahmen</div>
+                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
+                                            <li>Existiert eine Gefährdungsbeurteilung?</li>
+                                            <li>Erfasst diese die konkrete Tätigkeit?</li>
+                                            <li>Welche Schutzmaßnahmen werden getätigt?</li>
+                                        </ul>
+                                    </div>
+
+                                    {/* Block 5: PSA */}
+                                    <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-1 text-amber-950">
+                                        <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
+                                            <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+                                            <span>5. Persönliche Schutzausrüstung (PSA)</span>
+                                        </div>
+                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed font-medium">
+                                            <li>Gibt es eine persönliche Schutzausrüstung?</li>
+                                            <li>War sie <strong>vorhanden</strong>, wurde sie <strong>getragen</strong> und war sie <strong>geeignet</strong>?</li>
+                                            <li>Gibt es Mängel an der Schutzausrüstung?</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
             )}
 
             {/* WAFFENGESETZ */}
