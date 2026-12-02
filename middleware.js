@@ -185,7 +185,23 @@ function renderLoginPage(hasError = false) {
     .footer {
       margin-top: 18px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .footer a {
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .footer .sep {
+      opacity: 0.4;
     }
   </style>
 </head>
@@ -383,7 +399,12 @@ function renderLoginPage(hasError = false) {
       <a href="mailto:roadtool@web.de">roadtool@web.de</a> angefragt werden.
     </p>
   </div>
- 
+
+  <footer class="footer">
+    <a href="/__impressum">Impressum</a>
+    <span class="sep">&middot;</span>
+    <a href="/__datenschutz">Datenschutzerklärung</a>
+  </footer>
 
   <script>
     function togglePw() {
@@ -395,12 +416,203 @@ function renderLoginPage(hasError = false) {
 </html>`;
 }
 
+function renderLegalPage(type) {
+  const isImpressum = type === 'impressum';
+  const title = isImpressum ? 'Impressum' : 'Datenschutzerklärung';
+
+  const content = isImpressum
+    ? `
+      <h1>IMPRESSUM</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        Simon Demel<br />
+        Ellen-Gottlieb Straße 15<br />
+        79106 Freiburg im Breisgau
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:roadtool@web.de">roadtool@web.de</a>
+      </p>
+    `
+    : `
+      <h1>DATENSCHUTZERKLÄRUNG</h1>
+
+      <h2>1. Datenerfassung &amp; Lokale Verarbeitung</h2>
+      <p>
+        Diese Applikation arbeitet primär vollständig lokal auf Ihrem Endgerät ("Client-Side").
+        Es werden von der Applikationslogik selbst keinerlei personenbezogene Daten (wie Berechnungen,
+        Gewichte, Winkel etc.) an externe Server übertragen oder dort gespeichert.
+      </p>
+
+      <h2>2. Hosting (Vercel)</h2>
+      <p>
+        Wir hosten unsere Website bei Vercel. Anbieter ist die Vercel Inc., 340 S Lemon Ave #4133,
+        Walnut, CA 91789, USA. Wenn Sie unsere Website besuchen, erfasst Vercel serverseitig
+        standardmäßig Verbindungsdaten (z. B. Ihre IP-Adresse, Browsertyp, Datum und Uhrzeit des Abrufs)
+        in sogenannten Server-Logfiles, um die fehlerfreie Auslieferung der Website und die IT-Sicherheit
+        zu gewährleisten. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
+        Weitere Details finden Sie in der Datenschutzerklärung von Vercel.
+      </p>
+
+      <h2>3. Gerätesensoren (Winkelmessung)</h2>
+      <p>
+        Für die Funktion der Winkelmessung wird, nach Ihrer ausdrücklichen Zustimmung, kurzzeitig auf die
+        Lagesensoren (Gyroskop) Ihres Gerätes zugegriffen. Diese Daten werden ausschließlich live für die
+        Anzeige in Ihrem Browser verarbeitet und zu keinem Zeitpunkt gespeichert, protokolliert oder an
+        Server übertragen.
+      </p>
+
+      <h2>4. Cookies &amp; Tracking</h2>
+      <p>
+        Diese Anwendung verwendet keine eigenen Tracking-Cookies oder Analyse-Werkzeuge (z. B. Google
+        Analytics), um das Nutzerverhalten auszuwerten oder Profile zu erstellen.
+      </p>
+    `;
+
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>${title} – ROADTOOL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(180deg, #060b14 0%, #0f1c2e 50%, #070c14 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+    .legal-card {
+      width: 100%;
+      max-width: 580px;
+      padding: 32px 26px;
+      border-radius: 28px;
+      background: rgba(15, 23, 38, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      text-align: left;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    h2:first-of-type {
+      margin-top: 0;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+    .back-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .back-btn:hover {
+      text-decoration: none;
+      opacity: 0.94;
+    }
+    .back-btn:active {
+      transform: scale(0.98);
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .footer a {
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 400;
+    }
+    .footer a:hover {
+      color: #ffffff;
+    }
+    .footer .sep {
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <main class="legal-card">
+    ${content}
+    <div class="actions">
+      <a href="/" class="back-btn">Zurück zur Anmeldung</a>
+    </div>
+  </main>
+  <footer class="footer">
+    <a href="/__impressum">Impressum</a>
+    <span class="sep">&middot;</span>
+    <a href="/__datenschutz">Datenschutzerklärung</a>
+  </footer>
+</body>
+</html>`;
+}
+
 export default async function middleware(request) {
   const url = new URL(request.url);
   const expectedPass = process.env.AUTH_PASS;
 
   if (url.pathname === '/favicon.ico') {
     return next();
+  }
+
+  if (url.pathname === '/__impressum') {
+    return new Response(renderLegalPage('impressum'), {
+      status: 200,
+      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    });
+  }
+
+  if (url.pathname === '/__datenschutz') {
+    return new Response(renderLegalPage('datenschutz'), {
+      status: 200,
+      headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    });
   }
 
   if (!expectedPass) {
