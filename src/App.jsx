@@ -8656,6 +8656,347 @@ const ESCOOTER_TUNING_MODELS = [
     }
   };
 
+  // ============================================================================
+  // ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN (WIE WAFFG / UNFALL) FÜR:
+  // SITZ/GURT/HELM, KENNZEICHEN, LADUNGSSICHERUNG, PEDELEC & PKW-TRANSPORTER
+  // ============================================================================
+  const KINDERSITZ_CATEGORIES = [
+    { id: 'sitz', label: 'Kindersitzpflicht', subtitle: 'Unter 12 J. & 150 cm, i-Size & ECE', badge: '§ 21 StVO', accent: 'bg-pink-50 border-pink-100', badgeColor: 'bg-pink-100 text-pink-700' },
+    { id: 'helm', label: 'Helmpflicht', subtitle: 'Schutzhelm, Ausnahmen & ECE 22', badge: '§ 21a Abs. 2', accent: 'bg-rose-50 border-rose-100', badgeColor: 'bg-rose-100 text-rose-700' },
+    { id: 'ausnahmen', label: 'Ausnahmen Gurtpflicht', subtitle: 'Schrittgeschwindigkeit, Bus & Pakete', badge: '§ 21a Abs. 1', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' },
+    { id: 'tatbestande', label: 'Tatbestände (BKat)', subtitle: 'TBNRs für Gurt, Kindersitz & Helm', badge: 'Bußgelder', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
+  ];
+
+  const KindersitzCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'sitz':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Kindersitz-Kontur */}
+            <path d="M36 14 C36 10 42 10 46 14 L52 44 H76 C80 44 82 47 82 51 V56 H42 C37 56 34 52 34 46 Z" fill="#fce7f3" stroke="#be185d" strokeWidth="2.2" strokeLinejoin="round" />
+            {/* Gurtverlauf am Kindersitz */}
+            <path d="M44 22 L68 44" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="56" cy="33" r="3" fill="#ec4899" />
+            {/* Maßlinie < 150 cm */}
+            <line x1="98" y1="14" x2="98" y2="56" stroke="#db2777" strokeWidth="2" />
+            <line x1="93" y1="14" x2="103" y2="14" stroke="#db2777" strokeWidth="2" />
+            <line x1="93" y1="56" x2="103" y2="56" stroke="#db2777" strokeWidth="2" />
+            <text x="118" y="33" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#9d174d">&lt;150</text>
+            <text x="118" y="43" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#be185d">cm / 12J</text>
+          </svg>
+        );
+      case 'helm':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Integralhelm */}
+            <path d="M26 48 C24 25 38 14 58 14 C78 14 90 25 90 42 L86 52 H56 L50 48 Z" fill="#ffe4e6" stroke="#be123c" strokeWidth="2.2" strokeLinejoin="round" />
+            {/* Visier */}
+            <path d="M62 24 H87 C89 29 89 34 86 38 H60 Z" fill="#1e293b" stroke="#0f172a" strokeWidth="1.6" strokeLinejoin="round" />
+            {/* ECE Kreis-Badge */}
+            <circle cx="112" cy="36" r="15" fill="#ffffff" stroke="#e11d48" strokeWidth="2.2" />
+            <text x="112" y="34" textAnchor="middle" fontSize="9" fontWeight="900" fill="#be123c">E</text>
+            <text x="112" y="44" textAnchor="middle" fontSize="6.8" fontWeight="800" fill="#881337">ECE 22</text>
+          </svg>
+        );
+      case 'ausnahmen':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Sicherheitsgurt diagonal */}
+            <rect x="24" y="14" width="44" height="44" rx="8" fill="#ffffff" stroke="#334155" strokeWidth="2" />
+            <path d="M30 52 L62 20" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
+            <rect x="42" y="33" width="12" height="10" rx="2" fill="#e2e8f0" stroke="#334155" strokeWidth="1.5" />
+            {/* Ausnahme-Häkchen */}
+            <circle cx="100" cy="36" r="18" fill="#d1fae5" stroke="#059669" strokeWidth="2.4" />
+            <path d="M91 36 L97 42 L110 29" stroke="#059669" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case 'tatbestande':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Richterhammer */}
+            <g transform="rotate(-35 54 32)">
+              <rect x="40" y="18" width="28" height="14" rx="3" fill="#fef3c7" stroke="#b45309" strokeWidth="2.2" />
+              <rect x="50" y="32" width="8" height="30" rx="3" fill="#92400e" />
+            </g>
+            <rect x="24" y="54" width="40" height="7" rx="3" fill="#d97706" />
+            {/* Euro-Plakette */}
+            <circle cx="104" cy="36" r="17" fill="#fee2e2" stroke="#dc2626" strokeWidth="2.4" />
+            <text x="104" y="40" textAnchor="middle" fontSize="13" fontWeight="900" fill="#b91c1c">€</text>
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const KZ_CATEGORIES = [
+    { id: 'kurzzeit', label: 'Kurzzeitkennzeichen', subtitle: 'Gelbes Feld, Probe & Überführung', badge: '§ 42 FZV', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
+    { id: 'ausfuhr', label: 'Ausfuhrkennzeichen', subtitle: 'Rotes Feld, fest verbunden, Export', badge: '§ 45 FZV', accent: 'bg-red-50 border-red-100', badgeColor: 'bg-red-100 text-red-700' },
+    { id: 'rote', label: 'Rote Kennzeichen', subtitle: '06-Händler, Scheinheft & Aufzeichnung', badge: '§ 41 FZV', accent: 'bg-rose-50 border-rose-100', badgeColor: 'bg-rose-100 text-rose-700' },
+    { id: 'oldtimer', label: 'Rote Oldtimer', subtitle: '07-Kennzeichen, Brauchtum & Pflege', badge: '§ 43 FZV', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
+    { id: 'verskennz', label: 'Versicherungskennzeichen', subtitle: 'Farben Schwarz/Blau/Grün & PflVG', badge: 'ab 01. März', accent: 'bg-cyan-50 border-cyan-100', badgeColor: 'bg-cyan-100 text-cyan-800' }
+  ];
+
+  const KzCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'kurzzeit':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="10" y="18" width="120" height="36" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.4" />
+            <rect x="10" y="18" width="13" height="36" rx="3" fill="#1d4ed8" />
+            <text x="16.5" y="47" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">D</text>
+            <text x="64" y="42" textAnchor="middle" fontSize="14" fontWeight="900" fontFamily="monospace" fill="#0f172a">FR 0412</text>
+            {/* Gelbes Ablaufdatum-Feld */}
+            <rect x="106" y="18" width="24" height="36" rx="2" fill="#facc15" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="118" y="29" textAnchor="middle" fontSize="7" fontWeight="900" fill="#0f172a">15</text>
+            <line x1="110" y1="32" x2="126" y2="32" stroke="#0f172a" strokeWidth="1" />
+            <text x="118" y="40" textAnchor="middle" fontSize="7" fontWeight="900" fill="#0f172a">07</text>
+            <line x1="110" y1="43" x2="126" y2="43" stroke="#0f172a" strokeWidth="1" />
+            <text x="118" y="51" textAnchor="middle" fontSize="7" fontWeight="900" fill="#0f172a">26</text>
+          </svg>
+        );
+      case 'ausfuhr':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="10" y="18" width="120" height="36" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.4" />
+            <text x="58" y="42" textAnchor="middle" fontSize="14" fontWeight="900" fontFamily="monospace" fill="#0f172a">FR 123A</text>
+            {/* Rotes Ablaufdatum-Feld */}
+            <rect x="106" y="18" width="24" height="36" rx="2" fill="#dc2626" stroke="#0f172a" strokeWidth="1.8" />
+            <text x="118" y="29" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">30</text>
+            <line x1="110" y1="32" x2="126" y2="32" stroke="#ffffff" strokeWidth="1" />
+            <text x="118" y="40" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">08</text>
+            <line x1="110" y1="43" x2="126" y2="43" stroke="#ffffff" strokeWidth="1" />
+            <text x="118" y="51" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">26</text>
+          </svg>
+        );
+      case 'rote':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="10" y="18" width="120" height="36" rx="4" fill="#ffffff" stroke="#dc2626" strokeWidth="2.6" />
+            <rect x="10" y="18" width="13" height="36" rx="3" fill="#1d4ed8" />
+            <text x="16.5" y="47" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">D</text>
+            <text x="76" y="42" textAnchor="middle" fontSize="15" fontWeight="900" fontFamily="monospace" fill="#dc2626">FR 06123</text>
+          </svg>
+        );
+      case 'oldtimer':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="10" y="18" width="120" height="36" rx="4" fill="#ffffff" stroke="#dc2626" strokeWidth="2.6" />
+            <rect x="10" y="18" width="13" height="36" rx="3" fill="#1d4ed8" />
+            <text x="16.5" y="47" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">D</text>
+            <text x="76" y="42" textAnchor="middle" fontSize="15" fontWeight="900" fontFamily="monospace" fill="#dc2626">FR 07123</text>
+          </svg>
+        );
+      case 'verskennz':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Drei kleine Versicherungskennzeichen (Schwarz, Blau, Grün) */}
+            <rect x="16" y="14" width="32" height="44" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.2" />
+            <text x="32" y="33" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#0f172a">XYZ</text>
+            <text x="32" y="47" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#0f172a">789</text>
+
+            <rect x="54" y="14" width="32" height="44" rx="4" fill="#ffffff" stroke="#2563eb" strokeWidth="2.2" />
+            <text x="70" y="33" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#2563eb">DEF</text>
+            <text x="70" y="47" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#2563eb">456</text>
+
+            <rect x="92" y="14" width="32" height="44" rx="4" fill="#ffffff" stroke="#16a34a" strokeWidth="2.2" />
+            <text x="108" y="33" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#16a34a">GHI</text>
+            <text x="108" y="47" textAnchor="middle" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#16a34a">012</text>
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const LASI_CATEGORIES = [
+    { id: 'grundlagen', label: 'Grundlagen & Kippgefahr', subtitle: 'Formschluss, Winkel α & Verdrehschutz', badge: 'VDI 2700', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' },
+    { id: 'berechnung', label: 'Formeln, c- & µ-Werte', subtitle: 'Niederzurren, Gewichtsklassen & Reibwerte', badge: 'Berechnung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
+    { id: 'aufbau', label: 'Aufbau, Einziehung & BKat', subtitle: 'Code L/XL, >30% Einziehung & TBNRs', badge: 'DIN 12642', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' },
+    { id: 'ablegereife', label: 'Ablegereife', subtitle: 'Zurrgurte, Ketten & Antirutschmatten', badge: 'Prüfung', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
+  ];
+
+  const LasiCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'grundlagen':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Palette mit Zurrgurt links */}
+            <rect x="18" y="24" width="44" height="30" rx="3" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
+            <line x1="12" y1="56" x2="72" y2="56" stroke="#334155" strokeWidth="3" strokeLinecap="round" />
+            <path d="M14 55 L18 24 H62 L66 55" stroke="#4f46e5" strokeWidth="3" strokeLinejoin="round" />
+            {/* Kippgefahr-Skizze rechts */}
+            <rect x="88" y="14" width="32" height="42" rx="3" fill="#ffffff" stroke="#f59e0b" strokeWidth="2" />
+            <circle cx="104" cy="30" r="3.2" fill="#ef4444" />
+            <line x1="104" y1="30" x2="104" y2="56" stroke="#3b82f6" strokeWidth="2" />
+            <line x1="104" y1="56" x2="120" y2="56" stroke="#3b82f6" strokeWidth="2" />
+            <text x="110" y="46" fontSize="8" fontWeight="900" fill="#1e293b">b&gt;c</text>
+          </svg>
+        );
+      case 'berechnung':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Formelbox */}
+            <rect x="14" y="12" width="112" height="48" rx="8" fill="#ffffff" stroke="#3b82f6" strokeWidth="2" />
+            <text x="26" y="40" fontSize="13" fontWeight="900" fontStyle="italic" fill="#1e3a8a">n =</text>
+            <line x1="50" y1="36" x2="116" y2="36" stroke="#334155" strokeWidth="1.8" />
+            <text x="83" y="30" textAnchor="middle" fontSize="9" fontWeight="800" fill="#1e293b">F_G · (c − µ)</text>
+            <text x="83" y="49" textAnchor="middle" fontSize="9" fontWeight="800" fill="#4f46e5">2 · µ · sin(α) · STF</text>
+          </svg>
+        );
+      case 'aufbau':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* LKW-Koffer mit CODE XL */}
+            <rect x="14" y="16" width="76" height="32" rx="3" fill="#d1fae5" stroke="#059669" strokeWidth="2.2" />
+            <rect x="26" y="23" width="52" height="16" rx="3" fill="#059669" />
+            <text x="52" y="34" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#ffffff">CODE XL</text>
+            {/* Zugmaschine */}
+            <path d="M94 48 V26 H112 L122 36 V48 Z" fill="#e2e8f0" stroke="#334155" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="30" cy="54" r="6" fill="#1e293b" />
+            <circle cx="46" cy="54" r="6" fill="#1e293b" />
+            <circle cx="110" cy="54" r="6" fill="#1e293b" />
+          </svg>
+        );
+      case 'ablegereife':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Gurtband mit Einschnitt */}
+            <rect x="14" y="24" width="68" height="20" rx="2" fill="#f97316" stroke="#9a3412" strokeWidth="2" />
+            <polygon points="44,24 50,35 56,24" fill="#ffffff" stroke="#dc2626" strokeWidth="1.6" />
+            <text x="48" y="57" textAnchor="middle" fontSize="8" fontWeight="900" fill="#b91c1c">&gt; 10 % Riss</text>
+            {/* 3 Etiketten-Farben (PES/PA/PP) */}
+            <rect x="94" y="16" width="32" height="11" rx="2" fill="#3b82f6" />
+            <text x="110" y="24" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">PES</text>
+            <rect x="94" y="30" width="32" height="11" rx="2" fill="#10b981" />
+            <text x="110" y="38" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">PA</text>
+            <rect x="94" y="44" width="32" height="11" rx="2" fill="#8B4513" />
+            <text x="110" y="52" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">PP</text>
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const EBIKE_CATEGORIES = [
+    { id: 'pedelec25', label: 'Pedelec (25 km/h)', subtitle: 'Max. 250 W, nur mit Treten, helmfrei', badge: 'Fahrrad', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' },
+    { id: 'spedelec45', label: 'S-Pedelec (45 km/h)', subtitle: 'Kl. AM, Kennzeichen, Helm & Fahrbahn', badge: 'Kfz / 45 km/h', accent: 'bg-red-50 border-red-100', badgeColor: 'bg-red-100 text-red-700' },
+    { id: 'ebike25', label: 'E-Bike (ohne Treten)', subtitle: 'Gasgriff bis 25 km/h, Mofa & Helm', badge: 'Mofa ≤ 25', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
+  ];
+
+  const EbikeCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    const isSpedelec = id === 'spedelec45';
+    const isMofa = id === 'ebike25';
+    const badgeFill = isSpedelec ? '#fee2e2' : isMofa ? '#fef3c7' : '#d1fae5';
+    const badgeStroke = isSpedelec ? '#dc2626' : isMofa ? '#d97706' : '#059669';
+    const badgeText = isSpedelec ? '#b91c1c' : isMofa ? '#b45309' : '#047857';
+    const speedLabel = isSpedelec ? '45 km/h' : isMofa ? 'Mofa 25' : '25 km/h';
+
+    return (
+      <svg viewBox="0 0 140 72" className={className} fill="none">
+        {/* Fahrrad / Zweirad */}
+        <circle cx="32" cy="48" r="13" stroke="#1e293b" strokeWidth="2.8" />
+        <circle cx="80" cy="48" r="13" stroke="#1e293b" strokeWidth="2.8" />
+        <path d="M32 48 L48 28 H68 L80 48 M32 48 L56 48 L68 28 M48 28 L44 20 H53 M68 28 L72 20 H64" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        {/* E-Motor Blitz */}
+        <path d="M56 39 L52 46 H57 L53 53" stroke="#f59e0b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Versicherungskennzeichen hinten bei S-Pedelec & E-Bike Mofa */}
+        {(isSpedelec || isMofa) && (
+          <rect x="10" y="34" width="11" height="14" rx="1.5" fill="#1e293b" stroke="#0f172a" strokeWidth="1.2" />
+        )}
+        {/* Geschwindigkeits-Badge rechts */}
+        <rect x="92" y="16" width="42" height="22" rx="5" fill={badgeFill} stroke={badgeStroke} strokeWidth="1.8" />
+        <text x="113" y="30" textAnchor="middle" fontSize="8.5" fontWeight="900" fill={badgeText}>{speedLabel}</text>
+        <text x="113" y="50" textAnchor="middle" fontSize="7" fontWeight="800" fill="#64748b">
+          {isSpedelec ? 'Kl. AM + Helm' : isMofa ? 'Ohne Treten' : 'Ohne Helm'}
+        </text>
+      </svg>
+    );
+  };
+
+  const PKW_CATEGORIES = [
+    { id: 'regeln', label: 'Regeln & Matrix', subtitle: 'Gewichtsklassen, Winkel & Spiegelung', badge: 'VDI 2700 8.1', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
+    { id: 'sonderfaelle', label: 'Sonderfälle & Verbote', subtitle: 'Rückwärts/VB 3, Zugende & ohne Keile', badge: 'Wichtig', accent: 'bg-red-50 border-red-100', badgeColor: 'bg-red-100 text-red-700' },
+    { id: 'bilder', label: 'Verladebilder (1–6)', subtitle: 'Alle 6 VDI-Bilder inkl. Gurt- & Keil-Legende', badge: 'Schemata', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' },
+    { id: 'technik', label: 'Technik & Kontrolle', subtitle: 'Gurte, Controller, Keile & 6-Schritte-Check', badge: 'Checkliste', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' }
+  ];
+
+  const PkwCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'regeln':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="16" y="12" width="108" height="48" rx="6" fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
+            <rect x="16" y="12" width="108" height="14" rx="5" fill="#1e293b" />
+            <line x1="56" y1="12" x2="56" y2="60" stroke="#cbd5e1" strokeWidth="1.4" />
+            <line x1="92" y1="12" x2="92" y2="60" stroke="#cbd5e1" strokeWidth="1.4" />
+            <line x1="16" y1="38" x2="124" y2="38" stroke="#cbd5e1" strokeWidth="1.4" />
+            <line x1="16" y1="49" x2="124" y2="49" stroke="#cbd5e1" strokeWidth="1.4" />
+            <text x="36" y="22" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#ffffff">MASSE</text>
+            <text x="74" y="22" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#ffffff">WINKEL</text>
+            <text x="108" y="22" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#ffffff">VB</text>
+            <text x="36" y="34" textAnchor="middle" fontSize="7" fontWeight="800" fill="#334155">≤ 2 t</text>
+            <text x="74" y="34" textAnchor="middle" fontSize="7" fontWeight="800" fill="#334155">±25°</text>
+            <text x="108" y="34" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#4f46e5">1, 5</text>
+            <text x="36" y="46" textAnchor="middle" fontSize="7" fontWeight="800" fill="#334155">2–3 t</text>
+            <text x="74" y="46" textAnchor="middle" fontSize="7" fontWeight="800" fill="#334155">±25°</text>
+            <text x="108" y="46" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#4f46e5">6, 5</text>
+          </svg>
+        );
+      case 'sonderfaelle':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <polygon points="44,12 72,58 16,58" fill="#fef2f2" stroke="#dc2626" strokeWidth="2.4" strokeLinejoin="round" />
+            <line x1="44" y1="26" x2="44" y2="41" stroke="#dc2626" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="44" cy="49" r="2.2" fill="#dc2626" />
+            <rect x="80" y="16" width="48" height="16" rx="4" fill="#fee2e2" stroke="#dc2626" strokeWidth="1.6" />
+            <text x="104" y="27" textAnchor="middle" fontSize="8" fontWeight="900" fill="#b91c1c">VB 3 ≠ Rückw.</text>
+            <rect x="80" y="38" width="48" height="16" rx="4" fill="#fef3c7" stroke="#d97706" strokeWidth="1.6" />
+            <text x="104" y="49" textAnchor="middle" fontSize="8" fontWeight="900" fill="#92400e">Max ±25°</text>
+          </svg>
+        );
+      case 'bilder':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* PKW Draufsicht waagerecht mit Gurten & Keilen */}
+            <rect x="34" y="20" width="72" height="32" rx="4" fill="#1e293b" />
+            {/* 4 Räder */}
+            <rect x="44" y="12" width="16" height="7" rx="1.5" fill="#0f172a" />
+            <rect x="80" y="12" width="16" height="7" rx="1.5" fill="#0f172a" />
+            <rect x="44" y="53" width="16" height="7" rx="1.5" fill="#0f172a" />
+            <rect x="80" y="53" width="16" height="7" rx="1.5" fill="#0f172a" />
+            {/* Blaue Autotransportgurte (Diagonal VB 1) */}
+            <line x1="75" y1="15.5" x2="102" y2="15.5" stroke="#3b82f6" strokeWidth="3.2" />
+            <line x1="38" y1="56.5" x2="66" y2="56.5" stroke="#3b82f6" strokeWidth="3.2" />
+            {/* Gelbe Radkeile */}
+            <line x1="98" y1="10" x2="98" y2="21" stroke="#eab308" strokeWidth="3" />
+            <line x1="42" y1="51" x2="42" y2="62" stroke="#eab308" strokeWidth="3" />
+            <line x1="62" y1="51" x2="62" y2="62" stroke="#eab308" strokeWidth="3" />
+            {/* Fahrtrichtungspfeil */}
+            <path d="M114 36 H128 M123 31 L128 36 L123 41" stroke="#ef4444" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        );
+      case 'technik':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Gurt-Etikett links */}
+            <rect x="14" y="16" width="54" height="40" rx="5" fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
+            <text x="41" y="31" textAnchor="middle" fontSize="8" fontWeight="900" fill="#1d4ed8">LC 1500</text>
+            <text x="41" y="42" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#334155">STF 330</text>
+            <text x="41" y="51" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#64748b">k ≥ 0,5</text>
+            {/* Checkliste rechts */}
+            <rect x="78" y="14" width="48" height="44" rx="5" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
+            <path d="M86 26 L90 30 L97 22 M86 42 L90 46 L97 38" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <line x1="102" y1="27" x2="119" y2="27" stroke="#065f46" strokeWidth="2" strokeLinecap="round" />
+            <line x1="102" y1="43" x2="119" y2="43" stroke="#065f46" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
   // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
   const KNOWLEDGE_TOPICS = [
       { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
@@ -8682,18 +9023,18 @@ const ESCOOTER_TUNING_MODELS = [
   function KnowledgeBaseView({ initialView = 'overview', initialWaffgCat = null, initialWaffgWeaponId = null, initialWaffgSearch = '', onBack, onGoHome }) {
     const dateTime = useDateTime();
     const [view, setView] = useState(initialView); 
-    const [kzView, setKzView] = useState('kurzzeit'); 
+    const [kzView, setKzView] = useState(null); 
     const [alkDroView, setAlkDroView] = useState('ph1'); 
     const [kcangView, setKcangView] = useState('besitz'); 
-    const [lasiView, setLasiView] = useState('grundlagen');
+    const [lasiView, setLasiView] = useState(null);
     const [lasiAblegereife, setLasiAblegereife] = useState('gurte'); 
     const [escooterSpeed, setEscooterSpeed] = useState('bis22'); 
     const [escooterOrigin, setEscooterOrigin] = useState('de'); 
-    const [kindersitzView, setKindersitzView] = useState('sitz'); 
-    const [ebikeView, setEbikeView] = useState('pedelec25'); 
+    const [kindersitzView, setKindersitzView] = useState(null); 
+    const [ebikeView, setEbikeView] = useState(null); 
     const [taxiView, setTaxiView] = useState('taxi'); 
     const [sozialView, setSozialView] = useState('gueterverkehr'); 
-    const [pkwView, setPkwView] = useState('regeln');
+    const [pkwView, setPkwView] = useState(null);
     const [unfallView, setUnfallView] = useState(null);
     const [escooterTuningTab, setEscooterTuningTab] = useState('allgemein');
     const [selectedTuningBrand, setSelectedTuningBrand] = useState('Alle');
@@ -8710,15 +9051,20 @@ const ESCOOTER_TUNING_MODELS = [
       if (initialView) setView(initialView);
   }, [initialView]);
 
-  // Beim Öffnen des Unfall-Reiters immer direkt auf die Kachel-Übersicht starten
+  // Beim Öffnen der Kachel-Reiter immer direkt auf die jeweilige Übersicht starten
   useEffect(() => {
       if (view === 'unfall') setUnfallView(null);
+      if (view === 'kindersitz') setKindersitzView(null);
+      if (view === 'kz') setKzView(null);
+      if (view === 'lasi') setLasiView(null);
+      if (view === 'ebike') setEbikeView(null);
+      if (view === 'pkw') setPkwView(null);
   }, [view]);
 
   // Automatisches Scrollen nach ganz oben, wenn das Register gewechselt wird
   useEffect(() => {
       window.scrollTo(0, 0);
-  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, unfallView, waffgCategory]);
+  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, pkwView, unfallView, waffgCategory]);
 
   const tabs = KNOWLEDGE_TOPICS;
   const activeTopic = tabs.find(t => t.id === view);
@@ -9256,25 +9602,70 @@ const ESCOOTER_TUNING_MODELS = [
 
             {/* PEDELEC / E-BIKE */}
             {view === 'ebike' && (
-                 <div className="space-y-4 animate-in fade-in">
-                    
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'pedelec25', label: 'Pedelec (25 km/h)' },
-                            { id: 'spedelec45', label: 'S-Pedelec (45 km/h)' },
-                            { id: 'ebike25', label: 'E-Bike (ohne Treten bis 25 km/h)' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setEbikeView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${ebikeView === sub.id ? 'bg-green-600 text-white border-green-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+                 <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES PEDELEC/E-BIKE-UNTERORDNERS */}
+                    {ebikeView && (() => {
+                        const activeCat = EBIKE_CATEGORIES.find(c => c.id === ebikeView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setEbikeView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-600 hover:bg-green-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>Pedelec-Übersicht</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
+                    {/* PEDELEC-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER */}
+                    {!ebikeView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-green-50 text-green-600 shrink-0">
+                                    <Bike className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Pedelec &amp; E-Bike</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle eine Fahrzeugart aus, um Einstufung, Pflichten &amp; TBNRs zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {EBIKE_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setEbikeView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-green-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <EbikeCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {ebikeView && (
                     <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
                         
                         {/* 1. PEDELEC 25 KM/H */}
@@ -9486,6 +9877,7 @@ const ESCOOTER_TUNING_MODELS = [
                         )}
 
                     </div>
+                    )}
                  </div>
             )}
 
@@ -10539,26 +10931,70 @@ const ESCOOTER_TUNING_MODELS = [
 
             {/* KINDERSITZE & GURT */}
             {view === 'kindersitz' && (
-                <div className="space-y-4 animate-in fade-in">
-                    
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'sitz', label: 'Kindersitzpflicht' },
-                            { id: 'helm', label: 'Helmpflicht' },
-                            { id: 'ausnahmen', label: 'Ausnahmen Gurtpflicht' },
-                            { id: 'tatbestande', label: 'Tatbestände (BKat)' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setKindersitzView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${kindersitzView === sub.id ? 'bg-pink-600 text-white border-pink-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES SITZ/GURT/HELM-UNTERORDNERS */}
+                    {kindersitzView && (() => {
+                        const activeCat = KINDERSITZ_CATEGORIES.find(c => c.id === kindersitzView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setKindersitzView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>Sitz/Gurt/Helm</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
+                    {/* SITZ/GURT/HELM-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER */}
+                    {!kindersitzView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-pink-50 text-pink-600 shrink-0">
+                                    <Shield className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Sitz, Gurt &amp; Helm (§§ 21, 21a StVO)</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle einen Bereich aus, um Vorschriften, Ausnahmen &amp; TBNRs zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {KINDERSITZ_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setKindersitzView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-pink-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <KindersitzCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {kindersitzView && (
                     <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
                         
                         {/* 1. Kindersitzpflicht */}
@@ -10718,37 +11154,82 @@ const ESCOOTER_TUNING_MODELS = [
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
                                     <BkatRow title="Fahren ohne Schutzhelm" fines={[{ tbnr: '121178', cost: '15 €' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
-                                    <BkatRow title="1 Kind befördert ohne Schutzhelm" fines={[{ tbnr: '121612', cost: '60 €' }]} />
-                                    <BkatRow title="Mehrere Kinder befördert ohne Schutzhelm" fines={[{ tbnr: '121618', cost: '70 €' }]} />
+                                    <BkatRow title="1 Kind befördert ohne Schutzhelm" fines={[{ tbnr: '121612', cost: '60 €', points: '1 Pkt.' }]} />
+                                    <BkatRow title="Mehrere Kinder befördert ohne Schutzhelm" fines={[{ tbnr: '121618', cost: '70 €', points: '1 Pkt.' }]} />
                                 </div>
                             </div>
                         )}
                     </div>
+                    )}
                 </div>
             )}
 
             {/* KENNZEICHEN */}
             {view === 'kz' && (
-                <div className="space-y-4">
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'kurzzeit', label: 'Kurzzeit (§ 42 FZV)' },
-                            { id: 'ausfuhr', label: 'Ausfuhr (§ 45 FZV)' },
-                            { id: 'rote', label: 'Rote (§ 41 FZV)' },
-                            { id: 'oldtimer', label: 'Oldtimer (§ 43 FZV)' },
-                            { id: 'verskennz', label: 'Versicherungskennzeichen' },
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setKzView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${kzView === sub.id ? 'bg-teal-600 text-white border-teal-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES KENNZEICHEN-UNTERORDNERS */}
+                    {kzView && (() => {
+                        const activeCat = KZ_CATEGORIES.find(c => c.id === kzView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setKzView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>Kennzeichen-Übersicht</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
+                    {/* KENNZEICHEN-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER */}
+                    {!kzView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-cyan-50 text-cyan-600 shrink-0">
+                                    <FileText className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Besondere Kennzeichen (FZV)</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle eine Kennzeichenart aus, um Fahrtzwecke, Regeln &amp; TBNRs zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {KZ_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setKzView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-teal-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <KzCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {kzView && (
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         
                         {/* 1. Kurzzeitkennzeichen */}
@@ -10963,29 +11444,74 @@ const ESCOOTER_TUNING_MODELS = [
                             </div>
                         )}
                     </div>
+                    )}
                 </div>
             )}
 
             {/* LASI WISSEN */}
             {view === 'lasi' && (
-                <div className="space-y-4 animate-in fade-in">
-                    {/* Sub-Navigation für Ladungssicherung */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'grundlagen', label: 'Grundlagen & Kippgefahr' },
-                            { id: 'berechnung', label: 'Formeln, c- & µ-Werte' },
-                            { id: 'aufbau', label: 'Aufbau, Einziehung & BKat' },
-                            { id: 'ablegereife', label: 'Ablegereife' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setLasiView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${lasiView === sub.id ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES LASI-UNTERORDNERS */}
+                    {lasiView && (() => {
+                        const activeCat = LASI_CATEGORIES.find(c => c.id === lasiView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setLasiView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>LaSi-Übersicht</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
+
+                    {/* LASI-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER */}
+                    {!lasiView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 shrink-0">
+                                    <LashingStrapIcon className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Ladungssicherung (VDI 2700)</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle ein Thema aus, um Formeln, Aufbauwerte &amp; Ablegereife zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {LASI_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setLasiView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <LasiCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
 
                     {/* UNTERREITER 1: GRUNDLAGEN & KIPPGEFAHR */}
                     {lasiView === 'grundlagen' && (
@@ -11381,25 +11907,70 @@ const ESCOOTER_TUNING_MODELS = [
 
             {/* PKW TRANSPORTER */}
             {view === 'pkw' && (
-                <div className="space-y-4 animate-in fade-in">
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'regeln', label: 'Regeln & Matrix' },
-                            { id: 'sonderfaelle', label: 'Sonderfälle & Verbote' },
-                            { id: 'bilder', label: 'Verladebilder (1–6)' },
-                            { id: 'technik', label: 'Technik & Kontrolle' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setPkwView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${pkwView === sub.id ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES PKW-TRANSPORTER-UNTERORDNERS */}
+                    {pkwView && (() => {
+                        const activeCat = PKW_CATEGORIES.find(c => c.id === pkwView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setPkwView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>PKW-Transp. Übersicht</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
+                    {/* PKW-TRANSPORTER-HOMESCREEN: ÜBERSICHTSKACHELN OHNE SLIDER */}
+                    {!pkwView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-blue-50 text-blue-600 shrink-0">
+                                    <Car className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">PKW-Transporter (VDI 2700 Blatt 8.1)</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle einen Bereich aus, um Matrix, Sonderfälle, Verladebilder &amp; Technik zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {PKW_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setPkwView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <PkwCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {pkwView && (
                     <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-5 text-blue-700 pb-2 border-b border-slate-50">
                             <Car className="w-5 h-5" />
@@ -11707,6 +12278,7 @@ const ESCOOTER_TUNING_MODELS = [
                             </div>
                         )}
                     </div>
+                    )}
                 </div>
             )}
 
