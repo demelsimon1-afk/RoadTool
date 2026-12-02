@@ -7038,7 +7038,7 @@ const ESCOOTER_TUNING_MODELS = [
     {
       id: 'reizstoff_verboten',
       category: 'reiz_elektro',
-      name: 'Reizstoffsprühgeräte OHNE PTB (oder > 2 m)',
+      name: 'Reizstoffsprühgeräte OHNE PTB ',
       shortRef: 'Anl. 2 Abschn. 1 Nr. 1.3.5',
       status: 'verboten',
       badge: 'Verboten',
