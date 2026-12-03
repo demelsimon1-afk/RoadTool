@@ -10179,7 +10179,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130', cost: '20 €' }, { role: 'Halter', tbnr: '602030', cost: '20 €' }]} />
                                         <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136', cost: '15 €' }, { role: 'Halter', tbnr: '602036', cost: '15 €' }]} />
                                         <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606', cost: '70 €' }, { role: 'Halter', tbnr: '602612', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
+                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
                                         <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O. (z.B. Gehweg oder Fahrradverkehr frei)" fines={[{ role: 'Fahrer', tbnr: '610100', cost: '15 €' }]} />
                                         <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
                                         <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
@@ -10259,7 +10259,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130', cost: '20 €' }, { role: 'Halter', tbnr: '602030', cost: '20 €' }]} />
                                         <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136', cost: '15 €' }, { role: 'Halter', tbnr: '602036', cost: '15 €' }]} />
                                         <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606', cost: '70 €' }, { role: 'Halter', tbnr: '602612', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
+                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
                                         <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O." fines={[{ role: 'Fahrer', tbnr: '610100', cost: '15 €' }]} />
                                         <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
                                         <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
