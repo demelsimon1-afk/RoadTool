@@ -9232,7 +9232,8 @@ const ESCOOTER_TUNING_MODELS = [
                                             Wirkung einer <strong>Anlagensubstanz</strong> (Grenzwerte im Blutserum):
                                             <ul className="mt-2 space-y-1 ml-1 border-l-2 border-teal-100 pl-3">
                                                 <li><strong>Morphin / Heroin:</strong> 10 ng/ml</li>
-                                                <li><strong>Benzoylecgonin (Kokain-Abbauprodukt):</strong> 75 ng/ml</li>
+                                                <li><strong>Benzoylecgonin (Cocain-Abbauprodukt):</strong> 75 ng/ml</li>
+                                                <li><strong>Cocain :</strong> 10 ng/ml</li>
                                                 <li><strong>Amphetamin:</strong> 25 ng/ml</li>
                                                 <li><strong>MDMA / MDE / MDA (Ecstasy):</strong> 25 ng/ml</li>
                                                 <li><strong>Methamphetamin:</strong> 25 ng/ml</li>
@@ -9306,7 +9307,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 <ul className="space-y-3 text-sm text-slate-700 font-medium mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
                                     <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Falsche Dosierung:</strong> Dosierung wird nicht eingehalten oder Konsumvariante ist anders vorgegeben.</span></li>
                                     <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Beikonsum:</strong> Sobald Beikonsum mit anderen Betäubungsmitteln vorliegt.</span></li>
-                                    <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Alkohol:</strong> Sobald Alkohol konsumiert wird. <em className="text-xs text-slate-500 block">(Bei ärztlich verordnetem Cannabis schließt § 24a Abs. 1a S. 2 StVG zwar auch den Mischkonsum-Tatbestand § 24a Abs. 2a StVG aus; die 0,5-‰-Grenze nach § 24a Abs. 1 StVG sowie §§ 316, 315c StGB bei Ausfallerscheinungen gelten jedoch unverändert!)</em></span></li>
+                                    <li className="flex gap-3 items-start"><div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div><span><strong>Alkohol:</strong> Sobald Alkohol konsumiert wird. <em className="text-xs text-slate-500 block">(Bei Beikonsum von Alkohol nur die Anlagesubstanzen. THC ist explizit ausgenommen!!!)</em></span></li>
                                 </ul>
 
                                 <div className="bg-slate-800 text-white p-4 rounded-xl text-sm font-bold flex gap-3 items-center shadow-sm">
