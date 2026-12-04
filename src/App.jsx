@@ -8575,7 +8575,8 @@ const ESCOOTER_TUNING_MODELS = [
     { id: 'nachlass', label: 'Nachlasssicherung', subtitle: '4-Augen-Prinzip, Wohnung & Standesamt', badge: 'Todesfall', accent: 'bg-slate-100 border-slate-200', badgeColor: 'bg-slate-200 text-slate-700' },
     { id: 'monobild', label: 'Monobildverfahren', subtitle: 'Maschenmaße, Hochstativ & Drohne', badge: 'Vermessung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
     { id: 'pkw_person', label: 'PKW vs. Person', subtitle: 'Anstoßphasen, Wurfweite & Abwicklung', badge: 'Fußgänger-VU', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
-    { id: 'arbeitsunfall', label: 'Arbeits- & Betriebsunfall', subtitle: 'BG, BetrSichV, Checkliste & Bericht', badge: 'Arbeitsschutz', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
+    { id: 'arbeitsunfall', label: 'Arbeits- & Betriebsunfall', subtitle: 'BG, BetrSichV, Checkliste & Bericht', badge: 'Arbeitsschutz', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
+    { id: 'fotografie', label: 'Digitale Fotografie', subtitle: 'Blende, Zeit & ISO (Lumix FZ 1000)', badge: 'Foto-Doku', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' }
   ];
 
   const UnfallCategorySvg = ({ id, className = 'w-full h-16' }) => {
@@ -8650,82 +8651,24 @@ const ESCOOTER_TUNING_MODELS = [
             <text x="70" y="63.5" textAnchor="middle" fontSize="7.2" fontWeight="900" fill="#92400e">BG · BetrSichV · PSA</text>
           </svg>
         );
-      default:
+      case 'fotografie':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
-            <rect x="20" y="16" width="100" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" strokeWidth="2" />
-            <text x="70" y="40" textAnchor="middle" fontSize="11" fontWeight="900" fill="#991b1b">UNFALL</text>
-          </svg>
-        );
-    }
-  };
-
-  // ============================================================================
-  // ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN (WIE WAFFG / UNFALL) FÜR:
-  // SITZ/GURT/HELM, KENNZEICHEN, LADUNGSSICHERUNG, PEDELEC & PKW-TRANSPORTER
-  // ============================================================================
-  const KINDERSITZ_CATEGORIES = [
-    { id: 'sitz', label: 'Kindersitzpflicht', subtitle: 'Unter 12 J. & 150 cm, i-Size & ECE', badge: '§ 21 StVO', accent: 'bg-pink-50 border-pink-100', badgeColor: 'bg-pink-100 text-pink-700' },
-    { id: 'helm', label: 'Helmpflicht', subtitle: 'Schutzhelm, Ausnahmen & ECE 22', badge: '§ 21a Abs. 2', accent: 'bg-rose-50 border-rose-100', badgeColor: 'bg-rose-100 text-rose-700' },
-    { id: 'ausnahmen', label: 'Ausnahmen Gurtpflicht', subtitle: 'Schrittgeschwindigkeit, Bus & Pakete', badge: '§ 21a Abs. 1', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' },
-    { id: 'tatbestande', label: 'Tatbestände (BKat)', subtitle: 'TBNRs für Gurt, Kindersitz & Helm', badge: 'Bußgelder', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' }
-  ];
-
-  const KindersitzCategorySvg = ({ id, className = 'w-full h-16' }) => {
-    switch (id) {
-      case 'sitz':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Kindersitz-Kontur */}
-            <path d="M36 14 C36 10 42 10 46 14 L52 44 H76 C80 44 82 47 82 51 V56 H42 C37 56 34 52 34 46 Z" fill="#fce7f3" stroke="#be185d" strokeWidth="2.2" strokeLinejoin="round" />
-            {/* Gurtverlauf am Kindersitz */}
-            <path d="M44 22 L68 44" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="56" cy="33" r="3" fill="#ec4899" />
-            {/* Maßlinie < 150 cm */}
-            <line x1="98" y1="14" x2="98" y2="56" stroke="#db2777" strokeWidth="2" />
-            <line x1="93" y1="14" x2="103" y2="14" stroke="#db2777" strokeWidth="2" />
-            <line x1="93" y1="56" x2="103" y2="56" stroke="#db2777" strokeWidth="2" />
-            <text x="118" y="33" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#9d174d">&lt;150</text>
-            <text x="118" y="43" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#be185d">cm / 12J</text>
-          </svg>
-        );
-      case 'helm':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Integralhelm */}
-            <path d="M26 48 C24 25 38 14 58 14 C78 14 90 25 90 42 L86 52 H56 L50 48 Z" fill="#ffe4e6" stroke="#be123c" strokeWidth="2.2" strokeLinejoin="round" />
-            {/* Visier */}
-            <path d="M62 24 H87 C89 29 89 34 86 38 H60 Z" fill="#1e293b" stroke="#0f172a" strokeWidth="1.6" strokeLinejoin="round" />
-            {/* ECE Kreis-Badge */}
-            <circle cx="112" cy="36" r="15" fill="#ffffff" stroke="#e11d48" strokeWidth="2.2" />
-            <text x="112" y="34" textAnchor="middle" fontSize="9" fontWeight="900" fill="#be123c">E</text>
-            <text x="112" y="44" textAnchor="middle" fontSize="6.8" fontWeight="800" fill="#881337">ECE 22</text>
-          </svg>
-        );
-      case 'ausnahmen':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Sicherheitsgurt diagonal */}
-            <rect x="24" y="14" width="44" height="44" rx="8" fill="#ffffff" stroke="#334155" strokeWidth="2" />
-            <path d="M30 52 L62 20" stroke="#0f172a" strokeWidth="6" strokeLinecap="round" />
-            <rect x="42" y="33" width="12" height="10" rx="2" fill="#e2e8f0" stroke="#334155" strokeWidth="1.5" />
-            {/* Ausnahme-Häkchen */}
-            <circle cx="100" cy="36" r="18" fill="#d1fae5" stroke="#059669" strokeWidth="2.4" />
-            <path d="M91 36 L97 42 L110 29" stroke="#059669" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        );
-      case 'tatbestande':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Richterhammer */}
-            <g transform="rotate(-35 54 32)">
-              <rect x="40" y="18" width="28" height="14" rx="3" fill="#fef3c7" stroke="#b45309" strokeWidth="2.2" />
-              <rect x="50" y="32" width="8" height="30" rx="3" fill="#92400e" />
-            </g>
-            <rect x="24" y="54" width="40" height="7" rx="3" fill="#d97706" />
-            {/* Euro-Plakette */}
-            <circle cx="104" cy="36" r="17" fill="#fee2e2" stroke="#dc2626" strokeWidth="2.4" />
-            <text x="104" y="40" textAnchor="middle" fontSize="13" fontWeight="900" fill="#b91c1c">€</text>
+            {/* Kamera links */}
+            <rect x="14" y="20" width="54" height="36" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="2" />
+            <path d="M26 20 L31 13 H47 L52 20 Z" fill="#334155" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+            <circle cx="41" cy="38" r="12" fill="#e0e7ff" stroke="#4f46e5" strokeWidth="2.5" />
+            <circle cx="41" cy="38" r="6" fill="#312e81" />
+            <circle cx="44" cy="35" r="2" fill="#ffffff" />
+            <circle cx="58" cy="27" r="2.2" fill="#22c55e" />
+            {/* Belichtungsdreieck rechts */}
+            <polygon points="103,12 127,54 79,54" fill="#eef2ff" stroke="#4f46e5" strokeWidth="2.4" strokeLinejoin="round" />
+            <text x="103" y="34" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#3730a3">BLENDE</text>
+            <text x="103" y="43" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#1d4ed8">ZEIT</text>
+            <text x="103" y="51" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#059669">ISO</text>
+            {/* Hinweisband unten */}
+            <rect x="20" y="58" width="100" height="11" rx="3" fill="#e0e7ff" stroke="#818cf8" strokeWidth="1" />
+            <text x="70" y="66" textAnchor="middle" fontSize="6.8" fontWeight="900" fill="#3730a3">Lumix FZ 1000 · max. ISO 1600</text>
           </svg>
         );
       default:
@@ -9020,7 +8963,7 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
-      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm' },
+      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen' },
       { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
@@ -13376,6 +13319,233 @@ const ESCOOTER_TUNING_MODELS = [
                                             <li>War sie <strong>vorhanden</strong>, wurde sie <strong>getragen</strong> und war sie <strong>geeignet</strong>?</li>
                                             <li>Gibt es Mängel an der Schutzausrüstung?</li>
                                         </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 7. DIGITALE FOTOGRAFIE (BLENDE – BELICHTUNGSZEIT – ISO) */}
+                    {unfallView === 'fotografie' && (
+                        <div className="space-y-4 animate-in fade-in">
+                            {/* Karte 1: Belichtungsdreieck – Überblick */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-50">
+                                    <Eye className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Digitale Fotografie – Blende, Zeit &amp; ISO</h3>
+                                </div>
+
+                                <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl text-xs text-indigo-950 leading-relaxed">
+                                    <strong>Zusammenspiel (Belichtungsdreieck):</strong> <strong>Blende</strong>, <strong>Belichtungszeit</strong> und <strong>ISO</strong> bestimmen gemeinsam die Belichtung und die Bildwirkung. Alle Werte orientieren sich am Beispiel der <strong>Lumix FZ 1000</strong>.
+                                </div>
+
+                                {/* Schematische Grafik: Belichtungsdreieck */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <svg viewBox="0 0 300 165" className="w-full max-w-[300px] h-auto mx-auto block">
+                                        <rect x="0" y="0" width="300" height="165" rx="10" fill="#ffffff" />
+                                        {/* Dreieck */}
+                                        <polygon
+                                            points="150,24 252,134 48,134"
+                                            fill="#eef2ff"
+                                            stroke="#4f46e5"
+                                            strokeWidth="3.5"
+                                            strokeLinejoin="round"
+                                        />
+                                        <polygon
+                                            points="150,52 222,120 78,120"
+                                            fill="#ffffff"
+                                            stroke="#c7d2fe"
+                                            strokeWidth="1.8"
+                                            strokeLinejoin="round"
+                                        />
+                                        {/* Zentrum */}
+                                        <text x="150" y="96" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#1e293b">BELICHTUNG</text>
+                                        <text x="150" y="108" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#64748b">Lumix FZ 1000</text>
+
+                                        {/* Ecke Oben: Blende */}
+                                        <rect x="98" y="6" width="104" height="24" rx="12" fill="#4f46e5" />
+                                        <text x="150" y="21.5" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#ffffff">BLENDE (f-Zahl)</text>
+
+                                        {/* Ecke Links Unten: ISO */}
+                                        <rect x="8" y="132" width="108" height="26" rx="13" fill="#059669" />
+                                        <text x="62" y="148.5" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">ISO (max. 1600)</text>
+
+                                        {/* Ecke Rechts Unten: Belichtungszeit */}
+                                        <rect x="176" y="132" width="116" height="26" rx="13" fill="#2563eb" />
+                                        <text x="234" y="148.5" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">BELICHTUNGSZEIT</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            {/* Karte 2: ISO */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-emerald-700 pb-2 border-b border-slate-50">
+                                    <Sun className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">1. ISO – Helligkeit &amp; Bildqualität</h3>
+                                </div>
+
+                                <p className="text-xs text-slate-700 leading-relaxed">
+                                    Der <strong>ISO-Wert</strong> beeinflusst die <strong>Helligkeit</strong> des Bildes und gleichzeitig die <strong>Bildqualität</strong> (Bildrauschen).
+                                </p>
+
+                                {/* Skala Lumix FZ 1000 */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center">
+                                        ISO-Skala (Beispiel Lumix FZ 1000)
+                                    </div>
+                                    <div className="grid grid-cols-5 gap-1 text-center text-[10px] font-mono font-bold">
+                                        {[
+                                            { val: '80', good: true, best: false },
+                                            { val: '100', good: true, best: true },
+                                            { val: '200', good: true, best: false },
+                                            { val: '400', good: true, best: false },
+                                            { val: '800', good: true, best: false },
+                                            { val: '1600', good: true, best: false, limit: true },
+                                            { val: '3200', good: false, best: false },
+                                            { val: '6400', good: false, best: false },
+                                            { val: '12800', good: false, best: false },
+                                            { val: '25600', good: false, best: false }
+                                        ].map((item) => (
+                                            <div
+                                                key={item.val}
+                                                className={`py-1.5 px-1 rounded-lg border ${
+                                                    item.best
+                                                        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                                                        : item.limit
+                                                            ? 'bg-emerald-100 text-emerald-900 border-emerald-400'
+                                                            : item.good
+                                                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                                                                : 'bg-red-50 text-red-700 border-red-200'
+                                                }`}
+                                            >
+                                                <div>{item.val}</div>
+                                                {item.best && <div className="text-[8px] font-sans font-black uppercase">Optimal</div>}
+                                                {item.limit && <div className="text-[8px] font-sans font-black uppercase">Max.</div>}
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2 pt-1 text-[10px] font-bold text-center">
+                                        <div className="border-t-4 border-emerald-500 pt-1 text-emerald-700">ISO 80 – 1600: Nutzbar / rauscharm</div>
+                                        <div className="border-t-4 border-red-500 pt-1 text-red-700">ab ISO 3200: Starkes Bildrauschen</div>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-2 text-xs">
+                                    <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                                        <strong className="text-emerald-900 block mb-1">Niedrige ISO</strong>
+                                        <span className="text-emerald-950 leading-snug block">Dunkleres Bild, aber <strong>hohe Bildqualität</strong>.</span>
+                                    </div>
+                                    <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl">
+                                        <strong className="text-amber-900 block mb-1">Hohe ISO</strong>
+                                        <span className="text-amber-950 leading-snug block">Helleres Bild, aber <strong>niedrigere Bildqualität</strong> (Rauschen).</span>
+                                    </div>
+                                </div>
+
+                                <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-emerald-950">
+                                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                    <span className="font-bold">Optimalwert: Am besten ist ein ISO 100.</span>
+                                </div>
+
+                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-red-950">
+                                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                                    <div className="leading-relaxed">
+                                        <strong className="text-red-800 block mb-0.5">Wichtig für die Lumix FZ 1000:</strong>
+                                        Die ISO darf <strong>maximal 1600</strong> betragen, sonst rauscht das Bild zu stark! Dies lässt sich direkt <strong>in den Kameraeinstellungen begrenzen</strong> (ISO-Limit auf 1600 setzen).
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 3: Blende */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-50">
+                                    <CircleDashed className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">2. Blende – Scharfer Bereich (Schärfentiefe)</h3>
+                                </div>
+
+                                {/* Schematische Grafik: F8 bis F2.8 */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 mb-2 text-center">
+                                        Blendenöffnung &amp; Schärfentiefe (Lumix FZ 1000)
+                                    </div>
+                                    <svg viewBox="0 0 320 92" className="w-full h-auto block">
+                                        <rect x="0" y="0" width="320" height="92" rx="8" fill="#ffffff" />
+                                        {[
+                                            { x: 45, label: 'F8', innerR: 6, sub: 'kleine Blende' },
+                                            { x: 122, label: 'F5.6', innerR: 9.5, sub: '' },
+                                            { x: 198, label: 'F4', innerR: 13, sub: '' },
+                                            { x: 275, label: 'F2.8', innerR: 16.5, sub: 'große Blende' }
+                                        ].map((ap) => (
+                                            <g key={ap.label}>
+                                                <circle cx={ap.x} cy="30" r="20" fill="#4f46e5" />
+                                                <circle cx={ap.x} cy="30" r={ap.innerR} fill="#ffffff" />
+                                                <text x={ap.x} y="65" textAnchor="middle" fontSize="11" fontWeight="900" fill="#1e293b">{ap.label}</text>
+                                                {ap.sub && (
+                                                    <text x={ap.x} y="76" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#64748b">{ap.sub}</text>
+                                                )}
+                                            </g>
+                                        ))}
+                                        {/* Pfeil Schärfentiefe */}
+                                        <line x1="36" y1="86" x2="284" y2="86" stroke="#4f46e5" strokeWidth="2" />
+                                        <text x="160" y="83" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#4f46e5">
+                                            ◄ Großer scharfer Bereich | Geringerer scharfer Bereich ►
+                                        </text>
+                                    </svg>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl leading-relaxed text-indigo-950">
+                                        <strong className="text-indigo-900 block mb-0.5">Kleine Blende (große f-Zahl, z. B. F8):</strong>
+                                        Bedeutet ein <strong>großer scharfer Bereich</strong> (Vorder- und Hintergrund sind scharf – ideal für Übersichtsaufnahmen an Unfallstellen).
+                                    </div>
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl leading-relaxed text-slate-700">
+                                        <strong className="text-slate-900 block mb-0.5">Große Blende (kleine f-Zahl, z. B. F2.8):</strong>
+                                        Bedeutet ein <strong>geringerer scharfer Bereich</strong> (Detail scharf, Hintergrund unscharf).
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 4: Belichtungszeit */}
+                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center gap-2 text-blue-700 pb-2 border-b border-slate-50">
+                                    <Clock className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">3. Belichtungszeit – Bewegung &amp; Dunkelheit</h3>
+                                </div>
+
+                                {/* Skala Belichtungszeit */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center">
+                                        Belichtungszeiten (Sekunden)
+                                    </div>
+                                    <div className="grid grid-cols-3 sm:grid-cols-9 gap-1 text-center font-mono text-[10px] font-bold">
+                                        {['1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4'].map((t, idx) => (
+                                            <div
+                                                key={t}
+                                                className={`py-1.5 px-1 rounded-lg border ${
+                                                    idx <= 2
+                                                        ? 'bg-blue-600 text-white border-blue-700'
+                                                        : idx <= 5
+                                                            ? 'bg-blue-100 text-blue-900 border-blue-200'
+                                                            : 'bg-indigo-100 text-indigo-900 border-indigo-300'
+                                                }`}
+                                            >
+                                                {t}
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="flex justify-between text-[10px] font-bold text-slate-600 pt-1 px-0.5">
+                                        <span className="text-blue-700">◄ Kurze Zeit (eingefroren)</span>
+                                        <span className="text-indigo-700">Lange Zeit (verwischt / heller) ►</span>
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl leading-relaxed text-blue-950">
+                                        <strong className="text-blue-900 block mb-0.5">Kurze Belichtungszeit (z. B. 1/1000 – 1/250 s):</strong>
+                                        Bewegung wird <strong>eingefroren</strong> (scharfe Darstellung auch bei schnellen Bewegungen).
+                                    </div>
+                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl leading-relaxed text-indigo-950">
+                                        <strong className="text-indigo-900 block mb-0.5">Lange Belichtungszeit (z. B. 1/15 – 1/4 s):</strong>
+                                        Bewegung <strong>verwischt</strong>. <strong>Stationäre Objekte werden bei Dunkelheit heller</strong> (bei nächtlicher Unfallaufnahme idealerweise mit Stativ oder fester Auflage nutzen, damit nichts verwackelt).
                                     </div>
                                 </div>
                             </div>
