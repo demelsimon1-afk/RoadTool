@@ -16,9 +16,9 @@ import tatbestaendeData from './Tatbestaende.json';
 //const tatbestaendeData = [];
 // ============================================================================
 
-// --- THEME CONTEXT & STYLES ---
+// --- THEME & DATETIME CONTEXT ---
 const ThemeContext = React.createContext({ isDarkMode: false, toggleDarkMode: () => {} });
-
+const DateTimeContext = React.createContext('');
 const darkThemeCSS = `
   .dark { background-color: #0f172a; min-height: 100vh; }
   .dark .bg-slate-50 { background-color: #0f172a !important; }
@@ -1857,7 +1857,7 @@ const LashingDetailTable = ({ data }) => (
           <th className="pb-1 font-bold">Richtung</th>
           <th className="pb-1 font-bold hidden sm:table-cell">Gleit-Reib. µ</th>
           <th className="pb-1 font-bold">Beschl. c</th>
-          <th className="pb-1 font-bold hidden sm:table-cell">Winkel a</th>
+          <th className="pb-1 font-bold hidden sm:table-cell">Winkel α</th>
           <th className="pb-1 font-bold">Formschluss</th>
           <th className="pb-1 font-bold">F<sub>Form</sub> (daN)</th>
           <th className="pb-1 font-bold">f<sub>s</sub></th>
@@ -1916,7 +1916,7 @@ const LashingFormulaDisplay = ({ values, details, weightClass }) => {
                     label={<span className="italic">n</span>} 
                     equals="=" 
                     numerator={<span>((F<sub>G</sub> · c) - F<sub>Form</sub> - (F<sub>G</sub> · µ)){!isSpecial && <span> · f<sub>s</sub></span>}</span>} 
-                    denominator={<span>{factor} · µ · sin(a) · STF</span>} 
+                    denominator={<span>{factor} · µ · sin(α) · STF</span>} 
                 />
                 {!isSpecial && (
                     <div className="text-[10px] text-slate-500 text-center mt-2 bg-white py-1 px-2 rounded border border-slate-200 mx-auto w-max font-mono">
@@ -1940,7 +1940,7 @@ const WoodFormulaDisplay = ({ values }) => {
             <div className="grid grid-cols-1 gap-3">
                 <div><div className="flex justify-between text-[10px] uppercase font-bold text-slate-400"><span>1. Raummaß (Gesamt)</span><span>V1 + V2</span></div><div className="font-mono bg-white border border-slate-100 p-1.5 rounded mt-0.5 text-center text-emerald-800">Summe = <strong>{totalVol} m³</strong></div></div>
                 <div><div className="flex justify-between text-[10px] uppercase font-bold text-slate-400"><span>2. Festmeter</span><span>Raummaß · Faktor</span></div><div className="font-mono bg-white border border-slate-100 p-1.5 rounded mt-0.5 text-center text-emerald-800">{totalVol} m³ · {factor} = <strong>{solidVol} m³</strong></div></div>
-                <div><div className="flex justify-between text-[10px] uppercase font-bold text-slate-400"><span>3. Gewicht</span><span>Festmeter · Dichte</span></div><div className="font-mono bg-white border border-slate-100 p-1.5 rounded mt-0.5 text-center font-bold text-emerald-700 text-sm">{solidVol} m³ · {density} kg/m³ ˜ {weight.toLocaleString()} kg</div></div>
+                <div><div className="flex justify-between text-[10px] uppercase font-bold text-slate-400"><span>3. Gewicht</span><span>Festmeter · Dichte</span></div><div className="font-mono bg-white border border-slate-100 p-1.5 rounded mt-0.5 text-center font-bold text-emerald-700 text-sm">{solidVol} m³ · {density} kg/m³ ≈ {weight.toLocaleString()} kg</div></div>
             </div>
         </div>
     </CalculationToggle>
@@ -2004,19 +2004,7 @@ const BkatRow = ({ title, fines }) => (
     </div>
 );
 
-const useDateTime = () => {
-  const [dateTime, setDateTime] = useState('');
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setDateTime(now.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr');
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
-    return () => clearInterval(interval);
-  }, []);
-  return dateTime;
-};
+const useDateTime = () => React.useContext(DateTimeContext);
 
 const AnglePictogram = ({ highlight }) => (
     <svg viewBox="0 0 100 120" className="w-full h-32 mt-2 bg-white rounded-lg border border-indigo-100 p-2 shadow-inner print-safe">
@@ -2043,7 +2031,7 @@ const AnglePictogram = ({ highlight }) => (
         <line x1="85" y1="60" x2="85" y2="100" stroke={highlight === 'X' ? '#ef4444' : '#cbd5e1'} strokeWidth={highlight === 'X' ? 2 : 1} strokeDasharray={highlight === 'X' ? "none" : "2 2"} markerEnd={highlight === 'X' ? `url(#arrow-${highlight})` : "none"} markerStart={highlight === 'X' ? `url(#arrowRev-${highlight})` : "none"} />
 
         <path d="M85 85 A 15 15 0 0 0 74 89" fill="none" stroke="#4f46e5" strokeWidth="1" />
-        <text x="79" y="83" className="text-[8px] fill-indigo-600 font-bold">ß</text>
+        <text x="79" y="83" className="text-[8px] fill-indigo-600 font-bold">β</text>
 
         {highlight === 'Y' && <text x="65" y="55" textAnchor="middle" className="text-[8px] fill-red-600 font-black">Y (Gegenkathete)</text>}
         {highlight === 'X' && <text x="78" y="80" transform="rotate(-90 78 80)" textAnchor="middle" className="text-[8px] fill-red-600 font-black">X (Ankathete)</text>}
@@ -2333,7 +2321,7 @@ const PkwCarEditor = ({ car, index, onUpdate, onRemove, onMeasureAngle }) => {
                     </div>
                     <div className="flex flex-col truncate">
                         <span className="font-bold text-slate-700 uppercase tracking-wide text-[11px] truncate">
-                            PKW {index + 1} {isExpanded ? '' : <span className="text-slate-400 font-medium ml-1">o {!isConfigComplete ? 'Eingaben unvollständig' : `${car.weightClass === '2000' ? '= 2t' : car.weightClass === '3000' ? '> 2-3t' : '> 3-4,5t'} o ${car.exactAngle != null ? (car.exactAngle > 0 ? '+' : '') + car.exactAngle + '°' : (car.angle === '25' ? '±25°' : car.angle === '10_25' ? '+10°/-25°' : '±10°')} o ${car.orientation === 'forward' ? 'Vorwärts' : 'Rückwärts'}`}</span>}
+                            PKW {index + 1} {isExpanded ? '' : <span className="text-slate-400 font-medium ml-1">• {!isConfigComplete ? 'Eingaben unvollständig' : `${car.weightClass === '2000' ? '≤ 2t' : car.weightClass === '3000' ? '> 2-3t' : '> 3-4,5t'} • ${car.exactAngle != null ? (car.exactAngle > 0 ? '+' : '') + car.exactAngle + '°' : (car.angle === '25' ? '±25°' : car.angle === '10_25' ? '+10°/-25°' : '±10°')} • ${car.orientation === 'forward' ? 'Vorwärts' : 'Rückwärts'}`}</span>}
                         </span>
                         {!isExpanded && isConfigComplete && !validation.valid && <span className="text-[9px] text-red-500 font-bold truncate">Fehlerhafte Sicherung!</span>}
                     </div>
@@ -2631,12 +2619,15 @@ function AgeCalculator({ onBack }) {
 
     useEffect(() => {
         if (!birthDate) { setAgeInfo(null); return; }
-        const today = new Date();
-        const birth = new Date(birthDate);
+        const parts = birthDate.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) { setAgeInfo(null); return; }
+        const [bYear, bMonth, bDay] = parts;
+        const birth = new Date(bYear, bMonth - 1, bDay);
         if (isNaN(birth.getTime())) return;
-        let years = today.getFullYear() - birth.getFullYear();
-        let months = today.getMonth() - birth.getMonth();
-        let days = today.getDate() - birth.getDate();
+        const today = new Date();
+        let years = today.getFullYear() - bYear;
+        let months = (today.getMonth() + 1) - bMonth;
+        let days = today.getDate() - bDay;
         if (days < 0) { months--; const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0); days += prevMonth.getDate(); }
         if (months < 0) { years--; months += 12; }
         setAgeInfo({ years, months, days, birthDate: birth });
@@ -4008,9 +3999,9 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
   const FRICTION_OPTIONS = [
     { id: '0.20_dirty', val: 0.20, label: '0,20 µ - Nicht besenrein (verschmutzt)' },
     { id: '0.20_metal', val: 0.20, label: '0,20 µ - Metall auf Metall' },
-    { id: '0.20_Kunststoff', val: 0.20, label: '0,20 µ - Kunststoffpalette auf Siebdruckboden' },
+    { id: '0.20_Kunststoff', val: 0.20, label: '0,20 µ - Kunststoffpalette (glatt / nass) auf Siebdruckboden' },
     { id: '0.25_gitter', val: 0.25, label: '0,25 µ - Gitterbox auf Siebdruckboden' },
-    { id: '0.25_kunststoff', val: 0.25, label: '0,25 µ - Kunststoffpalette auf Siebdruckboden' },
+    { id: '0.25_kunststoff', val: 0.25, label: '0,25 µ - Kunststoffpalette (trocken) auf Siebdruckboden' },
     { id: '0.25_papier', val: 0.25, label: '0,25 µ - Papierrolle unverpackt auf Siebdruckboden' },
     { id: '0.30_papier_verpackt', val: 0.30, label: '0,30 µ - Papierrolle verpackt auf Siebdruckboden' },
     { id: '0.30_papier_verpacktm', val: 0.30, label: '0,30 µ - Papierrolle un-/verpackt auf Metallboden' },
@@ -4663,9 +4654,9 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
           <table className="print-table">
             <tbody>
                  <tr><th>Ladungsgewicht</th><td>{loadWeight || 0} kg</td></tr>
-                 <tr><th>Reibbeiwert (µ)</th><td>{friction.toFixed(2)}</td></tr>
-                 <tr><th>Vertikalwinkel (a)</th><td>{angle}°</td></tr>
-                  <tr><th>Längswinkel (ß)</th><td>{angleBeta}°</td></tr>
+                 <tr><th>Reibbeiwert (µ)</th><td>{friction.toFixed(2).replace('.', ',')} (µ_D = {(friction * 0.75).toFixed(3).replace('.', ',')})</td></tr>
+                 <tr><th>Vertikalwinkel (α)</th><td>{angle}°</td></tr>
+                 <tr><th>Längswinkel (β)</th><td>{angleBeta}°</td></tr>
              </tbody>
          </table>
           
@@ -4677,25 +4668,25 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
              <div>Gurte hinten (Sicherung nach vorne/seitlich): <strong>{Math.max(Math.ceil(lashingResult.lcDiagSide), Math.ceil(lashingResult.lcDiagFwd))} daN</strong></div>
           </div>
 
-          {/* --- START: NEUER BERECHNUNGSNACHWEIS FÜR AUSDRUCK (DIAGONALZURREN) --- */}
+          {/* --- START: BERECHNUNGSNACHWEIS FÜR AUSDRUCK (DIAGONALZURREN) --- */}
           <div className="mt-6 p-4 border-2 border-slate-300 rounded-xl bg-white text-black">
             <h3 className="text-md font-bold mb-3 border-b-2 border-black pb-1">
-              Berechnungsnachweis nach VDI 2700
+              Berechnungsnachweis nach VDI 2700 / DIN EN 12195-1
             </h3>
             <div className="space-y-3">
-              <p className="font-semibold">Verfahren: Formschlüssige Ladungssicherung (Diagonalzurren)</p>
+              <p className="font-semibold">Verfahren: Direktzurren / Formschlüssige Ladungssicherung (Diagonalzurren mit µ_D = 0,75 · µ)</p>
               <div className="font-mono text-sm p-4 bg-slate-50 rounded border border-slate-200">
-                <p className="font-bold mb-1 text-slate-500">Angewandte Formel:</p>
-                <p className="text-base mb-4">LC = (m · g · (c_x - µ_D)) / (2 · (µ_D · cos(a) · cos(ß) + sin(a)))</p>
+                <p className="font-bold mb-1 text-slate-500">Angewandte Formel (Längsrichtung):</p>
+                <p className="text-base mb-4">LC = (m · g · (c_x - µ_D)) / (2 · (cos(α) · cos(β) + µ_D · sin(α))) / 10 [daN]</p>
                 
                 <div className="pt-4 border-t border-slate-300">
-                  <p className="font-bold mb-1 text-slate-500">Eingesetzte Werte (z.B. Längsrichtung, Winkel a = {angle}°, Winkel ß = {angleBeta}°):</p>
-                  <p>LC = ({loadWeight || 0} · 9,81 · ({lashingResult.factorForward} - {friction.toFixed(2)})) / (2 · ({friction.toFixed(2)} · cos({angle || 0}°) · cos({angleBeta || 0}°) + sin({angle || 0}°)))</p>
+                  <p className="font-bold mb-1 text-slate-500">Eingesetzte Werte (Längsrichtung nach Vorne, α = {angle}°, β = {angleBeta}°, µ_D = {(friction * 0.75).toFixed(3).replace('.', ',')}):</p>
+                  <p>LC = ({loadWeight || 0} · 9,81 · ({lashingResult.factorForward} - {(friction * 0.75).toFixed(3).replace('.', ',')})) / (2 · (cos({angle || 0}°) · cos({angleBeta || 0}°) + {(friction * 0.75).toFixed(3).replace('.', ',')} · sin({angle || 0}°))) / 10 = <strong>{Math.ceil(lashingResult.lcDiagFwd)} daN</strong></p>
                 </div>
               </div>
             </div>
           </div>
-          {/* --- ENDE: NEUER BERECHNUNGSNACHWEIS --- */}
+          {/* --- ENDE: BERECHNUNGSNACHWEIS --- */}
          </>
          )}
       </div>
@@ -4717,7 +4708,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                   {carsTop.map((car, idx) => (
                       <tr key={car.id}>
                           <td>Oben - PKW {idx + 1}</td>
-                          <td>{car.weightClass === '2000' ? '= 2.000 kg' : car.weightClass === '3000' ? '> 2.000 - 3.000 kg' : car.weightClass === '4500' ? '> 3.000 - 4.500 kg' : '-'}</td>
+                          <td>{car.weightClass === '2000' ? '≤ 2.000 kg' : car.weightClass === '3000' ? '> 2.000 - 3.000 kg' : car.weightClass === '4500' ? '> 3.000 - 4.500 kg' : '-'}</td>
                           <td>{car.exactAngle != null ? `${car.exactAngle}°` : (car.angle === '25' ? '±25°' : car.angle === '10_25' ? '+10° / -25°' : car.angle === '10' ? '±10°' : '-')}</td>
                           <td>{car.orientation === 'forward' ? 'Vorwärts' : car.orientation === 'backward' ? 'Rückwärts' : '-'}</td>
                           <td>{[car.isLast ? 'Letztes Fzg.' : '', car.noChocks ? 'Keine Keile' : ''].filter(Boolean).join(', ') || '-'}</td>
@@ -4726,7 +4717,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                   {carsBottom.map((car, idx) => (
                       <tr key={car.id}>
                           <td>Unten - PKW {idx + 1}</td>
-                          <td>{car.weightClass === '2000' ? '= 2.000 kg' : car.weightClass === '3000' ? '> 2.000 - 3.000 kg' : car.weightClass === '4500' ? '> 3.000 - 4.500 kg' : '-'}</td>
+                          <td>{car.weightClass === '2000' ? '≤ 2.000 kg' : car.weightClass === '3000' ? '> 2.000 - 3.000 kg' : car.weightClass === '4500' ? '> 3.000 - 4.500 kg' : '-'}</td>
                           <td>{car.exactAngle != null ? `${car.exactAngle}°` : (car.angle === '25' ? '±25°' : car.angle === '10_25' ? '+10° / -25°' : car.angle === '10' ? '±10°' : '-')}</td>
                           <td>{car.orientation === 'forward' ? 'Vorwärts' : car.orientation === 'backward' ? 'Rückwärts' : '-'}</td>
                           <td>{[car.isLast ? 'Letztes Fzg.' : '', car.noChocks ? 'Keine Keile' : ''].filter(Boolean).join(', ') || '-'}</td>
@@ -5421,7 +5412,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                    </div>
   
                    <div className="relative col-span-2">
-                       <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Vertikalwinkel a</label>
+                       <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Vertikalwinkel α</label>
                        <div className="flex gap-1.5">
                            <div className="relative w-full">
                                  <input type="number" min="0" max="90" value={angle} onChange={(e) => setAngle(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium" placeholder="z.B. 30" />
@@ -5432,7 +5423,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                    </div>
   
                    <div className="relative col-span-2 bg-slate-50 p-3 rounded-xl border border-slate-200 mt-1">
-                       <label className="block text-xs font-bold text-slate-700 uppercase mb-3 flex items-center gap-1.5"><Calculator className="w-4 h-4 text-indigo-500"/> Längswinkel ß (Tangens-Berechnung)</label>
+                       <label className="block text-xs font-bold text-slate-700 uppercase mb-3 flex items-center gap-1.5"><Calculator className="w-4 h-4 text-indigo-500"/> Längswinkel β (Tangens-Berechnung)</label>
                        
                        <div className="grid grid-cols-2 gap-3 mb-3 items-start">
                            <div className="flex flex-col h-full">
@@ -5470,7 +5461,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                        </div>
                        
                        <div className="flex gap-2 items-center bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
-                           <label className="text-xs font-bold text-slate-500 uppercase ml-1 shrink-0 flex-1">Resultierender Winkel ß:</label>
+                           <label className="text-xs font-bold text-slate-500 uppercase ml-1 shrink-0 flex-1">Resultierender Winkel β:</label>
                            <div className="relative w-24 shrink-0">
                                  <input type="number" min="0" max="90" value={angleBeta} onChange={(e) => { setAngleBeta(e.target.value); setDistX(''); setDistY(''); }} className="w-full bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-lg px-2 py-1.5 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 font-black text-center" placeholder="45" />
                                  <span className="absolute right-2 top-1.5 text-indigo-400 font-bold pointer-events-none">°</span>
@@ -8576,7 +8567,7 @@ const ESCOOTER_TUNING_MODELS = [
     { id: 'monobild', label: 'Monobildverfahren', subtitle: 'Maschenmaße, Hochstativ & Drohne', badge: 'Vermessung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
     { id: 'pkw_person', label: 'PKW vs. Person', subtitle: 'Anstoßphasen, Wurfweite & Abwicklung', badge: 'Fußgänger-VU', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
     { id: 'arbeitsunfall', label: 'Arbeits- & Betriebsunfall', subtitle: 'BG, BetrSichV, Checkliste & Bericht', badge: 'Arbeitsschutz', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
-    { id: 'fotografie', label: 'Digitale Fotografie', subtitle: 'Blende, Zeit & ISO (Lumix FZ 1000)', badge: 'Foto-Doku', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' }
+    { id: 'fotografie', label: 'Fotografie (Lumix)', subtitle: 'FZ 1000: ISO, Blende & Zeit', badge: 'Lumix FZ 1000', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' }
   ];
 
   const UnfallCategorySvg = ({ id, className = 'w-full h-16' }) => {
@@ -8669,6 +8660,71 @@ const ESCOOTER_TUNING_MODELS = [
             {/* Hinweisband unten */}
             <rect x="20" y="58" width="100" height="11" rx="3" fill="#e0e7ff" stroke="#818cf8" strokeWidth="1" />
             <text x="70" y="66" textAnchor="middle" fontSize="6.8" fontWeight="900" fill="#3730a3">Lumix FZ 1000 · max. ISO 1600</text>
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const KINDERSITZ_CATEGORIES = [
+    { id: 'sitz', label: 'Kindersitzpflicht', subtitle: '< 12 Jahre & < 150 cm, ECE-Normen', badge: '§ 21 StVO', accent: 'bg-pink-50 border-pink-100', badgeColor: 'bg-pink-100 text-pink-700' },
+    { id: 'helm', label: 'Helmpflicht', subtitle: 'Krafträder > 20 km/h & ECE 22.05/06', badge: '§ 21a Abs. 2', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' },
+    { id: 'ausnahmen', label: 'Gurt-Ausnahmen', subtitle: 'Haus-zu-Haus, Schrittgeschw. & Bus', badge: '§ 21a Abs. 1', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
+    { id: 'tatbestande', label: 'Tatbestände (BKat)', subtitle: 'Gurt, Kindersitz & Helm inkl. TBNRs', badge: 'Bußgelder', accent: 'bg-red-50 border-red-100', badgeColor: 'bg-red-100 text-red-700' }
+  ];
+
+  const KindersitzCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'sitz':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Kindersitz-Kontur */}
+            <path d="M36 14 C36 10 42 10 46 14 L52 44 H76 C80 44 82 47 82 51 V56 H42 C36 56 32 52 32 46 L30 22 C30 16 32 14 36 14 Z" fill="#fce7f3" stroke="#db2777" strokeWidth="2.2" strokeLinejoin="round" />
+            {/* Gurtverlauf */}
+            <path d="M44 22 L66 44 M54 22 L46 44" stroke="#1e293b" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="53" cy="34" r="3" fill="#dc2626" />
+            {/* 150 cm / 12 J. Badge */}
+            <rect x="86" y="16" width="44" height="38" rx="6" fill="#ffffff" stroke="#ec4899" strokeWidth="1.8" />
+            <text x="108" y="31" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#be185d">&lt; 150 cm</text>
+            <text x="108" y="40" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#94a3b8">UND</text>
+            <text x="108" y="49" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#be185d">&lt; 12 J.</text>
+          </svg>
+        );
+      case 'helm':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Motorradhelm */}
+            <path d="M22 46 C22 22 38 12 56 12 C74 12 86 24 86 42 C86 50 80 56 70 56 H32 C26 56 22 52 22 46 Z" fill="#e0e7ff" stroke="#3730a3" strokeWidth="2.2" />
+            {/* Visier */}
+            <path d="M56 24 H82 C84 29 84 35 82 39 H56 C52 39 50 35 50 31.5 C50 27 52 24 56 24 Z" fill="#1e293b" />
+            {/* ECE 22 Plakette */}
+            <circle cx="110" cy="36" r="16" fill="#ffffff" stroke="#4f46e5" strokeWidth="2" />
+            <text x="110" y="34" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#3730a3">ECE</text>
+            <text x="110" y="44" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#4f46e5">R 22</text>
+          </svg>
+        );
+      case 'ausnahmen':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Sicherheitsgurt diagonal */}
+            <rect x="22" y="14" width="46" height="44" rx="8" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
+            <line x1="28" y1="20" x2="62" y2="52" stroke="#1e293b" strokeWidth="6" strokeLinecap="round" />
+            <rect x="40" y="31" width="12" height="10" rx="2" fill="#dc2626" />
+            {/* Info-Ausnahme rechts */}
+            <rect x="78" y="16" width="48" height="40" rx="6" fill="#ffffff" stroke="#d97706" strokeWidth="1.8" />
+            <text x="102" y="31" textAnchor="middle" fontSize="8" fontWeight="900" fill="#b45309">§ 21a (1)</text>
+            <text x="102" y="42" textAnchor="middle" fontSize="7" fontWeight="700" fill="#78350f">Paket · Bus</text>
+            <text x="102" y="51" textAnchor="middle" fontSize="7" fontWeight="700" fill="#78350f">Schrittg.</text>
+          </svg>
+        );
+      case 'tatbestande':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            <rect x="16" y="14" width="108" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" strokeWidth="2" />
+            <text x="70" y="31" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#1e293b">121172 · 121600</text>
+            <rect x="34" y="38" width="72" height="14" rx="4" fill="#dc2626" />
+            <text x="70" y="48" textAnchor="middle" fontSize="8" fontWeight="900" fill="#ffffff">15 € – 70 € · 1 Pkt</text>
           </svg>
         );
       default:
@@ -8986,9 +9042,6 @@ const ESCOOTER_TUNING_MODELS = [
     const [escooterTuningTab, setEscooterTuningTab] = useState('allgemein');
     const [selectedTuningBrand, setSelectedTuningBrand] = useState('Alle');
     const [expandedTuningIdx, setExpandedTuningIdx] = useState(null);
-    const [waffgCategory, setWaffgCategory] = useState('messer');
-    const [waffgSearch, setWaffgSearch] = useState('');
-    const [selectedWeaponId, setSelectedWeaponId] = useState(null);
     
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [reifenExpanded, setReifenExpanded] = useState({ profil: true, winter: false, spikes: false });
@@ -9011,7 +9064,7 @@ const ESCOOTER_TUNING_MODELS = [
   // Automatisches Scrollen nach ganz oben, wenn das Register gewechselt wird
   useEffect(() => {
       window.scrollTo(0, 0);
-  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, pkwView, unfallView, waffgCategory]);
+  }, [view, kzView, alkDroView, kcangView, lasiView, lasiAblegereife, escooterSpeed, escooterOrigin, escooterTuningTab, kindersitzView, ebikeView, taxiView, sozialView, pkwView, unfallView]);
 
   const tabs = KNOWLEDGE_TOPICS;
   const activeTopic = tabs.find(t => t.id === view);
@@ -9962,12 +10015,13 @@ const ESCOOTER_TUNING_MODELS = [
 
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                                     <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Überbreite</span>
-                                    <span className="font-black text-slate-800 text-base">ab 4,20 m</span>
+                                    <span className="font-black text-slate-800 text-sm block">über zul. Maß (ohne Genehmigung)</span>
+                                    <span className="text-[10px] text-slate-500 font-medium block mt-0.5">(Regelbreite 2,55 m / Kühlfzg. 2,60 m – lokalen Erlass prüfen)</span>
                                 </div>
 
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
                                     <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Ladungssicherung</span>
-                                    <span className="font-black text-slate-800 text-base block">Mehr als 30 % der Ladung ungesichert</span>
+                                    <span className="font-black text-slate-800 text-base block">Ab 30 % der Ladung ungesichert</span>
                                     <span className="text-xs text-slate-500 font-medium block mt-1">(nur wenn kein rutschhemmendes Material mitgeführt wird)</span>
                                 </div>
 
@@ -10163,11 +10217,9 @@ const ESCOOTER_TUNING_MODELS = [
                                 </div>
                                 <div className="space-y-4">
                                      <div className="bg-slate-800 text-white p-4 rounded-xl shadow-sm text-sm leading-relaxed">
-                                        Fahrzeuge in dieser Kategorie fallen im Grundsatz unter die Vorgaben für Elektrokleinstfahrzeuge in Deutschland, sofern sie hier betrieben werden. 
-<br/>
--	                                        <strong>Rechtliche Einstufung:</strong> E-Scooter mit bbH mehr als 6 km/h und max. 20 km/h (inkl. Toleranz 22 km/h vgl. Anlage 2 Ziff. 2.1.4 eKFV). Leistung max. 500 W. Nichtvorhandensein seines Sitzes (nach Art. 2 (2) VO (EG) Nr. 168/2013). Abmessungen nach § 1(1) Nr. 4 eKFV: Breite max. 700 mm, Höhe max. 1.400 mm, Länge max 2.000 mm
-
-
+                                        Fahrzeuge in dieser Kategorie fallen im Grundsatz unter die Vorgaben für Elektrokleinstfahrzeuge in Deutschland, sofern sie hier betrieben werden.
+                                        <br/>
+                                        <strong>Rechtliche Einstufung:</strong> E-Scooter mit bbH mehr als 6 km/h und max. 20 km/h (inkl. Toleranz 22 km/h vgl. Anlage 2 Ziff. 2.1.4 eKFV). Leistung max. 500 W. Nichtvorhandensein seines Sitzes (nach Art. 2 (2) VO (EG) Nr. 168/2013). Abmessungen nach § 1(1) Nr. 4 eKFV: Breite max. 700 mm, Höhe max. 1.400 mm, Länge max. 2.000 mm.
                                     </div>
 
                                     <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl flex items-center gap-3 shadow-sm">
@@ -10190,8 +10242,8 @@ const ESCOOTER_TUNING_MODELS = [
 
                                     <div className="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl shadow-sm">
                                         <h4 className="font-bold text-emerald-900 text-sm mb-2 flex items-center gap-2"><MapPin className="w-4 h-4"/> Erlaubte Verkehrsflächen</h4>
-                                        <p className="text-xs text-emerald-800 mb-2 font-medium">Analog zur eKFV müssen Radverkehrsanlagen genutzt werden. Nur wenn diese fehlen, darf auf die Fahrbahn ausgewichen werden. Fußgängerzonen und Gehwege sind nur bei Freigabe für E-Scooter (VZ 1010-66) erlaubt.</p>
-                                        <p className="text-[10px] text-emerald-700 mt-2">Hinweis: ab dem 01.03.2027 fallen Elektrokleinstfahrzeuge unter das Verkehrszeichen VZ 1022-10 ("Radverkehr frei"). Das VZ 1010-66 wird somit obsolet.</p>
+                                        <p className="text-xs text-emerald-800 mb-2 font-medium">Analog zur eKFV müssen Radverkehrsanlagen genutzt werden. Nur wenn diese fehlen, darf auf die Fahrbahn ausgewichen werden. Fußgängerzonen und Gehwege sind nur bei Freigabe für E-Scooter (VZ 1010-68) erlaubt.</p>
+                                        <p className="text-[10px] text-emerald-700 mt-2">Hinweis: ab dem 01.03.2027 fallen Elektrokleinstfahrzeuge unter das Verkehrszeichen VZ 1022-10 ("Radverkehr frei"). Das VZ 1010-68 wird somit obsolet.</p>
                                     </div>
 
                                     <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Ordnungswidrigkeiten (BKat)</h4>
@@ -11716,7 +11768,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 </div>
                                 <div className="bg-red-50 border border-red-200 p-3 rounded-xl text-xs text-red-900 font-medium leading-relaxed">
                                     <strong className="text-red-700 block mb-0.5">Schwellenwert § 29a OWiG:</strong>
-                                    Sind <strong>mehr als 30 % der Ladung ungesichert</strong> (und wird kein rutschhemmendes Material mitgeführt), kommt bei gewerblichen Transporten die <strong>Einziehung von Taterträgen</strong> in Betracht.
+                                    Sind <strong>ab 30 % der Ladung ungesichert</strong> (und wird kein rutschhemmendes Material mitgeführt), kommt bei gewerblichen Transporten die <strong>Einziehung von Taterträgen</strong> in Betracht.
                                 </div>
                             </div>
 
@@ -12312,113 +12364,487 @@ const ESCOOTER_TUNING_MODELS = [
 
             {/* REIFEN */}
             {view === 'reifen' && (
-                 <div className="space-y-4 animate-in fade-in">
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-                        <div className="flex items-center gap-2 mb-4 text-teal-700 pb-2 border-b border-slate-50">
+                <div className="space-y-3 animate-in fade-in">
+                    <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                        <div className="flex items-center gap-2 text-slate-700 pb-2 border-b border-slate-50">
                             <CircleDashed className="w-5 h-5" />
-                            <h3 className="font-black uppercase tracking-wide text-xs">Reifen: Kennzeichnung & Vorschriften</h3>
+                            <h3 className="font-black uppercase tracking-wide text-xs">Bereifung (§ 36 StVZO / § 2 Abs. 3a StVO)</h3>
                         </div>
 
-                        <h4 className="font-bold text-slate-800 text-sm mb-3">Reifenkennzeichnung (Beispiel)</h4>
-                        <div className="bg-slate-800 text-white p-4 rounded-xl mb-4 text-center shadow-inner">
-                            <span className="text-2xl font-black font-mono tracking-widest text-teal-400 drop-shadow-md">205/55 R 16 91 V</span>
-                        </div>
-
-                        <div className="space-y-2 text-sm text-slate-700 font-medium mb-6">
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">205</span><span className="text-right">Reifenbreite in mm</span></div>
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">55</span><span className="text-right">Höhen-Breiten-Verhältnis in %</span></div>
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">R</span><span className="text-right">Radiale Bauart <span className="text-[10px] text-slate-400">(D = Diagonal)</span></span></div>
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">16</span><span className="text-right">Felgendurchmesser in Zoll</span></div>
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">91</span><span className="text-right">Tragfähigkeitsindex <span className="text-[10px] text-slate-400">(z.B. 91 = 615 kg)</span></span></div>
-                            <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span className="font-black text-slate-800 w-12 text-teal-600">V</span><span className="text-right">Geschwindigkeitsindex <span className="text-[10px] text-slate-400">(z.B. V = 240 km/h)</span></span></div>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3 mb-6">
-                            <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col items-center text-center">
-                                <span className="font-black text-slate-700 text-sm mb-1 bg-white px-2 py-0.5 rounded shadow-sm">DOT 1423</span>
-                                <span className="text-[10px] text-slate-500 leading-tight">Herstellungsdatum:<br/>14. Kalenderwoche 2023</span>
-                            </div>
-                            <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-col items-center text-center">
-                                <span className="font-black text-slate-700 text-sm mb-1 bg-white px-2 py-0.5 rounded shadow-sm inline-flex items-center gap-1.5">
-                                    <svg viewBox="0 0 28 24" className="w-4 h-4 text-slate-700 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M2 20 L10 5 L14 11 L18 3 L26 20 Z" />
-                                        <path d="M14 12 V18 M11.5 13.5 L16.5 16.5 M16.5 13.5 L11.5 16.5" strokeWidth="1.5" />
-                                    </svg>
-                                    <span>3PMSF</span>
-                                </span>
-                                <span className="text-[10px] text-slate-500 leading-tight">Winterreifen (Alpine-Symbol)<br/>seit 01.10.2024 allein zulässig (reines M+S genügt nicht mehr)</span>
-                            </div>
-                        </div>
-
-                        <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Tatbestände (Auswahl)</h4>
-                        <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                            
-                            {/* 1. Profil */}
-                            <div className="mb-2 pb-2 border-b border-slate-200 last:border-0">
-                                <button 
-                                    onClick={() => setReifenExpanded(p => ({ ...p, profil: !p.profil }))}
-                                    className="flex items-center justify-between w-full text-left outline-none"
-                                >
-                                    <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5 text-slate-400"/> Mangelhafte Profil- und Einschnitttiefe</div>
-                                    {reifenExpanded.profil ? <ChevronUp className="w-4 h-4 text-slate-400"/> : <ChevronDown className="w-4 h-4 text-slate-400"/>}
-                                </button>
-                                {reifenExpanded.profil && (
-                                    <div className="mt-2 animate-in fade-in">
-                                        <div className="flex gap-2 mb-3 pb-3 border-b border-slate-100/60">
-                                            <div className="flex-1 bg-white p-2 rounded-lg border border-slate-200 shadow-sm text-center">
-                                                <span className="block text-[9px] text-slate-400 font-bold uppercase mb-0.5">Mofa</span>
-                                                <span className="font-black text-slate-700 text-xs">mind. 1,0 mm</span>
-                                            </div>
-                                            <div className="flex-1 bg-white p-2 rounded-lg border border-slate-200 shadow-sm text-center">
-                                                <span className="block text-[9px] text-slate-400 font-bold uppercase mb-0.5">Kfz / Anhänger</span>
-                                                <span className="font-black text-slate-700 text-xs">mind. 1,6 mm</span>
-                                            </div>
+                        {/* 1. Profiltiefe */}
+                        <div className="border border-slate-200 rounded-xl overflow-hidden">
+                            <button
+                                type="button"
+                                onClick={() => setReifenExpanded(prev => ({ ...prev, profil: !prev.profil }))}
+                                className="w-full p-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left"
+                            >
+                                <span className="font-black text-xs uppercase text-slate-700">1. Mindestprofiltiefe (§ 36 Abs. 3 StVZO)</span>
+                                {reifenExpanded.profil ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                            </button>
+                            {reifenExpanded.profil && (
+                                <div className="p-3 bg-white space-y-2.5 text-xs text-slate-700">
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-center">
+                                            <div className="text-[10px] font-bold uppercase text-slate-400">PKW / LKW / Krad</div>
+                                            <div className="text-lg font-black text-slate-800">1,6 mm</div>
                                         </div>
-                                        <BkatRow title="Fahrer (Mofa)" fines={[{ tbnr: '336100', cost: '25,00 €' }]} />
-                                        <BkatRow title="Fahrer (Kfz / Anhänger)" fines={[{ tbnr: '336606', cost: '60,00 €' }]} />
-                                        <BkatRow title="Halter (Selbst geführt)" fines={[{ tbnr: '336618', cost: '75,00 €' }]} />
-                                        <BkatRow title="Halter (Mofa zugelassen)" fines={[{ tbnr: '331118', cost: '35,00 €' }]} />
-                                        <BkatRow title="Halter (Kfz/Anhänger zugelassen)" fines={[{ tbnr: '331690', cost: '75,00 €' }]} />
+                                        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-center">
+                                            <div className="text-[10px] font-bold uppercase text-slate-400">Leichtkraftrad / Mofa</div>
+                                            <div className="text-lg font-black text-slate-800">1,0 mm</div>
+                                        </div>
                                     </div>
-                                )}
-                            </div>
+                                    <p className="text-slate-600 leading-relaxed">
+                                        Gemessen wird in den <strong>Hauptrillen</strong> im mittleren Bereich der Lauffläche (etwa <strong>3/4 der Laufflächenbreite</strong>).
+                                    </p>
+                                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                        <BkatRow title="Unzureichendes Reifenprofil (PKW/LKW)" fines={[{ role: 'Fahrer', tbnr: '336606', cost: '60 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '331660', cost: '75 €', points: '1 Pkt.' }]} />
+                                    </div>
+                                </div>
+                            )}
+                        </div>
 
-                            {/* 2. Winterreifen */}
-                            <div className="mb-2 pb-2 border-b border-slate-200 last:border-0">
-                                <button 
-                                    onClick={() => setReifenExpanded(p => ({ ...p, winter: !p.winter }))}
-                                    className="flex items-center justify-between w-full text-left outline-none"
-                                >
-                                    <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5 text-slate-400"/> Verstoß gegen Winterreifenpflicht (bei Glätte)</div>
-                                    {reifenExpanded.winter ? <ChevronUp className="w-4 h-4 text-slate-400"/> : <ChevronDown className="w-4 h-4 text-slate-400"/>}
-                                </button>
-                                {reifenExpanded.winter && (
-                                    <div className="mt-2 animate-in fade-in">
-                                        <BkatRow title="Fahrer" fines={[{ tbnr: '102706', cost: '60,00 €' }]} />
-                                        <BkatRow title="Halter (Zulassen)" fines={[{ tbnr: '331638', cost: '75,00 €' }]} />
+                        {/* 2. Winterreifenpflicht */}
+                        <div className="border border-slate-200 rounded-xl overflow-hidden">
+                            <button
+                                type="button"
+                                onClick={() => setReifenExpanded(prev => ({ ...prev, winter: !prev.winter }))}
+                                className="w-full p-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left"
+                            >
+                                <span className="font-black text-xs uppercase text-slate-700">2. Situative Winterreifenpflicht (§ 2 Abs. 3a StVO)</span>
+                                {reifenExpanded.winter ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                            </button>
+                            {reifenExpanded.winter && (
+                                <div className="p-3 bg-white space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                                    <p>
+                                        Bei <strong>Glatteis, Schneeglätte, Schneematsch, Eis- oder Reifglätte</strong> darf ein Kraftfahrzeug nur mit Reifen gefahren werden, die das <strong>Alpine-Symbol</strong> (Bergpiktogramm mit Schneeflocke, 3PMSF) tragen.
+                                    </p>
+                                    <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-900">
+                                        <strong>Wichtig:</strong> Reine <strong>M+S-Reifen</strong> ohne Alpine-Symbol sind seit dem <strong>01.10.2024</strong> nicht mehr als Winterreifen anerkannt!
                                     </div>
-                                )}
-                            </div>
-                            
-                            {/* 3. Spikes */}
-                            <div className="mb-1">
-                                <button 
-                                    onClick={() => setReifenExpanded(p => ({ ...p, spikes: !p.spikes }))}
-                                    className="flex items-center justify-between w-full text-left outline-none"
-                                >
-                                    <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5 text-slate-400"/> Unzulässige Nutzung von Reifen mit Spikes</div>
-                                    {reifenExpanded.spikes ? <ChevronUp className="w-4 h-4 text-slate-400"/> : <ChevronDown className="w-4 h-4 text-slate-400"/>}
-                                </button>
-                                {reifenExpanded.spikes && (
-                                    <div className="mt-2 animate-in fade-in">
-                                        <BkatRow title="Fahrer" fines={[{ tbnr: '336500', cost: '50,00 €' }]} />
-                                        <BkatRow title="Halter (Zulassen)" fines={[{ tbnr: '331512', cost: '75,00 €' }]} />
+                                    <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                                        <BkatRow title="Fahren ohne Winterreifen bei Glätte" fines={[{ role: 'Fahrer', tbnr: '102618', cost: '60 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '102624', cost: '75 €', points: '1 Pkt.' }]} />
                                     </div>
-                                )}
-                            </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* 3. Spikes */}
+                        <div className="border border-slate-200 rounded-xl overflow-hidden">
+                            <button
+                                type="button"
+                                onClick={() => setReifenExpanded(prev => ({ ...prev, spikes: !prev.spikes }))}
+                                className="w-full p-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left"
+                            >
+                                <span className="font-black text-xs uppercase text-slate-700">3. Spikes (§ 36 Abs. 1 StVZO)</span>
+                                {reifenExpanded.spikes ? <ChevronUp className="w-4 h-4 text-slate-500" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                            </button>
+                            {reifenExpanded.spikes && (
+                                <div className="p-3 bg-white space-y-2 text-xs text-slate-700 leading-relaxed">
+                                    <p>
+                                        Reifen mit Spikes sind in Deutschland <strong>grundsätzlich verboten</strong> (Ausnahme: kleines deutsches Eck im Transitverkehr Österreich–Österreich sowie Einsatzfahrzeuge nach Ausnahmegenehmigung).
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     </div>
-                 </div>
+                </div>
+            )}
+
+            {/* SOZIALVORSCHRIFTEN */}
+            {view === 'sozial' && (
+                <div className="space-y-4 animate-in fade-in">
+                    {/* Sub-Navigation */}
+                    <div className="flex overflow-x-auto gap-2 pb-2 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
+                        {[
+                            { id: 'gueterverkehr', label: 'Güterverkehr' },
+                            { id: 'fahrer', label: 'Verstöße Fahrer' },
+                            { id: 'unternehmer', label: 'Verstöße Unternehmer' }
+                        ].map(sub => (
+                            <button
+                                key={sub.id}
+                                onClick={() => setSozialView(sub.id)}
+                                className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${sozialView === sub.id ? 'bg-orange-600 text-white border-orange-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
+                            >
+                                {sub.label}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* 1. GÜTERVERKEHR */}
+                    {sozialView === 'gueterverkehr' && (
+                        <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4 animate-in fade-in">
+                            <div className="flex items-center gap-2 text-orange-600 pb-2 border-b border-slate-100">
+                                <Clock className="w-5 h-5 shrink-0" />
+                                <h3 className="font-black uppercase tracking-wide text-xs">Lenk- und Ruhezeiten (VO (EG) 561/2006 &amp; FPersV)</h3>
+                            </div>
+
+                            {/* Geltungsbereich */}
+                            <div className="bg-orange-50/70 border border-orange-200 p-3.5 rounded-xl space-y-2.5 text-xs text-amber-950">
+                                <div className="font-black text-amber-900">Geltungsbereich (Güterverkehr)</div>
+                                <div className="space-y-1.5 leading-relaxed">
+                                    <p>
+                                        <strong>FPersV (National):</strong> Fahrzeuge über 2,8 t bis 3,5 t zGM (innerdeutsch, soweit nicht VO (EG) 561/2006 gilt).
+                                    </p>
+                                    <p>
+                                        <strong>VO (EG) 561/2006 (EU / EWR / CH):</strong> Fahrzeuge über 3,5 t zGM sowie seit <strong>01.07.2026 auch über 2,5 t bis 3,5 t zGM</strong> im grenzüberschreitenden gewerblichen Güterverkehr und bei Kabotage (Art. 2 Abs. 1 lit. aa).
+                                    </p>
+                                    <p>
+                                        <strong>AETR (Drittstaaten):</strong> Fahrzeuge über 3,5 t zGM.
+                                    </p>
+                                </div>
+
+                                <div className="bg-yellow-50/90 border border-dashed border-emerald-500 p-3 rounded-xl space-y-2 text-[11px] leading-relaxed text-slate-800">
+                                    <p>
+                                        <strong className="text-slate-900">AETR-Drittstaaten (außerhalb EU/EWR/CH):</strong> Albanien, Andorra, Armenien, Aserbaidschan, Bosnien und Herzegowina, Georgien, Kasachstan, Moldau, Monaco, Montenegro, Nordmazedonien, Russische Föderation, San Marino, Serbien, Tadschikistan, Türkei, Turkmenistan, Ukraine, Usbekistan, Vereinigtes Königreich (UK) und Weißrussland.
+                                    </p>
+                                    <p className="text-slate-700">
+                                        <strong className="text-slate-800">Hinweis EU / EWR / Schweiz:</strong> Bei Fahrten innerhalb der EU sowie zwischen EU, EWR (Norwegen, Island, Liechtenstein) und der Schweiz gilt die VO (EG) 561/2006 – nicht AETR! <strong>Die VO (EG) 561/2006 wurde von der Schweiz ratifiziert.</strong>
+                                    </p>
+                                    <p className="font-bold text-red-700">
+                                        Sobald ein Teil der Beförderungsstrecke ein AETR-Drittland berührt, gilt das AETR auf der gesamten Fahrtstrecke.
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Lenkzeiten */}
+                            <div className="bg-white border border-slate-200 p-3.5 rounded-xl space-y-2.5 shadow-sm">
+                                <div className="flex items-center gap-2 font-black text-slate-800 text-xs">
+                                    <Gauge className="w-4 h-4 text-slate-500 shrink-0" />
+                                    <span>Lenkzeiten</span>
+                                </div>
+                                <div className="divide-y divide-slate-100 text-xs">
+                                    <div className="py-2 flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Tageslenkzeit</span>
+                                        <span className="text-right text-slate-800">
+                                            <strong>Max. 9 Stunden</strong> <span className="text-[11px] text-slate-500">(2x wöchentlich: 10 h)</span>
+                                        </span>
+                                    </div>
+                                    <div className="py-2 flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Wochenlenkzeit</span>
+                                        <span className="font-black text-slate-800">Max. 56 Stunden</span>
+                                    </div>
+                                    <div className="py-2 flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Doppelwochenlenkzeit (2 Wochen)</span>
+                                        <span className="font-black text-slate-800">Max. 90 Stunden</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Lenkzeitunterbrechung (Pause) */}
+                            <div className="bg-white border border-slate-200 p-3.5 rounded-xl space-y-3 shadow-sm">
+                                <div className="flex items-center gap-2 font-black text-slate-800 text-xs">
+                                    <Coffee className="w-4 h-4 text-slate-500 shrink-0" />
+                                    <span>Lenkzeitunterbrechung (Pause)</span>
+                                </div>
+                                <p className="text-xs text-slate-600 leading-relaxed">
+                                    Nach spätestens <strong>4,5 Stunden</strong> Lenkzeit muss eine Unterbrechung eingelegt werden.
+                                </p>
+                                <div className="grid grid-cols-2 gap-2.5">
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center flex flex-col justify-center">
+                                        <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">Am Stück</span>
+                                        <span className="text-xs font-black text-slate-800">mind. 45 Minuten</span>
+                                    </div>
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center flex flex-col justify-center">
+                                        <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">Aufgeteilt (in der genauen Reihenfolge)</span>
+                                        <span className="text-xs font-black text-slate-800 leading-snug">mind. 15 Min. + den Rest der 45 Min.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Tägliche Ruhezeit (TRZ) */}
+                            <div className="bg-white border border-slate-200 p-3.5 rounded-xl space-y-2.5 shadow-sm">
+                                <div>
+                                    <div className="flex items-center gap-2 font-black text-slate-800 text-xs">
+                                        <Moon className="w-4 h-4 text-slate-500 shrink-0" />
+                                        <span>Tägliche Ruhezeit (TRZ)</span>
+                                    </div>
+                                    <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+                                        Innerhalb eines 24-Stunden-Zeitraums nach Ende der letzten Ruhezeit
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-slate-50 border-l-4 border-emerald-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Regulär (Am Stück)</span>
+                                        <span className="font-black text-slate-800 shrink-0">Min. 11 Stunden</span>
+                                    </div>
+                                    <div className="bg-slate-50 border-l-4 border-emerald-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Regulär (Aufgeteilt)</span>
+                                        <span className="font-black text-slate-800 shrink-0">Min. 3 h + Min. 9 h (12 h)</span>
+                                    </div>
+                                    <div className="bg-amber-50/70 border-l-4 border-amber-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <span className="font-bold text-amber-950">Reduziert (Max. 3x zw. 2 wöchtl. RZ)</span>
+                                        <span className="font-black text-amber-950 shrink-0">Min. 9 Stunden</span>
+                                    </div>
+                                    <div className="bg-blue-50/70 border-l-4 border-blue-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <span className="font-bold text-blue-950">Mehrfahrerbetrieb (Innerhalb 30h)</span>
+                                        <span className="font-black text-blue-950 shrink-0">Min. 9 Stunden</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Wöchentliche Ruhezeit (WRZ) */}
+                            <div className="bg-white border border-slate-200 p-3.5 rounded-xl space-y-2.5 shadow-sm">
+                                <div>
+                                    <div className="flex items-center gap-2 font-black text-slate-800 text-xs">
+                                        <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
+                                        <span>Wöchentliche Ruhezeit (WRZ)</span>
+                                    </div>
+                                    <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+                                        Spätestens nach sechs 24h-Zeiträumen
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-slate-50 border-l-4 border-emerald-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <span className="font-bold text-slate-700">Regulär</span>
+                                        <span className="font-black text-slate-800 shrink-0">Min. 45 Stunden</span>
+                                    </div>
+                                    <div className="bg-amber-50/70 border-l-4 border-amber-500 px-3 py-2.5 rounded-r-xl flex items-center justify-between gap-2">
+                                        <div>
+                                            <span className="font-bold text-amber-950 block">Verkürzte WRZ</span>
+                                            <span className="text-[10px] text-amber-800">Ausgleich bis Ende der 3. Folgewoche</span>
+                                        </div>
+                                        <span className="font-black text-amber-950 shrink-0">Min. 24 Stunden</span>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[11px] text-slate-700 leading-relaxed">
+                                    <strong className="block text-slate-900 mb-0.5">Ausgleich der reduzierten WRZ (Art. 8 (6b) VO (EG) 561/2006):</strong>
+                                    Der Ausgleich muss zusammenhängend vor dem Ende der dritten Woche erfolgen, die auf die betreffende Woche folgt, und an eine andere Ruhezeit von mindestens 9 Stunden angehängt werden (Regelfall: <strong>max. 1 reduzierte, dann wieder regelmäßige WRZ</strong>).
+                                </div>
+
+                                <div className="bg-indigo-50/70 border border-indigo-200 p-3 rounded-xl flex items-start gap-2.5 text-[11px] text-indigo-950 leading-relaxed">
+                                    <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                                    <div>
+                                        <strong>Grenzüberschreitender Güterverkehr:</strong> Wenn die Firma des Fahrers einen anderen Wohnort (Land) hat als der Fahrer, gilt:
+                                        <div className="mt-1">1. Woche: regelmäßige WRZ</div>
+                                        <div>2. und 3. Woche: reduzierte WRZ (max. 2 reduzierte, dann wieder regelmäßige WRZ erforderlich).</div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5 text-[11px] text-red-900 leading-relaxed">
+                                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                                    <span>
+                                        In zwei aufeinanderfolgenden Wochen müssen mind. <strong>zwei reguläre (45h) ODER eine reguläre (45h) und eine reduzierte (24h)</strong> wöchentliche Ruhezeit eingelegt werden.
+                                    </span>
+                                </div>
+
+                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5 text-[11px] text-red-900 leading-relaxed">
+                                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                                    <span>
+                                        Die <strong>reguläre wöchentliche Ruhezeit (45h)</strong> darf <u className="font-bold">nicht</u> im Fahrzeug verbracht werden.
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* Nachrüstpflicht Digitales Kontrollgerät */}
+                            <div className="bg-white border border-slate-200 p-3.5 rounded-xl space-y-2.5 shadow-sm">
+                                <div>
+                                    <div className="flex items-center gap-2 font-black text-slate-800 text-xs">
+                                        <Server className="w-4 h-4 text-slate-500 shrink-0" />
+                                        <span>Nachrüstpflicht Digitales Kontrollgerät (in Kraft)</span>
+                                    </div>
+                                    <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+                                        Für den internationalen gewerblichen Verkehr
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center justify-between gap-3">
+                                        <span className="font-bold text-slate-700 leading-snug">KFZ mit analogem / digitalem DiKO <strong>über 3,5 t</strong></span>
+                                        <div className="text-right shrink-0">
+                                            <span className="inline-block bg-slate-200/80 text-slate-800 font-black text-[10px] px-2 py-0.5 rounded-md">seit 31.12.2024</span>
+                                            <span className="block text-[9px] text-slate-500 mt-0.5">mit intelligentem DiKO (Version 2)</span>
+                                        </div>
+                                    </div>
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center justify-between gap-3">
+                                        <span className="font-bold text-slate-700 leading-snug">KFZ mit intelligentem DiKO <strong>über 3,5 t</strong></span>
+                                        <div className="text-right shrink-0">
+                                            <span className="inline-block bg-slate-200/80 text-slate-800 font-black text-[10px] px-2 py-0.5 rounded-md">seit 18.08.2025</span>
+                                            <span className="block text-[9px] text-slate-500 mt-0.5">mit intelligentem DiKO (Version 2)</span>
+                                        </div>
+                                    </div>
+                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex items-center justify-between gap-3">
+                                        <span className="font-bold text-slate-700 leading-snug">KFZ <strong>über 2,5 t bis 3,5 t</strong> (grenzüberschreitend / Kabotage)</span>
+                                        <div className="text-right shrink-0">
+                                            <span className="inline-block bg-slate-200/80 text-slate-800 font-black text-[10px] px-2 py-0.5 rounded-md">seit 01.07.2026</span>
+                                            <span className="block text-[9px] text-slate-500 mt-0.5">mit intelligentem DiKO (Version 2)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-xl flex items-start gap-2 text-[11px] text-amber-900 font-bold leading-snug">
+                                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                                    <span>Achtung: Die Nachrüstfristen des AETR wurden an die VO (EU) 165/2014 nicht angepasst!</span>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 2. VERSTÖSSE FAHRER */}
+                    {sozialView === 'fahrer' && (
+                        <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4 animate-in fade-in">
+                            <div className="flex items-center gap-2 text-orange-600 pb-2 border-b border-slate-100">
+                                <User className="w-5 h-5 shrink-0" />
+                                <h3 className="font-black uppercase tracking-wide text-xs">Verstöße Fahrer (Auszug Bußgeldkatalog LASI LV 48 Auflage 4)</h3>
+                            </div>
+
+                            <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
+                                <BkatRow
+                                    title="Tageskontrollblatt nicht ausgefüllt / falsch ausgefüllt (§ 1 (6) FPersV – Mitführpflicht 28 Tage)"
+                                    fines={[{ tbnr: 'TBNr.: 515 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Urlaubsbescheinigung / Bescheinigung über berücksichtigungsfreie Tage nicht mitgeführt (§ 20 (1) FPersV – 28 Tage)"
+                                    fines={[{ tbnr: 'TBNr.: 547 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Abgelaufene Fahrerkarte (EU seit 31.12.2024: mind. 56 Tage mitführen; national 2,8–3,5 t: mind. 28 Tage) (§ 6 FPersV / Art. 36 VO 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 543 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Abgelaufene/keine Berufskraftfahrerqualifikation (§ 2 (1) BKrFQG)"
+                                    fines={[{ tbnr: 'TBNr (BKrFQG).: 3', cost: '500 €', note: 'Klassen C1, C1E, C, CE, D1, D1E, D, DE' }]}
+                                />
+                                <div className="my-2 bg-red-50 border border-red-200 text-red-800 px-3 py-2 rounded-lg text-[10px] font-bold leading-snug">
+                                    Drittstaatler braucht Fahrerbescheinigung bei Beschäftigung bei einer EU-Firma (auch Beifahrer zur Berufsausbildung)
+                                </div>
+                                <BkatRow
+                                    title="Manueller Nachtrag nicht getätigt (Kontrolle nicht möglich) (Art. 34 (3b) VO (EU) 165/2014 / § 2 (2) FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 315 (EU) / 531 (FPersV)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Manueller Nachtrag nicht getätigt (Kontrolle erschwert) (Art. 34 (3b) VO (EU) 165/2014 / § 2 (2) FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 315 (EU) / 531 (FPersV)', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]}
+                                />
+                                <BkatRow
+                                    title="EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) nicht mitgeführt (§ 19 (1) Nr. 5, § 7 (2) GüKG)"
+                                    fines={[{ tbnr: 'TBNr.: (GüKG) II-1.1', cost: '125 €', note: 'ab 21.05.2022 > über 2,5 t im grenzüberschreitenden Güterverkehr' }]}
+                                />
+                                <BkatRow
+                                    title="Länderkennung nicht gesetzt (Beginn / Ende / Grenzübertritt) (Art. 34 (7) VO (EU) 165/2014 / AETR Art. 12 (5), § 8 (4) FPersG)"
+                                    fines={[{ tbnr: 'TBNr.: 320 (FPersG)', cost: '75 €', note: 'erster 24 h Zeitraum, danach 37,50 €' }]}
+                                />
+                                <div className="my-2 bg-red-50 border border-red-200 text-red-800 px-3 py-2 rounded-lg text-[10px] font-bold leading-snug">
+                                    Bei VO (EU) 165/2014 (Art. 34 Abs. 7): Ahndung nur innerhalb Deutschlands möglich (Beginn/Ende sowie nach jedem Grenzübertritt, sofern kein Smart Tacho 2 automatisch speichert). Bei AETR innerhalb/außerhalb Deutschlands möglich (Beginn/Ende).
+                                </div>
+                                <BkatRow
+                                    title="56 Tage (EU seit 31.12.2024; analoger Tachograph / national: 28 Tage) Tachoscheiben/Nachweise nicht vorweisen (Art. 36 (1,2) VO (EU) 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 322 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="DiKO verbaut, jedoch nicht benutzt (Deutsches Fahrzeug) (§ 2 (1) FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 530 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="DiKO verbaut, jedoch nicht benutzt (EU) (Art. 3 (1) VO (EU) 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 301 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="DiKO verbaut, jedoch nicht benutzt (AETR) (§ 19 S. 2 FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 546 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Fahrerkarte nicht mitgeführt (§ 5 (4) S. 2 FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 542 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <BkatRow
+                                    title="Fahrerkarte von einem anderen benutzt (§ 23 (2) Nr. 1a FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 302 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                                <div className="my-2 bg-red-50 border border-red-200 text-red-800 px-3 py-2 rounded-lg text-[10px] font-bold leading-snug">
+                                    Verdacht Straftat § 269 StGB &gt; Fahren auf fremder Fahrerkarte
+                                </div>
+                                <BkatRow
+                                    title="Fahren ohne eingelegte Fahrerkarte (Art. 34 (1) VO (EU) 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 313 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 €' }]}
+                                />
+                            </div>
+
+                            <div className="bg-slate-800 text-white p-4 rounded-xl text-center text-xs font-bold leading-relaxed shadow-sm space-y-1">
+                                <p>Alle Tatbestände beruhen auf Vorsatz. Bei Vorlage von Fahrlässigkeit um 50 % reduzieren (vgl. Nr. 2 LASI LV 48 4. Auflage).</p>
+                                <p>Liegen mehrere Verstöße vor, so ist der teuerste Verstoß zu 100 % und alle weiteren zu 50 % zu ahnden (vgl. Nr. 4 LASI LV 48 4. Auflage).</p>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* 3. VERSTÖSSE UNTERNEHMER */}
+                    {sozialView === 'unternehmer' && (
+                        <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4 animate-in fade-in">
+                            <div className="flex items-center gap-2 text-orange-600 pb-2 border-b border-slate-100">
+                                <Briefcase className="w-5 h-5 shrink-0" />
+                                <h3 className="font-black uppercase tracking-wide text-xs">Verstöße Unternehmer (Auszug Bußgeldkatalog LASI LV 48 4. Auflage)</h3>
+                            </div>
+
+                            <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
+                                <BkatRow
+                                    title="Tageskontrollblatt nicht mitgegeben (§ 1 (6) FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 517 (FPersG)', cost: '250 €', note: 'erster 24 h Zeitraum, danach 125 € (Schwierig, da nicht formgebunden)' }]}
+                                />
+                                <BkatRow
+                                    title="Unternehmenssperre nicht gesetzt (§ 9 (3) FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 544 (FPersG)', cost: '250 €', note: 'Mietfahrzeug: TBNr. 533 (FPersG) · Nur bei DiKO möglich (Hinweise LASI LV 48 S. 70 (8.1.1) – 72 (8.3))' }]}
+                                />
+                                <BkatRow
+                                    title="Download länger als 90 Tage her (§ 2 (5) S. 1/2 FPersV + Art. 1 (3) VO (EG) Nr. 581/2010)"
+                                    fines={[{ tbnr: 'TBNr.: 535 (FPersG)', cost: '750 €', note: 'erster 24 h Zeitraum, danach 375 €' }]}
+                                />
+                                <div className="my-2 bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-lg text-[10px] font-bold leading-snug">
+                                    Vorsicht: Das hinterlegte Datum im Fahrtenschreiber muss nicht korrekt sein!
+                                </div>
+                                <BkatRow
+                                    title="Fahrer hat keine Berufskraftfahrerqualifikation (§ 2 (1) BKrFQG)"
+                                    fines={[{ tbnr: 'TBNr BKrFQG.: 3', cost: '1.000 €' }]}
+                                />
+                                <BkatRow
+                                    title="DiKO nicht eingebaut (EU) (Art. 3 (1) VO (EU) 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 301a (FPersG)', cost: '1.500 €' }]}
+                                />
+                                <BkatRow
+                                    title="DiKO nicht eingebaut (AETR) (§ 19 S. 1 FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 545 (FPersG)', cost: '1.500 €', note: 'Achtung: Fristen des AETR an VO (EU) 165/2014 nicht angepasst' }]}
+                                />
+                                <BkatRow
+                                    title="Keine EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) über 2,5 t im grenzüberschreitenden Güterverkehr (Art. 1 (5) ca) VO (EG) 1072/2009, § 19 (1) Nr. 1b, § 3 (1) GüKG)"
+                                    fines={[{ tbnr: 'TBNr (GüKG).: I - 1.1.1/1.1.4', cost: '1.250 €', note: 'ab 21.05.2022 > über 2,5 t · Achtung: bei Schweizer Fahrzeugen erst über 3,5 t' }]}
+                                />
+                                <BkatRow
+                                    title="EU-Lizenz / CEMT- / Bilaterale-Genehmigung (CH) nicht mitgeführt (§ 19 (1) Nr. 3, § 7 (1) S. 1 GüKG)"
+                                    fines={[{ tbnr: 'TBNr (GüKG).: I - 2.1/2.2', cost: '180 €', note: 'ab 21.05.2022 > über 2,5 t im grenzüberschreitenden Güterverkehr' }]}
+                                />
+                                <BkatRow
+                                    title="Defektes DiKO muss innerhalb von 7 Tagen repariert werden (Art. 37 VO (EU) 165/2014)"
+                                    fines={[{ tbnr: 'TBNr.: 311, 312 (FPersG)', cost: '250 €' }]}
+                                />
+                                <BkatRow
+                                    title="Regelmäßige wöchentliche Ruhezeit nicht außerhalb des LKWs verbracht (über 2,8 t bis 3,5 t) (Art. 8 (8) VO (EG) Nr. 561/2006 + § 8 (1) Nr. 1a FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 511a (FPersV)', cost: '1.500 €', note: 'Ahndung bei AETR nicht möglich' }]}
+                                />
+                                <BkatRow
+                                    title="Regelmäßige wöchentliche Ruhezeit nicht außerhalb der SZM verbracht (über 3,5 t) (Art. 8 (8) VO (EG) Nr. 561/2006 + § 8 (1) Nr. 1a FPersV)"
+                                    fines={[{ tbnr: 'TBNr.: 113 (VO (EG) Nr. 561/2006)', cost: '1.500 €', note: 'Ahndung bei AETR nicht möglich' }]}
+                                />
+
+                                <div className="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-slate-200/60">
+                                    <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-sm">
+                                        <div className="text-[10px] font-black text-slate-800">Unternehmerhaftung:</div>
+                                        <div className="text-[10px] font-medium text-slate-600 mt-0.5">Art. 10 VO (EG) 561/2006</div>
+                                    </div>
+                                    <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center shadow-sm">
+                                        <div className="text-[10px] font-black text-slate-800">Unternehmerhaftung:</div>
+                                        <div className="text-[10px] font-medium text-slate-600 mt-0.5">Art. 33 VO (EG) 165/2014</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="bg-slate-800 text-white p-4 rounded-xl text-center text-xs font-bold leading-relaxed shadow-sm space-y-1">
+                                <p>Alle Tatbestände beruhen auf Vorsatz. Bei Vorlage von Fahrlässigkeit um 50 % reduzieren (vgl. Nr. 2 LASI LV 48 4. Auflage).</p>
+                                <p>Liegen mehrere Verstöße vor, so ist der teuerste Verstoß zu 100 % und alle weiteren zu 50 % zu ahnden (vgl. Nr. 4 LASI LV 48 4. Auflage).</p>
+                            </div>
+                        </div>
+                    )}
+                </div>
             )}
 
             {/* TAXI / MIETWAGEN */}
@@ -12466,7 +12892,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <CreditCard className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
                                         <div>
                                             <h4 className="font-bold text-slate-800 text-sm mb-1">Tarifpflicht (§ 51 PBefG)</h4>
-                                            <p className="text-xs text-slate-600">Es gelten die behördlich festgelegten Beförderungsentgelte. Die Nutzung eines geeichten <strong>Fahrpreisanzeigers (Taxameter)</strong> ist zwingend vorgeschrieben, wenn die Beförderung innerhalb der Genehmigungsgemeine erfolgt. Falls nicht, können auch Fixpreise vereint werden.</p>
+                                            <p className="text-xs text-slate-600">Es gelten die behördlich festgelegten Beförderungsentgelte. Die Nutzung eines geeichten <strong>Fahrpreisanzeigers (Taxameter)</strong> ist zwingend vorgeschrieben, wenn die Beförderung innerhalb der Genehmigungsgemeinde erfolgt. Falls nicht, können auch Fixpreise vereinbart werden.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -13325,227 +13751,71 @@ const ESCOOTER_TUNING_MODELS = [
                         </div>
                     )}
 
-                    {/* 7. DIGITALE FOTOGRAFIE (BLENDE – BELICHTUNGSZEIT – ISO) */}
+                    {/* 7. DIGITALE FOTOGRAFIE (LUMIX FZ 1000 – KOMPAKT) */}
                     {unfallView === 'fotografie' && (
-                        <div className="space-y-4 animate-in fade-in">
-                            {/* Karte 1: Belichtungsdreieck – Überblick */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
-                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-50">
-                                    <Eye className="w-5 h-5 shrink-0" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Digitale Fotografie – Blende, Zeit &amp; ISO</h3>
+                        <div className="space-y-3 animate-in fade-in">
+                            {/* Karte 1: Die 3 Kerneinstellungen der Lumix FZ 1000 */}
+                            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
+                                <div className="flex items-center justify-between gap-2 text-indigo-700 pb-2 border-b border-slate-100">
+                                    <div className="flex items-center gap-2">
+                                        <Eye className="w-5 h-5 shrink-0" />
+                                        <h3 className="font-black uppercase tracking-wide text-xs">Lumix FZ 1000 – Kurzreferenz</h3>
+                                    </div>
+                                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                                        F2.8–F8 · max. ISO 1600
+                                    </span>
                                 </div>
 
-                                <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl text-xs text-indigo-950 leading-relaxed">
-                                    <strong>Zusammenspiel (Belichtungsdreieck):</strong> <strong>Blende</strong>, <strong>Belichtungszeit</strong> und <strong>ISO</strong> bestimmen gemeinsam die Belichtung und die Bildwirkung. Alle Werte orientieren sich am Beispiel der <strong>Lumix FZ 1000</strong>.
-                                </div>
-
-                                {/* Schematische Grafik: Belichtungsdreieck */}
-                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                    <svg viewBox="0 0 300 165" className="w-full max-w-[300px] h-auto mx-auto block">
-                                        <rect x="0" y="0" width="300" height="165" rx="10" fill="#ffffff" />
-                                        {/* Dreieck */}
-                                        <polygon
-                                            points="150,24 252,134 48,134"
-                                            fill="#eef2ff"
-                                            stroke="#4f46e5"
-                                            strokeWidth="3.5"
-                                            strokeLinejoin="round"
-                                        />
-                                        <polygon
-                                            points="150,52 222,120 78,120"
-                                            fill="#ffffff"
-                                            stroke="#c7d2fe"
-                                            strokeWidth="1.8"
-                                            strokeLinejoin="round"
-                                        />
-                                        {/* Zentrum */}
-                                        <text x="150" y="96" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#1e293b">BELICHTUNG</text>
-                                        <text x="150" y="108" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#64748b">Lumix FZ 1000</text>
-
-                                        {/* Ecke Oben: Blende */}
-                                        <rect x="98" y="6" width="104" height="24" rx="12" fill="#4f46e5" />
-                                        <text x="150" y="21.5" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#ffffff">BLENDE (f-Zahl)</text>
-
-                                        {/* Ecke Links Unten: ISO */}
-                                        <rect x="8" y="132" width="108" height="26" rx="13" fill="#059669" />
-                                        <text x="62" y="148.5" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">ISO (max. 1600)</text>
-
-                                        {/* Ecke Rechts Unten: Belichtungszeit */}
-                                        <rect x="176" y="132" width="116" height="26" rx="13" fill="#2563eb" />
-                                        <text x="234" y="148.5" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">BELICHTUNGSZEIT</text>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            {/* Karte 2: ISO */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
-                                <div className="flex items-center gap-2 text-emerald-700 pb-2 border-b border-slate-50">
-                                    <Sun className="w-5 h-5 shrink-0" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">1. ISO – Helligkeit &amp; Bildqualität</h3>
-                                </div>
-
-                                <p className="text-xs text-slate-700 leading-relaxed">
-                                    Der <strong>ISO-Wert</strong> beeinflusst die <strong>Helligkeit</strong> des Bildes und gleichzeitig die <strong>Bildqualität</strong> (Bildrauschen).
-                                </p>
-
-                                {/* Skala Lumix FZ 1000 */}
+                                {/* 1. ISO */}
                                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center">
-                                        ISO-Skala (Beispiel Lumix FZ 1000)
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="font-black text-emerald-700 text-xs uppercase flex items-center gap-1.5">
+                                            <Sun className="w-4 h-4 shrink-0" /> 1. ISO (Helligkeit &amp; Rauschen)
+                                        </span>
+                                        <span className="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-600 text-white">Optimal: 100</span>
                                     </div>
-                                    <div className="grid grid-cols-5 gap-1 text-center text-[10px] font-mono font-bold">
-                                        {[
-                                            { val: '80', good: true, best: false },
-                                            { val: '100', good: true, best: true },
-                                            { val: '200', good: true, best: false },
-                                            { val: '400', good: true, best: false },
-                                            { val: '800', good: true, best: false },
-                                            { val: '1600', good: true, best: false, limit: true },
-                                            { val: '3200', good: false, best: false },
-                                            { val: '6400', good: false, best: false },
-                                            { val: '12800', good: false, best: false },
-                                            { val: '25600', good: false, best: false }
-                                        ].map((item) => (
-                                            <div
-                                                key={item.val}
-                                                className={`py-1.5 px-1 rounded-lg border ${
-                                                    item.best
-                                                        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
-                                                        : item.limit
-                                                            ? 'bg-emerald-100 text-emerald-900 border-emerald-400'
-                                                            : item.good
-                                                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                                                : 'bg-red-50 text-red-700 border-red-200'
-                                                }`}
-                                            >
-                                                <div>{item.val}</div>
-                                                {item.best && <div className="text-[8px] font-sans font-black uppercase">Optimal</div>}
-                                                {item.limit && <div className="text-[8px] font-sans font-black uppercase">Max.</div>}
-                                            </div>
-                                        ))}
+                                    <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono font-bold">
+                                        <div className="bg-emerald-600 text-white py-1 px-1.5 rounded-lg">ISO 100<span className="block font-sans text-[8px] font-normal">beste Qualität</span></div>
+                                        <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 py-1 px-1.5 rounded-lg">80 – 1600<span className="block font-sans text-[8px] font-normal">nutzbar</span></div>
+                                        <div className="bg-red-50 text-red-700 border border-red-200 py-1 px-1.5 rounded-lg">ab 1600<span className="block font-sans text-[8px] font-normal">starkes Rauschen</span></div>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-2 pt-1 text-[10px] font-bold text-center">
-                                        <div className="border-t-4 border-emerald-500 pt-1 text-emerald-700">ISO 80 – 1600: Nutzbar / rauscharm</div>
-                                        <div className="border-t-4 border-red-500 pt-1 text-red-700">ab ISO 3200: Starkes Bildrauschen</div>
+                                    <div className="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg text-[11px] text-red-900 flex items-start gap-2">
+                                        <AlertTriangle className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
+                                        <span><strong>FZ 1000 Tipp:</strong> Im Kameramenü festes <strong>ISO-Limit auf 1600</strong> setzen, damit Nachtbilder nicht verrauschen.</span>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2 text-xs">
-                                    <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
-                                        <strong className="text-emerald-900 block mb-1">Niedrige ISO</strong>
-                                        <span className="text-emerald-950 leading-snug block">Dunkleres Bild, aber <strong>hohe Bildqualität</strong>.</span>
-                                    </div>
-                                    <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl">
-                                        <strong className="text-amber-900 block mb-1">Hohe ISO</strong>
-                                        <span className="text-amber-950 leading-snug block">Helleres Bild, aber <strong>niedrigere Bildqualität</strong> (Rauschen).</span>
-                                    </div>
-                                </div>
-
-                                <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-emerald-950">
-                                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                    <span className="font-bold">Optimalwert: Am besten ist ein ISO 100.</span>
-                                </div>
-
-                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-red-950">
-                                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                                    <div className="leading-relaxed">
-                                        <strong className="text-red-800 block mb-0.5">Wichtig für die Lumix FZ 1000:</strong>
-                                        Die ISO darf <strong>maximal 1600</strong> betragen, sonst rauscht das Bild zu stark! Dies lässt sich direkt <strong>in den Kameraeinstellungen begrenzen</strong> (ISO-Limit auf 1600 setzen).
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Karte 3: Blende */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
-                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-50">
-                                    <CircleDashed className="w-5 h-5 shrink-0" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">2. Blende – Scharfer Bereich (Schärfentiefe)</h3>
-                                </div>
-
-                                {/* Schematische Grafik: F8 bis F2.8 */}
-                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 mb-2 text-center">
-                                        Blendenöffnung &amp; Schärfentiefe (Lumix FZ 1000)
-                                    </div>
-                                    <svg viewBox="0 0 320 92" className="w-full h-auto block">
-                                        <rect x="0" y="0" width="320" height="92" rx="8" fill="#ffffff" />
-                                        {[
-                                            { x: 45, label: 'F8', innerR: 6, sub: 'kleine Blende' },
-                                            { x: 122, label: 'F5.6', innerR: 9.5, sub: '' },
-                                            { x: 198, label: 'F4', innerR: 13, sub: '' },
-                                            { x: 275, label: 'F2.8', innerR: 16.5, sub: 'große Blende' }
-                                        ].map((ap) => (
-                                            <g key={ap.label}>
-                                                <circle cx={ap.x} cy="30" r="20" fill="#4f46e5" />
-                                                <circle cx={ap.x} cy="30" r={ap.innerR} fill="#ffffff" />
-                                                <text x={ap.x} y="65" textAnchor="middle" fontSize="11" fontWeight="900" fill="#1e293b">{ap.label}</text>
-                                                {ap.sub && (
-                                                    <text x={ap.x} y="76" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#64748b">{ap.sub}</text>
-                                                )}
-                                            </g>
-                                        ))}
-                                        {/* Pfeil Schärfentiefe */}
-                                        <line x1="36" y1="86" x2="284" y2="86" stroke="#4f46e5" strokeWidth="2" />
-                                        <text x="160" y="83" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#4f46e5">
-                                            ◄ Großer scharfer Bereich | Geringerer scharfer Bereich ►
-                                        </text>
-                                    </svg>
-                                </div>
-
-                                <div className="space-y-2 text-xs">
-                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl leading-relaxed text-indigo-950">
-                                        <strong className="text-indigo-900 block mb-0.5">Kleine Blende (große f-Zahl, z. B. F8):</strong>
-                                        Bedeutet ein <strong>großer scharfer Bereich</strong> (Vorder- und Hintergrund sind scharf – ideal für Übersichtsaufnahmen an Unfallstellen).
-                                    </div>
-                                    <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl leading-relaxed text-slate-700">
-                                        <strong className="text-slate-900 block mb-0.5">Große Blende (kleine f-Zahl, z. B. F2.8):</strong>
-                                        Bedeutet ein <strong>geringerer scharfer Bereich</strong> (Detail scharf, Hintergrund unscharf).
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Karte 4: Belichtungszeit */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
-                                <div className="flex items-center gap-2 text-blue-700 pb-2 border-b border-slate-50">
-                                    <Clock className="w-5 h-5 shrink-0" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">3. Belichtungszeit – Bewegung &amp; Dunkelheit</h3>
-                                </div>
-
-                                {/* Skala Belichtungszeit */}
+                                {/* 2. Blende */}
                                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                    <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center">
-                                        Belichtungszeiten (Sekunden)
+                                    <div className="font-black text-indigo-700 text-xs uppercase flex items-center gap-1.5">
+                                        <CircleDashed className="w-4 h-4 shrink-0" /> 2. Blende (Schärfentiefe: F2.8 – F8)
                                     </div>
-                                    <div className="grid grid-cols-3 sm:grid-cols-9 gap-1 text-center font-mono text-[10px] font-bold">
-                                        {['1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4'].map((t, idx) => (
-                                            <div
-                                                key={t}
-                                                className={`py-1.5 px-1 rounded-lg border ${
-                                                    idx <= 2
-                                                        ? 'bg-blue-600 text-white border-blue-700'
-                                                        : idx <= 5
-                                                            ? 'bg-blue-100 text-blue-900 border-blue-200'
-                                                            : 'bg-indigo-100 text-indigo-900 border-indigo-300'
-                                                }`}
-                                            >
-                                                {t}
-                                            </div>
-                                        ))}
-                                    </div>
-                                    <div className="flex justify-between text-[10px] font-bold text-slate-600 pt-1 px-0.5">
-                                        <span className="text-blue-700">◄ Kurze Zeit (eingefroren)</span>
-                                        <span className="text-indigo-700">Lange Zeit (verwischt / heller) ►</span>
+                                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                        <div className="bg-indigo-50 border border-indigo-200 p-2.5 rounded-lg text-indigo-950">
+                                            <strong className="text-indigo-900 block">F8 (kleine Blende)</strong>
+                                            <span className="leading-snug block mt-0.5">Großer scharfer Bereich – ideal für <strong>Übersichtsaufnahmen</strong>.</span>
+                                        </div>
+                                        <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">
+                                            <strong className="text-slate-900 block">F2.8 (große Blende)</strong>
+                                            <span className="leading-snug block mt-0.5">Kleiner scharfer Bereich – mehr Licht &amp; <strong>Detailaufnahmen</strong>.</span>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="space-y-2 text-xs">
-                                    <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl leading-relaxed text-blue-950">
-                                        <strong className="text-blue-900 block mb-0.5">Kurze Belichtungszeit (z. B. 1/1000 – 1/250 s):</strong>
-                                        Bewegung wird <strong>eingefroren</strong> (scharfe Darstellung auch bei schnellen Bewegungen).
+                                {/* 3. Belichtungszeit */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="font-black text-blue-700 text-xs uppercase flex items-center gap-1.5">
+                                        <Clock className="w-4 h-4 shrink-0" /> 3. Belichtungszeit (Bewegung &amp; Licht)
                                     </div>
-                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl leading-relaxed text-indigo-950">
-                                        <strong className="text-indigo-900 block mb-0.5">Lange Belichtungszeit (z. B. 1/15 – 1/4 s):</strong>
-                                        Bewegung <strong>verwischt</strong>. <strong>Stationäre Objekte werden bei Dunkelheit heller</strong> (bei nächtlicher Unfallaufnahme idealerweise mit Stativ oder fester Auflage nutzen, damit nichts verwackelt).
+                                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                        <div className="bg-blue-50 border border-blue-200 p-2.5 rounded-lg text-blue-950">
+                                            <strong className="text-blue-900 block">Kurz (1/250 – 1/1000 s)</strong>
+                                            <span className="leading-snug block mt-0.5">Bewegung <strong>eingefroren</strong>, kein Verwackeln aus der Hand.</span>
+                                        </div>
+                                        <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">
+                                            <strong className="text-slate-900 block">Lang (1/15 – 1/4 s)</strong>
+                                            <span className="leading-snug block mt-0.5">Macht stationäre Objekte bei <strong>Dunkelheit heller</strong> → <strong>Stativ / Auflage</strong>!</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -14307,7 +14577,11 @@ const BESCHV_EXCEPTIONS = [
 
 function StayCalculator({ onBack }) {
   const dateTime = useDateTime();
-  const todayIso = new Date().toISOString().split('T')[0];
+  const todayIso = React.useMemo(() => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }, []);
 
   const [countrySearch, setCountrySearch] = useState('');
   const [selectedCountryName, setSelectedCountryName] = useState('');
@@ -15052,12 +15326,12 @@ const HomeView = ({ onSelect, onQuickJump }) => {
 
     const tiles = [
         { id: 'age', title: 'Altersrechner', icon: Calendar, color: 'text-purple-500', bg: 'bg-purple-50', desc: '', keywords: 'alter geburtsdatum geburtstag jahre' },
-        { id: 'stay', title: 'Aufenthaltsrechner', icon: StayPassportIcon, color: 'text-emerald-600', bg: 'bg-emerald-50', desc: 'EU-Visum-VO o BeschV', keywords: 'visum schengen 90 180 tage drittstaat beschv aufenthg arbeitserlaubnis pass' },
+        { id: 'stay', title: 'Aufenthaltsrechner', icon: StayPassportIcon, color: 'text-emerald-600', bg: 'bg-emerald-50', desc: 'EU-Visum-VO • BeschV', keywords: 'visum schengen 90 180 tage drittstaat beschv aufenthg arbeitserlaubnis pass' },
         { id: 'bkat', title: 'BKat', icon: BkatHomeIcon, color: 'text-orange-500', bg: 'bg-orange-50', desc: 'Bußgeldkatalog', keywords: 'bußgeld tbnr tatbestand punkte fahrverbot stvo fzv stvzo' },
-        { id: 'license', title: 'Führerschein', icon: CreditCard, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen o Klassen', keywords: 'fahrerlaubnis fev schlüsselzahl klasse am a1 a2 b96 be c1 ce d1 de' },
-        { id: 'speed', title: 'Geschwindigkeit', icon: Gauge, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser o Hinterherfahren', keywords: 'blitzer toleranz tacho tempo überschreitung autobahn innerorts außerorts' },
-        { id: 'weight', title: 'Gewichte & Holz', icon: Scale, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung o Holzgewicht', keywords: 'waage zgm toleranz anhänger zug festmeter raummaß fichte buche eiche' },
-        { id: 'lashing', title: 'Ladungssicherung', icon: Truck, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren o Diagonalzurren o PKW-Transporter', keywords: 'lasi gurt stf lc reibwert winkel formschluss code l xl pkw transporter' },
+        { id: 'license', title: 'Führerschein', icon: CreditCard, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen • Klassen', keywords: 'fahrerlaubnis fev schlüsselzahl klasse am a1 a2 b96 be c1 ce d1 de' },
+        { id: 'speed', title: 'Geschwindigkeit', icon: Gauge, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser • Hinterherfahren', keywords: 'blitzer toleranz tacho tempo überschreitung autobahn innerorts außerorts' },
+        { id: 'weight', title: 'Gewichte & Holz', icon: Scale, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung • Holzgewicht', keywords: 'waage zgm toleranz anhänger zug festmeter raummaß fichte buche eiche' },
+        { id: 'lashing', title: 'Ladungssicherung', icon: Truck, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren • Diagonalzurren • PKW-Transporter', keywords: 'lasi gurt stf lc reibwert winkel formschluss code l xl pkw transporter' },
         { id: 'knowledge', title: 'Wissensdatenbank', icon: BookOpen, color: 'text-teal-500', bg: 'bg-teal-50', desc: '', keywords: 'handbuch nachschlagewerk wissen regeln gesetze' }
     ];
 
@@ -15372,6 +15646,8 @@ const HomeView = ({ onSelect, onQuickJump }) => {
 function BkatModule({ onBack, deepLink }) {
   const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
+  const [filterGefaehrdung, setFilterGefaehrdung] = useState(false);
+  const [filterUnfall, setFilterUnfall] = useState(false);
   const [copiedTbnr, setCopiedTbnr] = useState(null);
   const [expandedLaw, setExpandedLaw] = useState(null);
   const [expandedPara, setExpandedPara] = useState(null);
@@ -15567,6 +15843,22 @@ function BkatModule({ onBack, deepLink }) {
     }
   };
 
+  // Filterung der aus Tatbestaende.json geladenen Einträge nach den Checkboxen "mit Gefährdung" / "mit Unfall"
+  const checkboxFilteredData = React.useMemo(() => {
+    if (!filterGefaehrdung && !filterUnfall) return data;
+
+    return data.filter(item => {
+      const text = String(
+        item.text ?? item.tatbestand ?? item.wortlaut ?? item.beschreibung ?? item.Text ?? ''
+      ).toLowerCase();
+      // Erkennt sowohl "Gefährdung" als auch BKat-typische Formulierungen wie "gefährdeten dadurch andere"
+      const hasGefaehrdung = text.includes('gefährd') || text.includes('gefaehrd');
+      const hasUnfall = text.includes('unfall');
+
+      return (filterGefaehrdung && hasGefaehrdung) || (filterUnfall && hasUnfall);
+    });
+  }, [data, filterGefaehrdung, filterUnfall]);
+
   // Gruppierung für die Baumansicht anhand der TBNR (1. Ziffer = Gesetz, 2.+3. Ziffer = Paragraf)
   const treeData = React.useMemo(() => {
     const tree = {};
@@ -15574,7 +15866,7 @@ function BkatModule({ onBack, deepLink }) {
       tree[key] = { ...LAW_DEFINITIONS[key], paragraphs: {}, totalCount: 0 };
     });
 
-    data.forEach(item => {
+    checkboxFilteredData.forEach(item => {
       const tbnrStr = item.tbnr;
       if (tbnrStr.length >= 3) {
         const lawCode = tbnrStr.charAt(0);
@@ -15593,7 +15885,7 @@ function BkatModule({ onBack, deepLink }) {
       }
     });
     return tree;
-  }, [data]);
+  }, [checkboxFilteredData]);
 
   // Intelligente Suche (unterstützt mehrere Suchbegriffe gleichzeitig, z.B. "101 Sachschaden")
   // Alle passenden Tatbestände ohne 50er-Begrenzung anzeigen
@@ -15603,7 +15895,7 @@ function BkatModule({ onBack, deepLink }) {
     
     const terms = q.split(/\s+/);
     
-    return data.filter(item => {
+    return checkboxFilteredData.filter(item => {
       const tbnr = String(item.tbnr || '').toLowerCase();
       const text = String(item.text || item.tatbestand || item.wortlaut || '').toLowerCase();
       const paragraf = String(item.paragraf || item.paragraph || '').toLowerCase();
@@ -15616,7 +15908,7 @@ function BkatModule({ onBack, deepLink }) {
         bussgeld.includes(term)
       );
     });
-  }, [searchQuery, data]);
+  }, [searchQuery, checkboxFilteredData]);
 
   const handleCopy = (tbnr) => {
     if (navigator.clipboard) {
@@ -15751,10 +16043,49 @@ function BkatModule({ onBack, deepLink }) {
               </button>
             )}
           </div>
+
+          {/* Filter-Checkboxen: mit Gefährdung / mit Unfall */}
+          <div className="grid grid-cols-2 gap-2 mt-2.5">
+            <label
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer select-none transition-all ${
+                filterGefaehrdung
+                  ? 'bg-orange-50 border-orange-400 text-orange-800 shadow-sm'
+                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={filterGefaehrdung}
+                onChange={(e) => setFilterGefaehrdung(e.target.checked)}
+                className="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer shrink-0"
+              />
+              <span className="truncate">mit Gefährdung</span>
+            </label>
+
+            <label
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer select-none transition-all ${
+                filterUnfall
+                  ? 'bg-red-50 border-red-400 text-red-800 shadow-sm'
+                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={filterUnfall}
+                onChange={(e) => setFilterUnfall(e.target.checked)}
+                className="w-4 h-4 rounded border-slate-300 text-red-600 focus:ring-red-500 cursor-pointer shrink-0"
+              />
+              <span className="truncate">mit Unfall</span>
+            </label>
+          </div>
           
           {/* Quick Filter / Info Bar */}
           <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            <span>Datenbestand: {data.length.toLocaleString('de-DE')} Einträge</span>
+            <span>
+              {(filterGefaehrdung || filterUnfall)
+                ? `Filter aktiv: ${checkboxFilteredData.length.toLocaleString('de-DE')} / ${data.length.toLocaleString('de-DE')}`
+                : `Datenbestand: ${data.length.toLocaleString('de-DE')} Einträge`}
+            </span>
             {searchQuery.trim() !== '' && (
               <span className="text-orange-600">
                 {filteredResults.length} {filteredResults.length === 1 ? 'Treffer' : 'Treffer'}
@@ -15820,7 +16151,9 @@ function BkatModule({ onBack, deepLink }) {
                       <div className="p-2 bg-slate-50/60 space-y-1.5 animate-in fade-in duration-150">
                         {sortedParas.length === 0 ? (
                           <div className="text-center py-4 text-xs text-slate-400 italic">
-                            Keine Tatbestände für dieses Gesetz geladen.
+                            {(filterGefaehrdung || filterUnfall)
+                              ? 'Keine Tatbestände mit dem gewählten Filter in diesem Gesetz.'
+                              : 'Keine Tatbestände für dieses Gesetz geladen.'}
                           </div>
                         ) : (
                           sortedParas.map(paraNum => {
@@ -15872,7 +16205,13 @@ function BkatModule({ onBack, deepLink }) {
             filteredResults.map((item, idx) => renderTbnrCard(item, idx))
           ) : (
             <div className="text-center p-8 bg-white border border-slate-200 rounded-2xl shadow-sm text-slate-500 text-sm font-medium">
-              Keine Tatbestände für <strong className="text-slate-800">"{searchQuery}"</strong> gefunden.
+              Keine Tatbestände für <strong className="text-slate-800">"{searchQuery}"</strong>
+              {(filterGefaehrdung || filterUnfall) && (
+                <span>
+                  {' '}mit Filter ({[filterGefaehrdung && 'Gefährdung', filterUnfall && 'Unfall'].filter(Boolean).join(' / ')})
+                </span>
+              )}{' '}
+              gefunden.
             </div>
           )}
         </div>
@@ -15892,6 +16231,20 @@ export default function App() {
   const [returnTab, setReturnTab] = useState(null);
   const [licenseDeepLink, setLicenseDeepLink] = useState(null);
   const [bkatDeepLink, setBkatDeepLink] = useState(null);
+
+  // Zentraler Uhrzeit-Timer für die gesamte App (vermeidet parallele Timer in jedem Modul)
+  const [dateTime, setDateTime] = useState(() =>
+    new Date().toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr'
+  );
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setDateTime(now.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr');
+    };
+    const interval = setInterval(updateTime, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   // Idee 6: Nachtmodus dauerhaft im Browser merken (localStorage)
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -15973,6 +16326,7 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [activeTab]);
 
   return (
+    <DateTimeContext.Provider value={dateTime}>
     <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode: () => setIsDarkMode(!isDarkMode) }}>
       <div className={isDarkMode ? 'dark' : ''}>
         <style>{darkThemeCSS}</style>
@@ -16020,5 +16374,6 @@ export default function App() {
         </div>
       </div>
     </ThemeContext.Provider>
+    </DateTimeContext.Provider>
   );
 }
