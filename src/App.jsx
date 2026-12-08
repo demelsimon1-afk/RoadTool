@@ -2676,8 +2676,64 @@ function SpeedCalculator({ onBack }) {
     const [measuredSpeedRaw, setMeasuredSpeedRaw] = useState('');
     const [followDistance, setFollowDistance] = useState('');
     const [followGap, setFollowGap] = useState('');
+    const [followLighting, setFollowLighting] = useState('day'); // 'day' | 'night'
+    const [nightChecks, setNightChecks] = useState({
+        lightingConditions: false,
+        lightingConditionsText: '',
+        distanceIlluminated: false,
+        distanceIlluminatedText: '',
+        orientationPoints: false,
+        orientationPointsText: '',
+        contoursVisible: false,
+        contoursVisibleText: ''
+    });
     const [result, setResult] = useState(null);
     const dateTime = useDateTime();
+
+    const NIGHT_CHECK_ITEMS = [
+        {
+            key: 'lightingConditions',
+            textKey: 'lightingConditionsText',
+            title: 'Beleuchtungsverhältnisse konkret dokumentiert',
+            hint: 'Wie war die Strecke beleuchtet? (z. B. Straßenlaternen, Tunnel-/Baustellenbeleuchtung, Fremdverkehr)',
+            placeholder: 'z. B. durchgehende Straßenbeleuchtung / Baustelle beleuchtet / unbeleuchtete Außerortsstrecke...'
+        },
+        {
+            key: 'distanceIlluminated',
+            textKey: 'distanceIlluminatedText',
+            title: 'Abstand durch Scheinwerfer / Lichtquellen aufgehellt',
+            hint: 'Fahrbahn und Zwischenraum bis zum vorausfahrenden Fahrzeug waren ausgeleuchtet, sodass der Abstand sicher geschätzt werden konnte.',
+            placeholder: 'z. B. Abblend-/Fernlicht erreichte das vorausfahrende Fzg., Zwischenraum zusätzlich durch Laternen hell...'
+        },
+        {
+            key: 'orientationPoints',
+            textKey: 'orientationPointsText',
+            title: 'Orientierungspunkte trotz Dunkelheit erkennbar',
+            hint: 'Feste Bezugspunkte am Fahrbahnrand zur Kontrolle des gleichbleibenden Abstands.',
+            placeholder: 'z. B. Leitpfosten (50 m), Schutzplanken, Fahrbahnmarkierungen, Lichtmasten...'
+        },
+        {
+            key: 'contoursVisible',
+            textKey: 'contoursVisibleText',
+            title: 'Fahrzeugumrisse erkennbar (nicht nur Rücklichter)',
+            hint: 'Umrisse/Silhouette des vorausfahrenden Fahrzeugs waren deutlich erkennbar.',
+            placeholder: 'z. B. gesamtes Heck, Seitenkontur und Reifen im Scheinwerferkegel / Fremdlicht klar erkennbar...'
+        }
+    ];
+
+    const toggleNightCheck = (key) => {
+        setNightChecks((prev) => ({ ...prev, [key]: !prev[key] }));
+    };
+
+    const updateNightCheckText = (textKey, value) => {
+        setNightChecks((prev) => ({ ...prev, [textKey]: value }));
+    };
+
+    const allNightChecksComplete =
+        nightChecks.lightingConditions &&
+        nightChecks.distanceIlluminated &&
+        nightChecks.orientationPoints &&
+        nightChecks.contoursVisible;
 
     const getViolation = (exceedance, type, loc, allowedSpeedVal) => {
         if (exceedance <= 0) return null;
@@ -2766,48 +2822,147 @@ function SpeedCalculator({ onBack }) {
         if (mode === 'laser') {
             if (measured <= 100) {
                 tolerance = 3;
+                netSpeed = Math.max(0, measured - tolerance);
                 calcDetails.push({ label: 'Bruttowert', value: `${measured} km/h` });
                 calcDetails.push({ label: 'Toleranzabzug (pauschal)', value: `- 3 km/h` });
-                calcDetails.push({ label: 'Vorwerfbar (Netto)', value: `= ${measured - tolerance} km/h`, isBold: true });
+                calcDetails.push({ label: 'Vorwerfbar (Netto)', value: `= ${netSpeed} km/h`, isBold: true });
             } else {
                 tolerance = Math.ceil(measured * 0.03);
+                netSpeed = Math.max(0, measured - tolerance);
                 const tolRaw = (measured * 0.03).toFixed(2).replace('.', ',');
                 calcDetails.push({ label: 'Bruttowert', value: `${measured} km/h` });
                 calcDetails.push({ label: `Toleranz (3% von ${measured})`, value: `${tolRaw} ➔ - ${tolerance} km/h` });
-                calcDetails.push({ label: 'Vorwerfbar (Netto)', value: `= ${measured - tolerance} km/h`, isBold: true });
+                calcDetails.push({ label: 'Vorwerfbar (Netto)', value: `= ${netSpeed} km/h`, isBold: true });
             }
-            netSpeed = measured - tolerance;
             formula = `${measured} - ${tolerance} (Tol.) = ${netSpeed}`;
         } else {
-            const tol1 = (measured * 0.10);
-            const step1 = measured - tol1; 
-            const step2 = step1 - 4; 
-            const tol3 = (step2 * 0.03);
-            const step3 = step2 - tol3;
-            netSpeed = Math.floor(step3); 
-            tolerance = measured - netSpeed; 
-            
+            // 20-%-Sicherheitsabschlag bei ungeeichtem Tacho (OLG Hamm 5 RBs 220/17; OLG Karlsruhe 3 Rb 33 Ss 75/21)
+            const tolRaw = measured * 0.20;
+            const netRaw = Math.max(0, measured - tolRaw);
+            netSpeed = Math.floor(netRaw);
+            tolerance = measured - netSpeed;
+
             calcDetails.push({ label: 'Abgelesener Tacho-Wert', value: `${measured} km/h` });
-            calcDetails.push({ label: '1. Abzug (10%)', value: `- ${tol1.toFixed(1).replace('.', ',')} km/h` });
-            calcDetails.push({ label: '2. Abzug (pauschal)', value: `- 4,0 km/h` });
-            calcDetails.push({ label: `3. Abzug (3% von ${step2.toFixed(1).replace('.', ',')})`, value: `- ${tol3.toFixed(2).replace('.', ',')} km/h` });
+            calcDetails.push({ label: 'Sicherheitsabschlag (20%)', value: `- ${tolRaw.toFixed(2).replace('.', ',')} km/h` });
             calcDetails.push({ label: 'Vorwerfbar (abgerundet)', value: `= ${netSpeed} km/h`, isBold: true });
-            
-            formula = `((${measured} - 10%) - 4) - 3% = ${netSpeed.toFixed(0)}`;
+
+            formula = `${measured} - 20% = ${netRaw.toFixed(2).replace('.', ',')} -> ${netSpeed} km/h`;
         }
         const exceedance = Math.max(0, netSpeed - allowed);
         const violation = getViolation(exceedance, vehicleType, location, allowedSpeed);
         
         // Gauge Logik (Für den visuellen Tacho)
         const gaugeMax = allowed * 1.6; // Skala geht bis 160% der erlaubten Geschwindigkeit
-        const gaugePercentNet = Math.min(100, (netSpeed / gaugeMax) * 100);
-        const gaugePercentAllowed = Math.min(100, (allowed / gaugeMax) * 100);
+        const gaugePercentNet = Math.max(0, Math.min(100, (netSpeed / gaugeMax) * 100));
+        const gaugePercentAllowed = Math.max(0, Math.min(100, (allowed / gaugeMax) * 100));
         
         setResult({ netSpeed: Math.round(netSpeed), tolerance: tolerance, exceedance: Math.round(exceedance), violation: violation, formula: formula, gaugePercentNet, gaugePercentAllowed, calcDetails });
     }, [mode, location, allowedSpeed, measuredSpeedRaw, vehicleType]);
 
+    const locationLabel = location === 'igo' ? 'Innerorts' : location === 'ago' ? 'Außerorts' : 'Autobahn';
+    const vehicleLabel = vehicleType === 'pkw' ? 'PKW' : 'LKW / PKW mit Anhänger';
+    const allowedLabel = allowedSpeed === '10' && location === 'igo' ? 'Verkehrsberuhigter Bereich (10 km/h)' : `${allowedSpeed || '-'} km/h`;
+
     return (
         <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
+            {/* VERSTECKTER PDF-PROTOKOLL-CONTAINER (NUR FÜR HINTERHERFAHREN) */}
+            {mode === 'follow' && result && (
+                <div className="print-only print-container">
+                    <h1 className="print-title">Nachfahr-Protokoll (Geschwindigkeitsmessung)</h1>
+                    <div className="print-meta">Erstellt am: {dateTime}</div>
+
+                    <h2 className="print-section">1. Messdaten &amp; Rahmenbedingungen</h2>
+                    <table className="print-table">
+                        <tbody>
+                            <tr><th>Messort</th><td>{locationLabel}</td></tr>
+                            <tr><th>Fahrzeugtyp</th><td>{vehicleLabel}</td></tr>
+                            <tr><th>Zulässige Höchstgeschwindigkeit</th><td>{allowedLabel}</td></tr>
+                            <tr><th>Abgelesener Tacho-Wert (ungeeicht)</th><td><strong>{measuredSpeedRaw} km/h</strong></td></tr>
+                            <tr><th>Nachfahrstrecke (ca.)</th><td>{followDistance ? `${followDistance} m` : 'Nicht angegeben'}</td></tr>
+                            <tr><th>Abstand zum Betroffenen</th><td>{followGap ? `${followGap} m` : 'Nicht angegeben'}</td></tr>
+                            <tr>
+                                <th>Sicht- &amp; Lichtverhältnisse</th>
+                                <td><strong>{followLighting === 'day' ? 'Tag / Gute Sichtverhältnisse' : 'Nachtzeit / Dunkelheit'}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    {followLighting === 'night' && (
+                        <>
+                            <h2 className="print-section">2. Feststellungen zur Nachtzeit (OLG Hamm, 5 RBs 220/17)</h2>
+                            <table className="print-table">
+                                <thead>
+                                    <tr>
+                                        <th>Prüfpunkt</th>
+                                        <th>Status</th>
+                                        <th>Konkretisierung / Feststellung</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {NIGHT_CHECK_ITEMS.map((item) => {
+                                        const isChecked = nightChecks[item.key];
+                                        const noteText = (nightChecks[item.textKey] || '').trim();
+                                        return (
+                                            <tr key={item.key}>
+                                                <td><strong>{item.title}</strong></td>
+                                                <td className={!isChecked ? 'print-warning' : ''} style={isChecked ? { color: '#16a34a' } : undefined}>
+                                                    <strong>{isChecked ? 'Bestätigt' : 'Fehlt'}</strong>
+                                                </td>
+                                                <td>
+                                                    {isChecked
+                                                        ? (noteText || 'Ohne ergänzende Freitextangabe')
+                                                        : 'Nicht dokumentiert'}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </>
+                    )}
+
+                    <h2 className="print-section">{followLighting === 'night' ? '3.' : '2.'} Toleranzberechnung &amp; Ergebnis</h2>
+                    <table className="print-table">
+                        <tbody>
+                            {result.calcDetails.map((step, idx) => (
+                                <tr key={idx}>
+                                    <th>{step.label}</th>
+                                    <td>{step.isBold ? <strong>{step.value}</strong> : step.value}</td>
+                                </tr>
+                            ))}
+                            <tr>
+                                <th>Vorwerfbare Überschreitung</th>
+                                <td className={result.exceedance > 0 ? 'print-warning' : ''}>
+                                    <strong>+{result.exceedance} km/h</strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div className="print-result-box">
+                        <div className="print-result-header">Mögliche Rechtsfolgen (BKat)</div>
+                        {result.violation ? (
+                            <table className="print-table">
+                                <tbody>
+                                    <tr><th>TBNR</th><td><strong>{result.violation.id}</strong></td></tr>
+                                    <tr><th>Regelsatz (Bußgeld)</th><td><strong>{result.violation.cost}</strong></td></tr>
+                                    <tr><th>Punkte</th><td>{result.violation.points}</td></tr>
+                                    <tr><th>Fahrverbot</th><td>{result.violation.ban}</td></tr>
+                                </tbody>
+                            </table>
+                        ) : (
+                            <div>Keine Maßnahmen im hinterlegten Bereich.</div>
+                        )}
+                    </div>
+
+                    <h2 className="print-section">{followLighting === 'night' ? '4.' : '3.'} Berechnungs- &amp; Rechtsprechungshinweis</h2>
+                    <div className="print-result-box">
+                        <div><strong>Angewandte Formel:</strong> {result.formula} (pauschaler 20-%-Sicherheitsabschlag bei ungeeichtem Tacho, zugunsten des Betroffenen auf volle km/h abgerundet).</div>
+                        <div><strong>Rechtsprechung:</strong> OLG Hamm, Beschl. v. 18.12.2017 – 5 RBs 220/17 (20-%-Abschlag bei guten Sichtverhältnissen; erweiterte Feststellungspflichten zur Nachtzeit) sowie OLG Karlsruhe, Beschl. v. 11.03.2021 – 3 Rb 33 Ss 75/21. Unverbindliche Rechenhilfe.</div>
+                    </div>
+                </div>
+            )}
+
             <div className="bg-amber-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-amber-900/10 no-print">
                 <div className="flex items-center gap-2 min-w-0">
                     {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
@@ -2865,6 +3020,85 @@ function SpeedCalculator({ onBack }) {
                             <>
                                 <InputWithIcon icon={Ruler} label="Nachfahrstrecke (ca. Meter)" value={followDistance} onChange={(e) => setFollowDistance(e.target.value)} placeholder="z.B. 500" />
                                 <InputWithIcon icon={Car} label="Abstand zum Betroffenen (von - bis in m)" type="text" value={followGap} onChange={(e) => setFollowGap(e.target.value)} placeholder="z.B. 50 - 80" />
+
+                                {/* Sicht- & Lichtverhältnisse (Tag vs. Nachtzeit nach OLG Hamm 5 RBs 220/17) */}
+                                <div className="pt-2 border-t border-slate-100">
+                                    <label className="block text-xs font-bold text-slate-400 uppercase mb-2 ml-1">Sicht- &amp; Lichtverhältnisse</label>
+                                    <div className="flex gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setFollowLighting('day')}
+                                            className={`flex-1 p-2.5 rounded-xl border-2 flex items-center justify-center gap-1.5 transition-all ${followLighting === 'day' ? 'border-amber-500 bg-amber-50 text-amber-800 shadow-sm' : 'border-slate-100 text-slate-400 hover:bg-slate-50'}`}
+                                        >
+                                            <Sun className="w-4 h-4 shrink-0" />
+                                            <span className="text-[11px] font-bold">Tag / Gute Sicht</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setFollowLighting('night')}
+                                            className={`flex-1 p-2.5 rounded-xl border-2 flex items-center justify-center gap-1.5 transition-all ${followLighting === 'night' ? 'border-indigo-500 bg-indigo-50 text-indigo-800 shadow-sm' : 'border-slate-100 text-slate-400 hover:bg-slate-50'}`}
+                                        >
+                                            <Moon className="w-4 h-4 shrink-0" />
+                                            <span className="text-[11px] font-bold">Nachtzeit / Dunkelheit</span>
+                                        </button>
+                                    </div>
+
+                                    {followLighting === 'night' && (
+                                        <div className="mt-3 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5 animate-in fade-in">
+                                            <div className="flex items-start gap-2 text-indigo-900">
+                                                <Info className="w-4 h-4 shrink-0 mt-0.5 text-indigo-600" />
+                                                <div className="text-[11px] leading-snug">
+                                                    <strong className="uppercase tracking-wide block">Erforderliche Feststellungen zur Nachtzeit</strong>
+                                                    <span className="text-indigo-800/90">OLG Hamm (5 RBs 220/17): Punkte anhaken und jeweils konkret im Freitext beschreiben.</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="space-y-2">
+                                                {NIGHT_CHECK_ITEMS.map((item) => {
+                                                    const checked = nightChecks[item.key];
+                                                    return (
+                                                        <div
+                                                            key={item.key}
+                                                            className={`rounded-xl border p-2.5 transition-all ${checked ? 'bg-white border-indigo-300 shadow-sm' : 'bg-white/70 border-slate-200'}`}
+                                                        >
+                                                            <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={checked}
+                                                                    onChange={() => toggleNightCheck(item.key)}
+                                                                    className="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0"
+                                                                />
+                                                                <div className="min-w-0 flex-1">
+                                                                    <div className="text-xs font-bold text-slate-800 leading-snug">{item.title}</div>
+                                                                    <div className="text-[10px] text-slate-500 leading-snug mt-0.5">{item.hint}</div>
+                                                                </div>
+                                                            </label>
+
+                                                            {checked && (
+                                                                <div className="mt-2 pt-2 border-t border-slate-100 animate-in fade-in slide-in-from-top-1">
+                                                                    <textarea
+                                                                        rows={2}
+                                                                        value={nightChecks[item.textKey]}
+                                                                        onChange={(e) => updateNightCheckText(item.textKey, e.target.value)}
+                                                                        placeholder={item.placeholder}
+                                                                        className="w-full text-xs p-2 rounded-lg border border-indigo-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-y"
+                                                                    />
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+
+                                            {!allNightChecksComplete && (
+                                                <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium flex items-start gap-2">
+                                                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+                                                    <span>Ohne vollständige und konkrete Feststellungen zu Beleuchtung, Abstandsschätzung und Fahrzeugumrissen droht zur Nachtzeit die Aufhebung im Rechtsbeschwerdeverfahren (OLG Hamm, 5 RBs 220/17).</span>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
                             </>
                         )}
                     </div>
@@ -2895,6 +3129,11 @@ function SpeedCalculator({ onBack }) {
                                         </div>
                                     ))}
                                 </div>
+                                {mode === 'follow' && (
+                                    <div className="mt-2 pt-2 border-t border-slate-200/80 text-[10px] text-slate-500 font-sans">
+                                        20-%-Sicherheitsabschlag bei ungeeichtem Tacho (OLG Hamm, 5 RBs 220/17; OLG Karlsruhe, 3 Rb 33 Ss 75/21).
+                                    </div>
+                                )}
                             </div>
                             
                             <div className="flex items-center justify-between bg-red-50 p-3 rounded-xl border border-red-100 mt-2">
@@ -2913,6 +3152,7 @@ function SpeedCalculator({ onBack }) {
                                 </div>
                             </div>
                         ) : (<div className="bg-green-50 text-green-700 p-3 rounded-xl text-center text-xs font-bold border border-green-200">{location === 'igo' ? 'Keine Maßnahmen im hinterlegten Bereich' : 'Keine Maßnahmen im hinterlegten Bereich (< 16 km/h)'}</div>)}
+                        {mode === 'follow' && <PrintButton />}
                     </div>
                 )}
             </div>
