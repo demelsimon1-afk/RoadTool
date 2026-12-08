@@ -15646,7 +15646,6 @@ const HomeView = ({ onSelect, onQuickJump }) => {
 function BkatModule({ onBack, deepLink }) {
   const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterGefaehrdung, setFilterGefaehrdung] = useState(false);
   const [filterUnfall, setFilterUnfall] = useState(false);
   const [copiedTbnr, setCopiedTbnr] = useState(null);
   const [expandedLaw, setExpandedLaw] = useState(null);
@@ -15659,37 +15658,46 @@ function BkatModule({ onBack, deepLink }) {
     }
   }, [deepLink]);
 
-  // Robuste Daten-Extraktion und Normalisierung für verschiedene JSON-Strukturen
   const data = React.useMemo(() => {
-    if (typeof tatbestaendeData === 'undefined' || !tatbestaendeData) return [];
-    
-    let rawList = [];
-    if (Array.isArray(tatbestaendeData)) {
-      rawList = tatbestaendeData;
-    } else if (Array.isArray(tatbestaendeData.tatbestaende)) {
-      rawList = tatbestaendeData.tatbestaende;
-    } else {
-      const values = Object.values(tatbestaendeData);
-      if (values.length > 0 && Array.isArray(values[0])) {
-        // Falls das JSON in mehrere Kategorien-Arrays aufgeteilt ist, alle zusammenführen
-        rawList = values.flat();
-      } else if (values.length > 0 && typeof values[0] === 'object' && values[0] !== null) {
-        // Falls das JSON ein Objekt mit TBNRs als Schlüssel ist: { "123000": { ... } }
-        rawList = Object.entries(tatbestaendeData).map(([k, v]) => ({ tbnr: k, ...v }));
-      }
-    }
+    const source = typeof tatbestaendeData !== 'undefined' ? tatbestaendeData : [];
+    const rawList = Array.isArray(source)
+      ? source
+      : (source && Array.isArray(source.default)
+          ? source.default
+          : (source && typeof source === 'object' ? Object.values(source).flat() : []));
 
-    return rawList.map(item => {
+    const normalized = rawList.map(item => {
       if (!item || typeof item !== 'object') return null;
       // Findet das TBNR-Feld unabhängig von Groß-/Kleinschreibung oder alternativen Bezeichnungen
       const rawTbnr = item.tbnr ?? item.TBNR ?? item.Tbnr ?? item.tatbestandsnummer ?? item.id ?? item.nummer ?? item.code ?? '';
-      // Entfernt Leerzeichen oder Sonderzeichen am Anfang (z.B. unsichtbare BOM-Zeichen), damit charAt(0) immer die Gesetzes-Ziffer trifft
-      const cleanTbnr = String(rawTbnr).replace(/^[^0-9a-zA-Z]+/, '').trim();
+      // Entfernt Leerzeichen sowie unsichtbare/Sonderzeichen (z.B. BOM), damit charAt(0) immer die Gesetzes-Ziffer trifft
+      const cleanTbnr = String(rawTbnr).replace(/[\s\u200B-\u200D\uFEFF]+/g, '').replace(/^[^0-9a-zA-Z]+/, '').trim();
       return {
         ...item,
         tbnr: cleanTbnr
       };
     }).filter(item => item && item.tbnr.length > 0);
+
+    // Manuell hinterlegte Tatbestände (werden ergänzt, falls sie aus der externen Datei nicht geladen wurden)
+    const MANUAL_TBNRS = [
+      {
+        tbnr: '123000',
+        text: 'Sie hängten sich an ein fahrendes Fahrzeug.',
+        bussgeld: '5 €',
+        punkte: '0',
+        fv: '',
+        paragraf: '§ 23 Abs. 3, § 49 StVO; § 24 Abs. 1, 3 Nr. 5 StVG; -- BKat'
+      }
+    ];
+
+    const existingTbnrs = new Set(normalized.map(item => item.tbnr));
+    MANUAL_TBNRS.forEach(manualItem => {
+      if (!existingTbnrs.has(manualItem.tbnr)) {
+        normalized.push(manualItem);
+      }
+    });
+
+    return normalized;
   }, []);
 
   const LAW_DEFINITIONS = {
@@ -15843,21 +15851,33 @@ function BkatModule({ onBack, deepLink }) {
     }
   };
 
-  // Filterung der aus Tatbestaende.json geladenen Einträge nach den Checkboxen "mit Gefährdung" / "mit Unfall"
+  // Zusätzliche Unfall-TBNRs, deren Text das Wort "Unfall" nicht direkt enthält
+  const EXTRA_UNFALL_TBNRS = React.useMemo(() => new Set([
+    '101000',
+    '101006',
+    '101012',
+    '101030',
+    '101118',
+    '101124',
+    '101130',
+    '101136',
+    '101043',
+    '103709',
+    '114106'
+  ]), []);
+
+  // Filterung der aus Tatbestaende.json geladenen Einträge nach der Checkbox "mit Unfall"
   const checkboxFilteredData = React.useMemo(() => {
-    if (!filterGefaehrdung && !filterUnfall) return data;
+    if (!filterUnfall) return data;
 
     return data.filter(item => {
+      if (EXTRA_UNFALL_TBNRS.has(String(item.tbnr || '').trim())) return true;
       const text = String(
         item.text ?? item.tatbestand ?? item.wortlaut ?? item.beschreibung ?? item.Text ?? ''
       ).toLowerCase();
-      // Erkennt sowohl "Gefährdung" als auch BKat-typische Formulierungen wie "gefährdeten dadurch andere"
-      const hasGefaehrdung = text.includes('gefährd') || text.includes('gefaehrd');
-      const hasUnfall = text.includes('unfall');
-
-      return (filterGefaehrdung && hasGefaehrdung) || (filterUnfall && hasUnfall);
+      return text.includes('unfall');
     });
-  }, [data, filterGefaehrdung, filterUnfall]);
+  }, [data, filterUnfall, EXTRA_UNFALL_TBNRS]);
 
   // Gruppierung für die Baumansicht anhand der TBNR (1. Ziffer = Gesetz, 2.+3. Ziffer = Paragraf)
   const treeData = React.useMemo(() => {
@@ -15884,6 +15904,16 @@ function BkatModule({ onBack, deepLink }) {
         tree[lawCode].totalCount++;
       }
     });
+
+    // Tatbestände innerhalb jedes Paragrafen aufsteigend nach TBNR sortieren (z.B. 123000 ganz oben bei § 23 StVO)
+    Object.values(tree).forEach(law => {
+      Object.keys(law.paragraphs).forEach(paraKey => {
+        law.paragraphs[paraKey].sort((a, b) =>
+          a.tbnr.localeCompare(b.tbnr, undefined, { numeric: true })
+        );
+      });
+    });
+
     return tree;
   }, [checkboxFilteredData]);
 
@@ -16044,24 +16074,8 @@ function BkatModule({ onBack, deepLink }) {
             )}
           </div>
 
-          {/* Filter-Checkboxen: mit Gefährdung / mit Unfall */}
-          <div className="grid grid-cols-2 gap-2 mt-2.5">
-            <label
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer select-none transition-all ${
-                filterGefaehrdung
-                  ? 'bg-orange-50 border-orange-400 text-orange-800 shadow-sm'
-                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              <input
-                type="checkbox"
-                checked={filterGefaehrdung}
-                onChange={(e) => setFilterGefaehrdung(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer shrink-0"
-              />
-              <span className="truncate">mit Gefährdung</span>
-            </label>
-
+          {/* Filter-Checkbox: mit Unfall */}
+          <div className="mt-2.5">
             <label
               className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer select-none transition-all ${
                 filterUnfall
@@ -16082,7 +16096,7 @@ function BkatModule({ onBack, deepLink }) {
           {/* Quick Filter / Info Bar */}
           <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
             <span>
-              {(filterGefaehrdung || filterUnfall)
+              {filterUnfall
                 ? `Filter aktiv: ${checkboxFilteredData.length.toLocaleString('de-DE')} / ${data.length.toLocaleString('de-DE')}`
                 : `Datenbestand: ${data.length.toLocaleString('de-DE')} Einträge`}
             </span>
@@ -16151,7 +16165,7 @@ function BkatModule({ onBack, deepLink }) {
                       <div className="p-2 bg-slate-50/60 space-y-1.5 animate-in fade-in duration-150">
                         {sortedParas.length === 0 ? (
                           <div className="text-center py-4 text-xs text-slate-400 italic">
-                            {(filterGefaehrdung || filterUnfall)
+                            {filterUnfall
                               ? 'Keine Tatbestände mit dem gewählten Filter in diesem Gesetz.'
                               : 'Keine Tatbestände für dieses Gesetz geladen.'}
                           </div>
@@ -16206,10 +16220,8 @@ function BkatModule({ onBack, deepLink }) {
           ) : (
             <div className="text-center p-8 bg-white border border-slate-200 rounded-2xl shadow-sm text-slate-500 text-sm font-medium">
               Keine Tatbestände für <strong className="text-slate-800">"{searchQuery}"</strong>
-              {(filterGefaehrdung || filterUnfall) && (
-                <span>
-                  {' '}mit Filter ({[filterGefaehrdung && 'Gefährdung', filterUnfall && 'Unfall'].filter(Boolean).join(' / ')})
-                </span>
+              {filterUnfall && (
+                <span> mit Filter (Unfall)</span>
               )}{' '}
               gefunden.
             </div>
