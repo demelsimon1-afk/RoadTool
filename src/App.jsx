@@ -3756,7 +3756,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
         <div className="px-2 mb-3 flex items-center justify-end">
              <label className="flex items-center gap-1.5 cursor-pointer group">
                <input type="checkbox" checked={useCustomTolerance} onChange={(e) => setUseCustomTolerance(e.target.checked)} className="w-3.5 h-3.5 rounded border-slate-300 text-slate-600 focus:ring-slate-500 transition-colors" />
-               <span className="text-[10px] font-bold uppercase text-slate-400 group-hover:text-slate-600 transition-colors">Eigene Wiegetoleranz (kg) eingeben, sonst Toleranzen der GZA Weil am Rhein</span>
+               <span className="text-[10px] font-bold uppercase text-slate-400 group-hover:text-slate-600 transition-colors">Eigene Wiegetoleranz (kg) eingeben, sonst Standard-Wiegetoleranzen (20 / 40 / 60 kg)</span>
             </label>
         </div>
  
@@ -8563,30 +8563,13 @@ const ESCOOTER_TUNING_MODELS = [
   // UNFALL – ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN (OHNE SLIDER, WIE WAFFG)
   // ============================================================================
   const UNFALL_CATEGORIES = [
-    { id: 'nachlass', label: 'Nachlasssicherung', subtitle: '4-Augen-Prinzip, Wohnung & Standesamt', badge: 'Todesfall', accent: 'bg-slate-100 border-slate-200', badgeColor: 'bg-slate-200 text-slate-700' },
     { id: 'monobild', label: 'Monobildverfahren', subtitle: 'Maschenmaße, Hochstativ & Drohne', badge: 'Vermessung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
     { id: 'pkw_person', label: 'PKW vs. Person', subtitle: 'Anstoßphasen, Wurfweite & Abwicklung', badge: 'Fußgänger-VU', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
-    { id: 'arbeitsunfall', label: 'Arbeits- & Betriebsunfall', subtitle: 'BG, BetrSichV, Checkliste & Bericht', badge: 'Arbeitsschutz', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
     { id: 'fotografie', label: 'Fotografie (Lumix)', subtitle: 'FZ 1000: ISO, Blende & Zeit', badge: 'Lumix FZ 1000', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' }
   ];
 
   const UnfallCategorySvg = ({ id, className = 'w-full h-16' }) => {
     switch (id) {
-      case 'nachlass':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Wohnungstür mit Siegel */}
-            <rect x="22" y="10" width="38" height="52" rx="3" fill="#ffffff" stroke="#334155" strokeWidth="2" />
-            <circle cx="52" cy="36" r="2.2" fill="#334155" />
-            <path d="M18 28 L64 40" stroke="#dc2626" strokeWidth="5" strokeLinecap="round" />
-            <text x="41" y="36" textAnchor="middle" fontSize="5.8" fontWeight="900" fill="#ffffff" transform="rotate(14.5 41 36)">SIEGEL</text>
-            {/* Schloss & 4-Augen-Prinzip */}
-            <rect x="78" y="28" width="40" height="30" rx="5" fill="#e2e8f0" stroke="#334155" strokeWidth="2" />
-            <path d="M88 28 V20 C88 14 108 14 108 20 V28" stroke="#334155" strokeWidth="2.8" strokeLinecap="round" />
-            <circle cx="98" cy="40" r="3.2" fill="#334155" />
-            <line x1="98" y1="43" x2="98" y2="49" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" />
-          </svg>
-        );
       case 'monobild':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
@@ -8625,21 +8608,6 @@ const ESCOOTER_TUNING_MODELS = [
             <line x1="8" y1="55" x2="132" y2="55" stroke="#334155" strokeWidth="2" />
             <line x1="78" y1="63" x2="124" y2="63" stroke="#eab308" strokeWidth="2.4" />
             <polygon points="129,63 122,59.5 122,66.5" fill="#eab308" />
-          </svg>
-        );
-      case 'arbeitsunfall':
-        return (
-          <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Schutzhelm (PSA) links */}
-            <path d="M20 44 C20 25 32 16 46 16 C60 16 72 25 72 44 Z" fill="#f59e0b" stroke="#92400e" strokeWidth="2" />
-            <path d="M40 16 V36 M52 16 V36" stroke="#b45309" strokeWidth="1.8" />
-            <path d="M14 44 H78 C78 48 75 50 70 50 H22 C17 50 14 48 14 44 Z" fill="#fbbf24" stroke="#92400e" strokeWidth="1.8" />
-            {/* Warndreieck & BetrSichV rechts */}
-            <polygon points="104,13 126,51 82,51" fill="#fef2f2" stroke="#dc2626" strokeWidth="2.2" strokeLinejoin="round" />
-            <line x1="104" y1="25" x2="104" y2="38" stroke="#dc2626" strokeWidth="2.8" strokeLinecap="round" />
-            <circle cx="104" cy="44" r="1.8" fill="#dc2626" />
-            <rect x="22" y="55" width="96" height="12" rx="3" fill="#fef3c7" stroke="#f59e0b" strokeWidth="1.2" />
-            <text x="70" y="63.5" textAnchor="middle" fontSize="7.2" fontWeight="900" fill="#92400e">BG · BetrSichV · PSA</text>
           </svg>
         );
       case 'fotografie':
@@ -9019,7 +8987,7 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
-      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
+      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
       { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
@@ -10318,7 +10286,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <CreditCard className="w-5 h-5 shrink-0 text-indigo-500 mt-0.5" />
                                         <div>
                                              <strong className="block text-indigo-800 text-sm mb-1">Fahrerlaubnis Klasse B zwingend erforderlich</strong>
-                                             Zum Führen eines solchen Fahrzeugs ist nach der Rechtsauffassung der HfPol BW (EPHK Fusco) zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
+                                             Zum Führen eines solchen Fahrzeugs ist nach vertretener Rechtsauffassung zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
                                         </div>
                                     </div>
 
@@ -10408,7 +10376,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <CreditCard className="w-5 h-5 shrink-0 text-indigo-500 mt-0.5" />
                                         <div>
                                              <strong className="block text-indigo-800 text-sm mb-1">Fahrerlaubnis Klasse B zwingend erforderlich</strong>
-                                             Zum Führen eines solchen Fahrzeugs ist nach der Rechtsauffassung der HfPol BW (EPHK Fusco) zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
+                                             Zum Führen eines solchen Fahrzeugs ist nach vertretener Rechtsauffassung zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
                                         </div>
                                     </div>
 
@@ -13005,7 +12973,7 @@ const ESCOOTER_TUNING_MODELS = [
                                     <ConstructionConeIcon className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Unfallaufnahme &amp; Betriebsunfall</h3>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Unfallaufnahme</h3>
                                     <p className="text-[11px] text-slate-500">Wähle einen Themenbereich aus, um Checklisten, Abläufe und Skizzen zu öffnen.</p>
                                 </div>
                             </div>
@@ -13032,70 +13000,6 @@ const ESCOOTER_TUNING_MODELS = [
                                         </div>
                                     </button>
                                 ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* 3. NACHLASSSICHERUNG */}
-                    {unfallView === 'nachlass' && (
-                        <div className="space-y-4 animate-in fade-in">
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <Lock className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Nachlasssicherung (bei tödlichen Unfällen)</h3>
-                                </div>
-
-                                {/* 1. Sicherstellung & Dokumentation */}
-                                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-2">
-                                        <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                                        <span>1. Sicherstellung &amp; Dokumentation</span>
-                                    </div>
-                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
-                                        <li><strong>Wertgegenstände sicherstellen:</strong> Bargeld, Schmuck, Ausweisdokumente, Mobiltelefone, Schlüssel und sonstige persönliche Wertsachen am Unfallort bzw. beim Verstorbenen sichern.</li>
-                                        <li><strong>Penible Dokumentation im 4-Augen-Prinzip:</strong> Jeder einzelne Gegenstand (inkl. genauer Stückelung von Bargeld und Zustand) ist vollständig, nachvollziehbar und zwingend unter Zeugen / im 4-Augen-Prinzip zu erfassen.</li>
-                                    </ul>
-                                </div>
-
-                                {/* 2. Wohnung des Verstorbenen */}
-                                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-2">
-                                        <Home className="w-4 h-4 text-indigo-600" />
-                                        <span>2. Wohnung aufsuchen &amp; versiegeln</span>
-                                    </div>
-                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
-                                        <li>Die Wohnung der verstorbenen Person aufsuchen, auf ungesicherte Gefahrenquellen/Werte prüfen und <strong>ggf. amtlich versiegeln</strong>, um unbefugten Zutritt zu verhindern.</li>
-                                        <li><strong>Gefahrenabwehr in der Wohnung:</strong> Erforderliche Maßnahmen bezüglich vorhandener <strong>Haustiere</strong> (z. B. Unterbringung/Tierheim/Veterinäramt) sowie <strong>verderblicher Sachen</strong> einleiten.</li>
-                                    </ul>
-                                </div>
-
-                                {/* 3. Herausgabeverbot (Kritischer Hinweis) */}
-                                <div className="bg-red-50 p-3.5 rounded-xl border border-red-200 space-y-1.5">
-                                    <div className="font-black text-red-800 text-xs uppercase tracking-wide flex items-center gap-2">
-                                        <AlertTriangle className="w-4 h-4 text-red-600" />
-                                        <span>3. Keine eigenmächtige Herausgabe!</span>
-                                    </div>
-                                    <p className="text-xs text-red-950 font-medium leading-relaxed">
-                                        <strong>Keine Herausgabe an selbsternannte Erben!</strong> Selbst bei scheinbar eindeutigen Verwandtschaftsverhältnissen darf der Nachlass nicht ohne rechtliche Grundlage ausgehändigt werden.
-                                    </p>
-                                    <p className="text-xs text-red-900 leading-relaxed">
-                                        Wer tatsächlich erbberechtigt ist, stellt ausschließlich das zuständige <strong>Nachlassgericht</strong> fest.
-                                    </p>
-                                </div>
-
-                                {/* 4. Zuständigkeit & Übergabe */}
-                                <div className="bg-teal-50 p-3.5 rounded-xl border border-teal-200 space-y-1.5">
-                                    <div className="font-black text-teal-900 text-xs uppercase tracking-wide flex items-center gap-2">
-                                        <FileText className="w-4 h-4 text-teal-600" />
-                                        <span>4. Zuständigkeit &amp; Abgabe der Gegenstände</span>
-                                    </div>
-                                    <p className="text-xs text-teal-950 leading-relaxed">
-                                        Zuständig ist das für den <strong>Sterbeort zuständige Standesamt</strong>.
-                                    </p>
-                                    <p className="text-xs text-teal-900 leading-relaxed">
-                                        Sichergestellte Wertgegenstände oder persönliche Sachen können dort abgegeben werden – zwingend mit <strong>lückenloser Übergabedokumentation</strong> (Quittierung)!
-                                    </p>
-                                </div>
                             </div>
                         </div>
                     )}
@@ -13541,216 +13445,6 @@ const ESCOOTER_TUNING_MODELS = [
                         </div>
                     )}
 
-                    {/* 6. ARBEITS- & BETRIEBSUNFALL */}
-                    {unfallView === 'arbeitsunfall' && (
-                        <div className="space-y-4 animate-in fade-in">
-                            {/* Karte 1: Meldepflicht & Definition Arbeitsunfall */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <Briefcase className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Arbeits- &amp; Betriebsunfall – Grundlagen</h3>
-                                </div>
-
-                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl flex items-start gap-2.5">
-                                    <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
-                                    <p className="text-xs text-red-950 font-bold leading-relaxed">
-                                        Der Unternehmer hat bei schweren und tödlichen Betriebsunfällen <strong>unverzüglich die Berufsgenossenschaft (BG)</strong> zu verständigen.
-                                    </p>
-                                </div>
-
-                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
-                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide flex items-center gap-1.5">
-                                        <Info className="w-4 h-4 text-indigo-600 shrink-0" />
-                                        <span>Was ist ein Arbeitsunfall?</span>
-                                    </div>
-                                    <p className="text-xs text-slate-700 leading-relaxed">
-                                        Ein <strong>zeitlich begrenztes, von außen auf den Körper einwirkendes Ereignis</strong>, das zu einem Gesundheitsschaden oder zum Tod führt und das ein Versicherter bei einer <strong>versicherten Tätigkeit</strong> erleidet.
-                                    </p>
-                                    <div className="bg-amber-50 border border-amber-200 text-amber-950 px-2.5 py-2 rounded-lg text-xs font-bold flex items-center gap-2">
-                                        <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-                                        <span>Hinweis: <strong>Nicht versichert sind Schwarzarbeiter!</strong></span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Karte 2: Player & Ansprechpartner vor Ort */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3.5">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <Users className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Player &amp; Ansprechpartner vor Ort</h3>
-                                </div>
-
-                                {/* Player vor Ort */}
-                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
-                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide">Player vor Ort</div>
-                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
-                                        <li><strong>Gutachter</strong> – durch Staatsanwaltschaft verständigt (oft verfügt die <strong>DEKRA</strong> über entsprechende Gutachter)</li>
-                                        <li><strong>Berufsgenossenschaft (BG)</strong> selbst</li>
-                                        <li><strong>Gewerbeaufsichtsamt</strong></li>
-                                        <li>Eventuell <strong>Gewerbe und Umwelt</strong> vom jeweiligen Polizeipräsidium</li>
-                                    </ul>
-                                </div>
-
-                                {/* Ansprechpartner vor Ort */}
-                                <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl space-y-2">
-                                    <div className="font-black text-slate-800 text-xs uppercase tracking-wide">Ansprechpartner vor Ort</div>
-                                    <ul className="space-y-1.5 text-xs text-slate-700 list-disc list-inside leading-relaxed">
-                                        <li><strong>Zeugen</strong></li>
-                                        <li><strong>Kollegen</strong>, die am Arbeitsprozess beteiligt waren</li>
-                                        <li><strong>Geschädigte</strong></li>
-                                        <li>
-                                            <strong>Mittelbare Beteiligte:</strong> Leitender Geschäftsführer bzw. dessen Vertreter (wenn dieser noch nicht da ist: <strong>Fachkraft für Arbeitssicherheit</strong>)
-                                        </li>
-                                    </ul>
-                                    <div className="bg-indigo-50 border border-indigo-200 p-2.5 rounded-xl text-xs text-indigo-950 space-y-1">
-                                        <div className="font-black text-indigo-900 uppercase text-[10px]">Wichtige Fragen an Geschäftsführung / FaSi:</div>
-                                        <ul className="list-disc list-inside space-y-0.5 font-medium">
-                                            <li>Wie heißt die zuständige <strong>BG</strong> und wurde diese bereits verständigt?</li>
-                                            <li>Wie ist der <strong>betriebliche Arbeitsschutz</strong> in der Firma organisiert?</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Karte 3: Arbeitsschutz, BetrSichV (OWi & Straftat) */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <Gavel className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Recht &amp; Prüfpflichten (BetrSichV)</h3>
-                                </div>
-
-                                <div className="bg-blue-50 border border-blue-200 p-3 rounded-xl flex items-start gap-2.5 text-xs text-blue-950">
-                                    <BookOpen className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                                    <div className="leading-relaxed">
-                                        <strong className="text-blue-900 block mb-0.5">Literaturhinweis zum Arbeitsschutz:</strong>
-                                        Hinweise findet man in der Fachliteratur unter dem Titel <strong>„Haufe Arbeitsschutz“</strong> und dort rechts im <strong>Arbeitsschutzoffice</strong>.
-                                    </div>
-                                </div>
-
-                                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-1.5 text-xs text-amber-950">
-                                    <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
-                                        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-                                        <span>Jährliche Prüfung &amp; OWi (§§ 17, 22 BetrSichV)</span>
-                                    </div>
-                                    <p className="leading-relaxed">
-                                        Arbeitsmittel müssen <strong>jedes Jahr geprüft</strong> und die Prüfungen dokumentiert werden. Diese <strong>Dokumentation soll erhoben und sichergestellt</strong> werden (<strong>§ 17 Abs. 1 BetrSichV</strong>).
-                                    </p>
-                                    <p className="font-bold text-amber-900">
-                                        ➔ Erfolgte keine rechtzeitige Prüfung: Ordnungswidrigkeit nach <strong>§ 22 BetrSichV</strong>.
-                                    </p>
-                                </div>
-
-                                <div className="bg-red-50 border border-red-200 p-3 rounded-xl space-y-1 text-xs text-red-950">
-                                    <div className="font-black text-red-800 uppercase text-[11px] flex items-center gap-1.5">
-                                        <Gavel className="w-4 h-4 text-red-600 shrink-0" />
-                                        <span>Straftat (§ 23 BetrSichV)</span>
-                                    </div>
-                                    <p className="leading-relaxed font-medium">
-                                        Wer durch eine <strong>vorsätzliche Handlung nach § 22 Abs. 1 BetrSichV</strong> die Gesundheit oder das Leben der Beschäftigten gefährdet, begeht eine <strong>Straftat nach § 23 BetrSichV</strong>.
-                                    </p>
-                                </div>
-                            </div>
-
-                            {/* Karte 4: Checkliste vor Ort */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <CheckSquare className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Checkliste am Unfallort</h3>
-                                </div>
-
-                                <ol className="space-y-2 text-xs text-slate-700">
-                                    {[
-                                        'Ermittlung beteiligter Arbeitsmittel und Sicherstellung bzw. Anfertigen von Lichtbildern.',
-                                        'Ermittlung der Prüfungsergebnisse und Prüfungsintervalle der beteiligten Arbeitsmittel sowie Sicherung der Dokumente im aktuellen Zustand.',
-                                        'Bezug auf die Prüfungsergebnisse der letzten drei Jahre nehmen / Sicherung der Dokumente im aktuellen Zustand (Betriebsanweisungen, Aufkleber und Arbeitsanweisungen direkt am Gerät).',
-                                        'Einsicht in das Organigramm nehmen und dokumentieren, wer für was zuständig ist.',
-                                        'Einsicht in Dokumentationen zu Schulungen und Arbeitsschutz.',
-                                        'Prüfen, ob es Berichte über frühere Beinaheunfälle gibt.',
-                                        'Prüfen, ob Drogen, Rauschmittel oder Übermüdung eine Rolle spielen.',
-                                        'Prüfen, ob besondere psychologische Belastungen eine Rolle spielen.',
-                                        'Ermittlung der technischen Grundlagen der beteiligten Geräte.',
-                                        'Vollständigen Bericht verfassen.'
-                                    ].map((point, idx) => (
-                                        <li key={idx} className="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed">
-                                            <span className="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
-                                                {idx + 1}
-                                            </span>
-                                            <span>{point}</span>
-                                        </li>
-                                    ))}
-                                </ol>
-                            </div>
-
-                            {/* Karte 5: Was kommt in den Bericht? */}
-                            <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-                                <div className="flex items-center gap-2 text-red-700 pb-2 border-b border-slate-50">
-                                    <FileText className="w-5 h-5" />
-                                    <h3 className="font-black uppercase tracking-wide text-xs">Was kommt in den Bericht?</h3>
-                                </div>
-
-                                <div className="space-y-2.5 text-xs text-slate-700">
-                                    {/* Block 1: Unfallgeschehen */}
-                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <div className="font-black text-slate-800 uppercase text-[11px]">1. Unfallgeschehen &amp; Personen</div>
-                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
-                                            <li>Was ist wann und wo geschehen?</li>
-                                            <li>Welche Tätigkeit wurde zum Unfallzeitpunkt ausgeübt?</li>
-                                            <li>Genauer Unfallhergang</li>
-                                            <li>Beteiligte Personen &amp; Zeugen</li>
-                                        </ul>
-                                    </div>
-
-                                    {/* Block 2: Betrieb & Verantwortung */}
-                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <div className="font-black text-slate-800 uppercase text-[11px]">2. Arbeitgeber, Weisung &amp; Qualifikation</div>
-                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
-                                            <li>Wer war Arbeitgeber und wer war der verantwortliche Vorgesetzte?</li>
-                                            <li>Welche Tätigkeit war angeordnet?</li>
-                                            <li>Erfolgte eine Unterweisung?</li>
-                                            <li>War der Verunfallte für die Tätigkeit qualifiziert?</li>
-                                        </ul>
-                                    </div>
-
-                                    {/* Block 3: Maschine / Arbeitsmittel */}
-                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <div className="font-black text-slate-800 uppercase text-[11px]">3. Maschine &amp; Arbeitsmittel</div>
-                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
-                                            <li>Welche Maschine / welches Arbeitsmittel wurde benutzt (<strong>Hersteller, Typ, Baujahr</strong>)?</li>
-                                            <li>Lag eine bestimmungsgemäße Verwendung des Arbeitsmittels vor?</li>
-                                            <li>Welche Schutzeinrichtungen sind vorhanden?</li>
-                                            <li>Gibt es technische Mängel?</li>
-                                            <li>Wurden Prüfungen und Wartungen durchgeführt?</li>
-                                            <li>Wurde das Gerät manipuliert / verändert?</li>
-                                        </ul>
-                                    </div>
-
-                                    {/* Block 4: Gefährdungsbeurteilung */}
-                                    <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <div className="font-black text-slate-800 uppercase text-[11px]">4. Gefährdungsbeurteilung &amp; Schutzmaßnahmen</div>
-                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed">
-                                            <li>Existiert eine Gefährdungsbeurteilung?</li>
-                                            <li>Erfasst diese die konkrete Tätigkeit?</li>
-                                            <li>Welche Schutzmaßnahmen werden getätigt?</li>
-                                        </ul>
-                                    </div>
-
-                                    {/* Block 5: PSA */}
-                                    <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-1 text-amber-950">
-                                        <div className="font-black text-amber-900 uppercase text-[11px] flex items-center gap-1.5">
-                                            <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
-                                            <span>5. Persönliche Schutzausrüstung (PSA)</span>
-                                        </div>
-                                        <ul className="list-disc list-inside space-y-0.5 leading-relaxed font-medium">
-                                            <li>Gibt es eine persönliche Schutzausrüstung?</li>
-                                            <li>War sie <strong>vorhanden</strong>, wurde sie <strong>getragen</strong> und war sie <strong>geeignet</strong>?</li>
-                                            <li>Gibt es Mängel an der Schutzausrüstung?</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
                     {/* 7. DIGITALE FOTOGRAFIE (LUMIX FZ 1000 – KOMPAKT) */}
                     {unfallView === 'fotografie' && (
                         <div className="space-y-3 animate-in fade-in">
@@ -14006,7 +13700,7 @@ function InfoView({ onBack }) {
                     <h3 className="font-black uppercase tracking-wide text-slate-700 mb-5 text-center">Datenschutzerklärung</h3>
                     <div className="space-y-5 text-sm text-slate-600 text-justify">
                         <div>
-                            <p className="font-bold text-slate-800 mb-1">1. Datenerfassung & Lokale Verarbeitung</p>
+                            <p className="font-bold text-slate-800 mb-1">1. Datenerfassung &amp; Lokale Verarbeitung</p>
                             <p>Diese Applikation arbeitet primär vollständig lokal auf Ihrem Endgerät ("Client-Side"). Es werden von der Applikationslogik selbst keinerlei personenbezogene Daten (wie Berechnungen, Gewichte, Winkel etc.) an externe Server übertragen oder dort gespeichert.</p>
                         </div>
                         <div>
@@ -14014,12 +13708,20 @@ function InfoView({ onBack }) {
                             <p>Wir hosten unsere Website bei Vercel. Anbieter ist die Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA. Wenn Sie unsere Website besuchen, erfasst Vercel serverseitig standardmäßig Verbindungsdaten (z. B. Ihre IP-Adresse, Browsertyp, Datum und Uhrzeit des Abrufs) in sogenannten Server-Logfiles, um die fehlerfreie Auslieferung der Website und die IT-Sicherheit zu gewährleisten. Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Weitere Details finden Sie in der Datenschutzerklärung von Vercel.</p>
                         </div>
                         <div>
-                            <p className="font-bold text-slate-800 mb-1">3. Gerätesensoren (Winkelmessung)</p>
+                            <p className="font-bold text-slate-800 mb-1">3. Externe Bibliotheken / PDF-Export (CDN)</p>
+                            <p>Für die lokale Erstellung von PDF-Protokollen lädt diese Anwendung die JavaScript-Bibliothek <strong>jsPDF</strong> über externe Content Delivery Networks (CDN): vorrangig über <em>cdnjs.cloudflare.com</em> (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA) sowie im Ausfallfall über <em>cdn.jsdelivr.net</em> (ProspectOne, Królewska 65A/1, 30-081 Krakau, Polen). Beim Abruf dieser Bibliothek werden technisch bedingt Verbindungsdaten (insbesondere Ihre IP-Adresse sowie Browser-Informationen) an den jeweiligen CDN-Anbieter übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen und zuverlässigen Bereitstellung der PDF-Exportfunktion). Die eigentlichen Protokollinhalte werden ausschließlich lokal in Ihrem Browser verarbeitet und nicht an die CDN-Anbieter übertragen.</p>
+                        </div>
+                        <div>
+                            <p className="font-bold text-slate-800 mb-1">4. Gerätesensoren (Winkelmessung)</p>
                             <p>Für die Funktion der Winkelmessung wird, nach Ihrer ausdrücklichen Zustimmung, kurzzeitig auf die Lagesensoren (Gyroskop) Ihres Gerätes zugegriffen. Diese Daten werden ausschließlich live für die Anzeige in Ihrem Browser verarbeitet und zu keinem Zeitpunkt gespeichert, protokolliert oder an Server übertragen.</p>
                         </div>
                         <div>
-                            <p className="font-bold text-slate-800 mb-1">4. Cookies & Tracking</p>
-                            <p>Diese Anwendung verwendet keine eigenen Tracking-Cookies oder Analyse-Werkzeuge (z. B. Google Analytics), um das Nutzerverhalten auszuwerten oder Profile zu erstellen.</p>
+                            <p className="font-bold text-slate-800 mb-1">5. Cookies, lokale Speicherung (localStorage) &amp; Tracking</p>
+                            <p>Diese Anwendung verwendet keine eigenen Tracking-Cookies oder Analyse-Werkzeuge (z. B. Google Analytics), um das Nutzerverhalten auszuwerten oder Profile zu erstellen. Für die rein technisch erforderliche Speicherung Ihrer gewählten Darstellungs-Einstellung (Nachtmodus unter dem Schlüssel „demel_dark_mode“) wird der lokale Browserspeicher (localStorage) Ihres Endgeräts genutzt (§ 25 Abs. 2 Nr. 2 TDDDG). Diese Information verbleibt ausschließlich lokal auf Ihrem Gerät und wird nicht an Server übertragen.</p>
+                        </div>
+                        <div>
+                            <p className="font-bold text-slate-800 mb-1">6. Externe Links &amp; Freiwillige Spenden (PayPal)</p>
+                            <p>Auf der Spenden-Seite ist ein externer Link zu dem Zahlungsdienstleister PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg) eingebunden. Es handelt sich um einen reinen Link; beim bloßen Besuch unserer Webseite werden keinerlei Daten an PayPal übertragen. Erst wenn Sie den Spenden-Button aktiv anklicken, werden Sie auf die Website von PayPal weitergeleitet. Dabei werden Ihre IP-Adresse sowie die dort von Ihnen eingegebenen Zahlungs- und Kontaktdaten in eigener Verantwortung von PayPal auf Grundlage von Art. 6 Abs. 1 lit. a bzw. lit. b DSGVO verarbeitet. Weitere Informationen entnehmen Sie bitte der Datenschutzerklärung von PayPal.</p>
                         </div>
                     </div>
                  </div>
@@ -14033,9 +13735,10 @@ function InfoView({ onBack }) {
                          <p className="text-slate-600 text-sm leading-relaxed text-justify font-normal">Die Nutzung der Applikation erfolgt auf eigene Gefahr. Für Schäden oder Rechtsfolgen, die aus der Nutzung der hier bereitgestellten Daten entstehen, wird keine Haftung übernommen.</p>
                     </div>
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-                        <div className="flex items-center gap-2 mb-3 text-slate-700 pb-2 border-b border-slate-50"><Copyright className="w-5 h-5 text-indigo-500" /><h3 className="font-black uppercase tracking-wide text-xs">Geistiges Eigentum</h3></div>
-                         <p className="text-slate-600 text-sm leading-relaxed text-justify font-normal">Alle Inhalte, das Design, der Quellcode sowie die in dieser Applikation enthaltenen Grafiken und Berechnungslogiken sind urheberrechtlich geschützt.</p>
-                         <p className="text-slate-600 text-sm leading-relaxed text-justify mt-2 font-normal">Eine Vervielfältigung, Bearbeitung, Verbreitung oder jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des Erstellers. Downloads und Kopien sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+                        <div className="flex items-center gap-2 mb-3 text-slate-700 pb-2 border-b border-slate-50"><Copyright className="w-5 h-5 text-indigo-500" /><h3 className="font-black uppercase tracking-wide text-xs">Geistiges Eigentum &amp; Urheberrecht</h3></div>
+                         <p className="text-slate-600 text-sm leading-relaxed text-justify font-normal">Die eigens erstellten redaktionellen Texte, die inhaltliche Zusammenstellung, Struktur sowie die gestalterische Aufbereitung dieser Applikation unterliegen – soweit sie die gesetzlichen Schutzvoraussetzungen erfüllen – dem deutschen Urheberrecht.</p>
+                         <p className="text-slate-600 text-sm leading-relaxed text-justify mt-2 font-normal">Amtliche Werke (wie Gesetzestexte, Verordnungen und der bundeseinheitliche Tatbestandskatalog gemäß § 5 UrhG) sowie allgemein bekannte physikalische Formeln sind hiervon ausdrücklich ausgenommen. Zudem wurden Teile des technischen Quellcodes mithilfe von KI-Werkzeugen erstellt. Rechte Dritter an genannten Normen oder Regelwerken bleiben unberührt.</p>
+                         <p className="text-slate-600 text-sm leading-relaxed text-justify mt-2 font-normal">Eine kommerzielle Verwertung oder vollständige Übernahme der Zusammenstellung bedarf der vorherigen Zustimmung des Erstellers. Die Nutzung für den privaten, nicht kommerziellen Gebrauch ist gestattet.</p>
                     </div>
                 </div>
             )}
