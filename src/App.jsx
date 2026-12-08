@@ -9019,7 +9019,7 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
-      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen' },
+      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu nachlasssicherung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge arbeitsunfall betriebsunfall berufsgenossenschaft bg gewerbeaufsichtsamt betrsichv arbeitsschutz haufe dekra psa gefährdungsbeurteilung schwarzarbeiter beinaheunfall organigramm fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
       { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
@@ -13776,7 +13776,7 @@ const ESCOOTER_TUNING_MODELS = [
                                     </div>
                                     <div className="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono font-bold">
                                         <div className="bg-emerald-600 text-white py-1 px-1.5 rounded-lg">ISO 100<span className="block font-sans text-[8px] font-normal">beste Qualität</span></div>
-                                        <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 py-1 px-1.5 rounded-lg">80 – 1600<span className="block font-sans text-[8px] font-normal">nutzbar</span></div>
+                                        <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 py-1 px-1.5 rounded-lg">125 – 1600<span className="block font-sans text-[8px] font-normal">nutzbar</span></div>
                                         <div className="bg-red-50 text-red-700 border border-red-200 py-1 px-1.5 rounded-lg">ab 1600<span className="block font-sans text-[8px] font-normal">starkes Rauschen</span></div>
                                     </div>
                                     <div className="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg text-[11px] text-red-900 flex items-start gap-2">
@@ -13818,6 +13818,125 @@ const ESCOOTER_TUNING_MODELS = [
                                         </div>
                                     </div>
                                 </div>
+
+                                {/* 4. Brennweite */}
+                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                    <div className="font-black text-purple-700 text-xs uppercase flex items-center gap-1.5">
+                                        <Search className="w-4 h-4 shrink-0" /> 4. Brennweite (StA &amp; Gutachter)
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                        <div className="bg-purple-50 border border-purple-200 p-2.5 rounded-lg text-purple-950">
+                                            <strong className="text-purple-900 block">StA: immer 50 mm</strong>
+                                            <span className="leading-snug block mt-0.5">Bilder für die <strong>Staatsanwaltschaft</strong> stets mit <strong>50 mm Brennweite</strong>.</span>
+                                        </div>
+                                        <div className="bg-white border border-slate-200 p-2.5 rounded-lg text-slate-700">
+                                            <strong className="text-slate-900 block">Gutachter: mind. 100 mm</strong>
+                                            <span className="leading-snug block mt-0.5">Für den <strong>Gutachter</strong> mind. <strong>100 mm</strong> – <strong>besser noch größer</strong>!</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 2: Aufnahmemodi (M / A / S) */}
+                            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2.5">
+                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-100">
+                                    <Gauge className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Aufnahmemodi (Wahlrad M / A / S)</h3>
+                                </div>
+
+                                <div className="space-y-2 text-xs">
+                                    <div className="flex items-start gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                        <span className="w-8 h-8 rounded-lg bg-slate-800 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                            M
+                                        </span>
+                                        <div className="leading-snug">
+                                            <strong className="text-slate-800 block">Manuell</strong>
+                                            <span className="text-slate-600">Alles (Blende, Belichtungszeit &amp; ISO) kann komplett manuell eingestellt werden.</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-start gap-3 bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200">
+                                        <span className="w-8 h-8 rounded-lg bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                            A
+                                        </span>
+                                        <div className="leading-snug">
+                                            <strong className="text-indigo-950 block">Zeitautomatik</strong>
+                                            <span className="text-indigo-900">Man wählt die <strong>Blende</strong> aus – die <strong>Belichtungszeit</strong> wird automatisch angepasst.</span>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-start gap-3 bg-blue-50/70 p-2.5 rounded-xl border border-blue-200">
+                                        <span className="w-8 h-8 rounded-lg bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                            S
+                                        </span>
+                                        <div className="leading-snug">
+                                            <strong className="text-blue-950 block">Blendenautomatik</strong>
+                                            <span className="text-blue-900">Man wählt die <strong>Belichtungszeit</strong> aus – die <strong>Blende</strong> wird automatisch angepasst.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 3: Einstellungen für die Nacht */}
+                            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center justify-between gap-2 text-indigo-700 pb-2 border-b border-slate-100">
+                                    <div className="flex items-center gap-2">
+                                        <Moon className="w-5 h-5 shrink-0" />
+                                        <h3 className="font-black uppercase tracking-wide text-xs">Einstellungen für die Nacht</h3>
+                                    </div>
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-white">
+                                        Langzeitbelichtung
+                                    </span>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-2 text-xs">
+                                    <div className="bg-slate-50 border border-slate-200 p-2.5 rounded-xl">
+                                        <span className="text-[10px] font-black uppercase text-slate-400 block">Standfestigkeit</span>
+                                        <strong className="text-slate-800 text-sm block mt-0.5">Stativ</strong>
+                                    </div>
+                                    <div className="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
+                                        <span className="text-[10px] font-black uppercase text-emerald-700 block">Empfindlichkeit</span>
+                                        <strong className="text-emerald-900 text-sm block mt-0.5">ISO 100</strong>
+                                    </div>
+                                    <div className="bg-indigo-50 border border-indigo-200 p-2.5 rounded-xl">
+                                        <span className="text-[10px] font-black uppercase text-indigo-700 block">Blende</span>
+                                        <strong className="text-indigo-950 text-sm block mt-0.5">Blende 8</strong>
+                                        <span className="text-[10px] text-indigo-800 block leading-tight">hohe Schärfentiefe</span>
+                                    </div>
+                                    <div className="bg-blue-50 border border-blue-200 p-2.5 rounded-xl">
+                                        <span className="text-[10px] font-black uppercase text-blue-700 block">Belichtungszeit</span>
+                                        <strong className="text-blue-950 text-sm block mt-0.5">15 / 30 / 60 Sek.</strong>
+                                        <span className="text-[10px] text-blue-800 block leading-tight">lange Belichtungszeit</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Karte 4: Sinnvolle Kameraeinstellungen (Grundsetup FZ 1000) */}
+                            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+                                <div className="flex items-center gap-2 text-indigo-700 pb-2 border-b border-slate-100">
+                                    <Settings className="w-5 h-5 shrink-0" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">Sinnvolle Kameraeinstellungen</h3>
+                                </div>
+
+                                <ul className="space-y-2 text-xs text-slate-700">
+                                    {[
+                                        { title: 'Selbstauslöser auf 2 Sekunden', detail: 'Verhindert Verwackeln beim Drücken des Auslösers (besonders auf dem Stativ).' },
+                                        { title: 'Max. ISO 1600 einstellen', detail: 'Begrenzt die ISO-Automatik gegen starkes Bildrauschen.' },
+                                        { title: 'Gitterlinien einschalten', detail: 'Hilft beim geraden Ausrichten der Kamera (Horizont / Fluchtlinien).' },
+                                        { title: 'Auslöseton ausschalten', detail: 'Lautloses Arbeiten an der Unfallstelle.' },
+                                        { title: 'Langzeitrauschen ausschalten', detail: 'Keine lange Wartezeit (Schwarzbild-Abzug) nach Nachtaufnahmen.' },
+                                        { title: 'Direktfokusbereich aktivieren', detail: 'Ermöglicht das direkte Auswählen und freie Verschieben des Fokusfelds.' },
+                                        { title: 'Fokus in die Mitte des Bildes setzen', detail: 'Schnelleinstellung über Taste Fn3 und dann ganz nach rechts.' }
+                                    ].map((setting, idx) => (
+                                        <li key={idx} className="flex items-start gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-snug">
+                                            <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                            <div>
+                                                <strong className="text-slate-800 block">{setting.title}</strong>
+                                                <span className="text-[11px] text-slate-500">{setting.detail}</span>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         </div>
                     )}
