@@ -1648,6 +1648,16 @@ const SozialIcon = ({ className }) => (
   </svg>
 );
 
+// 1000-Punkte-Regel (ADR 1.1.3.6): Gefahrgut-Warntafel mit 1000-Markierung
+const Adr1000Icon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect x="2.2" y="4.5" width="19.6" height="15" rx="2.2" fill="currentColor" fillOpacity="0.16" />
+    <line x1="2.2" y1="11.2" x2="21.8" y2="11.2" strokeWidth="1.5" />
+    <text x="12" y="9.5" textAnchor="middle" fontSize="5.2" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">ADR</text>
+    <text x="12" y="17.3" textAnchor="middle" fontSize="6.4" fontWeight="900" fontFamily="monospace" fill="currentColor" stroke="none">1000</text>
+  </svg>
+);
+
 // --- FAHRZEUGAUFBAU GRAFIKEN (NIEDERZURREN) ---
 const VanBoxSvg = ({ className = "w-28 h-12" }) => (
   <svg viewBox="0 0 190 78" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -9771,13 +9781,749 @@ const ESCOOTER_TUNING_MODELS = [
     }
   };
 
+  // ============================================================================
+  // FAHREN UNTER ALKOHOL/DROGEN – ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN
+  // ============================================================================
+  const ALK_DRO_CATEGORIES = [
+    { id: 'ph1', label: '§ 24a StVG', subtitle: '0,5 ‰, 3,5 ng/ml THC & Anlagensubstanzen', badge: 'Grenzwerte', accent: 'bg-rose-50 border-rose-100', badgeColor: 'bg-rose-100 text-rose-700' },
+    { id: 'ph2', label: '§ 24c StVG', subtitle: 'Probezeit & unter 21 J. (Alkohol / THC)', badge: 'Fahranfänger', accent: 'bg-amber-50 border-amber-100', badgeColor: 'bg-amber-100 text-amber-800' },
+    { id: 'ph3', label: 'Medikamentenprivileg', subtitle: 'Ärztliche Verordnung, Beikonsum & StGB', badge: 'Ausnahme', accent: 'bg-teal-50 border-teal-100', badgeColor: 'bg-teal-100 text-teal-700' },
+    { id: 'bokraft', label: 'BOKraft', subtitle: '0,0-Verbot für Bus, Taxi & Mietwagen', badge: '§ 8 BOKraft', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
+    { id: 'gefahrgut', label: 'Gefahrgut', subtitle: 'Kennzeichnungspflichtige Transporte (Alk./THC)', badge: '§ 28 Nr. 13 GGVSEB', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' }
+  ];
+
+  const AlkDroCategorySvg = ({ id, className = 'w-full h-16' }) => {
+    switch (id) {
+      case 'ph1':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Alkohol-Grenzwert Karte links */}
+            <rect x="10" y="12" width="56" height="48" rx="7" fill="#ffffff" stroke="#e11d48" strokeWidth="2" />
+            <rect x="10" y="12" width="56" height="14" rx="6" fill="#ffe4e6" />
+            <text x="38" y="22" textAnchor="middle" fontSize="7" fontWeight="900" fill="#9f1239">ALKOHOL</text>
+            <text x="38" y="39" textAnchor="middle" fontSize="11.5" fontWeight="900" fill="#be123c">0,5 ‰</text>
+            <text x="38" y="51" textAnchor="middle" fontSize="7.2" fontWeight="800" fill="#64748b">0,25 mg/l</text>
+            {/* THC / Drogen Karte rechts */}
+            <rect x="74" y="12" width="56" height="48" rx="7" fill="#ffffff" stroke="#059669" strokeWidth="2" />
+            <rect x="74" y="12" width="56" height="14" rx="6" fill="#d1fae5" />
+            <text x="102" y="22" textAnchor="middle" fontSize="7" fontWeight="900" fill="#065f46">THC / BTM</text>
+            <text x="102" y="39" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#047857">3,5 ng</text>
+            <text x="102" y="51" textAnchor="middle" fontSize="7.2" fontWeight="800" fill="#64748b">Anlage § 24a</text>
+          </svg>
+        );
+      case 'ph2':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Fahranfänger-Plakette links */}
+            <circle cx="38" cy="36" r="23" fill="#fef3c7" stroke="#d97706" strokeWidth="2.4" />
+            <text x="38" y="33" textAnchor="middle" fontSize="11" fontWeight="900" fill="#92400e">U 21</text>
+            <text x="38" y="45" textAnchor="middle" fontSize="6.8" fontWeight="800" fill="#b45309">PROBEZEIT</text>
+            {/* 0,0 Verbot rechts */}
+            <rect x="70" y="13" width="60" height="46" rx="7" fill="#ffffff" stroke="#dc2626" strokeWidth="2" />
+            <rect x="70" y="13" width="60" height="14" rx="6" fill="#fee2e2" />
+            <text x="100" y="23" textAnchor="middle" fontSize="7" fontWeight="900" fill="#991b1b">§ 24c STVG</text>
+            <text x="100" y="38.5" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#dc2626">0,0 ‰</text>
+            <text x="100" y="50.5" textAnchor="middle" fontSize="7" fontWeight="800" fill="#64748b">Alk. &amp; THC</text>
+          </svg>
+        );
+      case 'ph3':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Ärztliches Rezept links */}
+            <rect x="20" y="10" width="46" height="52" rx="6" fill="#ffffff" stroke="#0d9488" strokeWidth="2" />
+            {/* Medizinisches Kreuz */}
+            <rect x="39.5" y="17" width="7" height="18" rx="1.5" fill="#0d9488" />
+            <rect x="34" y="22.5" width="18" height="7" rx="1.5" fill="#0d9488" />
+            <line x1="29" y1="43" x2="57" y2="43" stroke="#99f6e4" strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="29" y1="50" x2="51" y2="50" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" />
+            {/* Arznei-Kapsel & Tablette rechts */}
+            <g transform="rotate(-32 98 28)">
+              <rect x="79" y="21" width="38" height="14" rx="7" fill="#ccfbf1" stroke="#0f766e" strokeWidth="2" />
+              <path d="M98 21 H110 A7 7 0 0 1 110 35 H98 Z" fill="#0d9488" />
+            </g>
+            <circle cx="106" cy="50" r="9.5" fill="#ffffff" stroke="#0d9488" strokeWidth="2" />
+            <line x1="99.5" y1="46.5" x2="112.5" y2="53.5" stroke="#0d9488" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        );
+      case 'bokraft':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Bodenschatten */}
+            <ellipse cx="49" cy="59.5" rx="41" ry="2.2" fill="#1d4ed8" fillOpacity="0.14" />
+            {/* Dach-Klimaanlage */}
+            <rect x="27" y="13.5" width="24" height="4" rx="2" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.4" />
+            {/* Moderner Linien-/Reisebus mit schräger Front */}
+            <path
+              d="M9 49.5 V21.5 C9 19 11 17.5 13.5 17.5 H78.5 C82 17.5 84.5 19.3 85.8 22.8 L89 34 C89.7 36.5 90 38.5 90 41 V49.5 C90 51 88.8 52 87.3 52 H79.5 C79.5 44.8 67.5 44.8 67.5 52 H32 C32 44.8 20 44.8 20 52 H11.5 C10 52 9 51 9 49.5 Z"
+              fill="#ffffff"
+              stroke="#1d4ed8"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            {/* Zielanzeige oben */}
+            <rect x="74" y="19.5" width="9" height="2.6" rx="0.8" fill="#1e3a8a" />
+            {/* Seitenfenster */}
+            <rect x="13.5" y="23" width="16.5" height="13.5" rx="2" fill="#bfdbfe" stroke="#1d4ed8" strokeWidth="1.2" />
+            <rect x="33" y="23" width="16.5" height="13.5" rx="2" fill="#bfdbfe" stroke="#1d4ed8" strokeWidth="1.2" />
+            {/* Doppeltür */}
+            <rect x="52.5" y="23" width="13.5" height="25.5" rx="1.6" fill="#dbeafe" stroke="#1d4ed8" strokeWidth="1.2" />
+            <line x1="59.25" y1="23" x2="59.25" y2="48.5" stroke="#1d4ed8" strokeWidth="1.1" />
+            {/* Große abgeschrägte Frontscheibe */}
+            <path d="M69 23 H82.2 L85.8 36.5 H69 Z" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.2" strokeLinejoin="round" />
+            {/* Zierstreifen */}
+            <line x1="10" y1="41" x2="51.5" y2="41" stroke="#3b82f6" strokeWidth="2.2" />
+            <line x1="67" y1="41" x2="89" y2="41" stroke="#3b82f6" strokeWidth="2.2" />
+            {/* Außenspiegel, Scheinwerfer & Rücklicht */}
+            <path d="M86 24.5 H90.5 V30.5" stroke="#1e293b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="86.2" y="43.5" width="3.6" height="4.2" rx="1" fill="#f59e0b" />
+            <rect x="9" y="43.5" width="2.8" height="4.8" rx="0.6" fill="#ef4444" />
+            {/* Räder */}
+            <circle cx="26" cy="52" r="6" fill="#1e293b" />
+            <circle cx="26" cy="52" r="2.6" fill="#cbd5e1" />
+            <circle cx="26" cy="52" r="1" fill="#475569" />
+            <circle cx="73.5" cy="52" r="6" fill="#1e293b" />
+            <circle cx="73.5" cy="52" r="2.6" fill="#cbd5e1" />
+            <circle cx="73.5" cy="52" r="1" fill="#475569" />
+            {/* 0,0 Verbot Badge rechts */}
+            <circle cx="115" cy="36" r="17.5" fill="#fee2e2" stroke="#dc2626" strokeWidth="2.4" />
+            <text x="115" y="34" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b91c1c">0,0</text>
+            <text x="115" y="44" textAnchor="middle" fontSize="6.4" fontWeight="800" fill="#991b1b">DIENST</text>
+          </svg>
+        );
+      case 'gefahrgut':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Orangefarbene ADR-Warntafel links */}
+            <rect x="12" y="14" width="54" height="44" rx="4" fill="#fb923c" stroke="#0f172a" strokeWidth="2.4" />
+            <line x1="12" y1="36" x2="66" y2="36" stroke="#0f172a" strokeWidth="2.2" />
+            <text x="39" y="29" textAnchor="middle" fontSize="11.5" fontWeight="900" fontFamily="monospace" fill="#0f172a">33</text>
+            <text x="39" y="51" textAnchor="middle" fontSize="11.5" fontWeight="900" fontFamily="monospace" fill="#0f172a">1203</text>
+            {/* Grenzwerte-Karte rechts */}
+            <rect x="74" y="14" width="56" height="44" rx="6" fill="#ffffff" stroke="#ea580c" strokeWidth="2" />
+            <rect x="74" y="14" width="56" height="13" rx="5" fill="#ffedd5" />
+            <text x="102" y="23" textAnchor="middle" fontSize="6.8" fontWeight="900" fill="#9a3412">GGVSEB</text>
+            <text x="102" y="38" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#c2410c">≤ 0,49 ‰</text>
+            <text x="102" y="50" textAnchor="middle" fontSize="8.2" fontWeight="900" fill="#c2410c">≤ 3,49 ng</text>
+          </svg>
+        );
+      default:
+        return null;
+    }
+  };
+
+  // ============================================================================
+  // 1000-PUNKTE-REGEL (ADR 1.1.3.6) – RECHNER & PROTOKOLL
+  // ============================================================================
+  const ADR_TRANSPORT_CATEGORIES = [
+    {
+      id: '0',
+      label: 'BK 0',
+      title: 'Beförderungskategorie 0',
+      maxQty: '0',
+      factor: null,
+      factorLabel: 'Keine Freistellung',
+      shortHint: 'Max. 0 (sofort kennzeichnungspflichtig)',
+      activeClass: 'bg-red-600 text-white border-red-600 shadow-sm',
+      badgeClass: 'bg-red-100 text-red-700 border-red-200'
+    },
+    {
+      id: '1',
+      label: 'BK 1',
+      title: 'Beförderungskategorie 1',
+      maxQty: '20',
+      factor: 50,
+      factorLabel: 'Faktor 50',
+      shortHint: 'Max. 20 kg/l (Menge × 50)',
+      activeClass: 'bg-orange-600 text-white border-orange-600 shadow-sm',
+      badgeClass: 'bg-orange-100 text-orange-800 border-orange-200'
+    },
+    {
+      id: '2',
+      label: 'BK 2',
+      title: 'Beförderungskategorie 2',
+      maxQty: '333',
+      factor: 3,
+      factorLabel: 'Faktor 3',
+      shortHint: 'Max. 333 kg/l (Menge × 3)',
+      activeClass: 'bg-amber-600 text-white border-amber-600 shadow-sm',
+      badgeClass: 'bg-amber-100 text-amber-800 border-amber-200'
+    },
+    {
+      id: '3',
+      label: 'BK 3',
+      title: 'Beförderungskategorie 3',
+      maxQty: '1.000',
+      factor: 1,
+      factorLabel: 'Faktor 1',
+      shortHint: 'Max. 1.000 kg/l (Menge × 1)',
+      activeClass: 'bg-blue-600 text-white border-blue-600 shadow-sm',
+      badgeClass: 'bg-blue-100 text-blue-700 border-blue-200'
+    },
+    {
+      id: '4',
+      label: 'BK 4',
+      title: 'Beförderungskategorie 4',
+      maxQty: 'unbegrenzt',
+      factor: 0,
+      factorLabel: 'Faktor 0',
+      shortHint: 'Unbegrenzt (0 Punkte)',
+      activeClass: 'bg-emerald-600 text-white border-emerald-600 shadow-sm',
+      badgeClass: 'bg-emerald-100 text-emerald-700 border-emerald-200'
+    }
+  ];
+
+  const createEmptyAdrSubstance = () => ({
+    id: Date.now() + Math.random(),
+    unNumber: '',
+    category: '',
+    quantity: ''
+  });
+
+  const formatAdrNumber = (num) => {
+    if (!Number.isFinite(num)) return '0';
+    const rounded = Math.round(num * 100) / 100;
+    return rounded.toLocaleString('de-DE', {
+      minimumFractionDigits: Number.isInteger(rounded) ? 0 : 1,
+      maximumFractionDigits: 2
+    });
+  };
+
+  function Adr1000PointsSection() {
+    const dateTime = useDateTime();
+    const [substances, setSubstances] = useState([createEmptyAdrSubstance()]);
+    const [showRefTable, setShowRefTable] = useState(false);
+
+    const addSubstance = () => {
+      setSubstances((prev) => [...prev, createEmptyAdrSubstance()]);
+    };
+
+    const updateSubstance = (id, field, value) => {
+      setSubstances((prev) =>
+        prev.map((item) => {
+          if (item.id !== id) return item;
+          if (field === 'unNumber') {
+            return { ...item, unNumber: value.replace(/[^0-9]/g, '').slice(0, 4) };
+          }
+          return { ...item, [field]: value };
+        })
+      );
+    };
+
+    const removeSubstance = (id) => {
+      setSubstances((prev) => {
+        if (prev.length <= 1) return [createEmptyAdrSubstance()];
+        return prev.filter((item) => item.id !== id);
+      });
+    };
+
+    const resetAll = () => {
+      setSubstances([createEmptyAdrSubstance()]);
+    };
+
+    // Berechnung pro Stoff und Gesamtsumme nach ADR 1.1.3.6.3 / 1.1.3.6.4
+    const evaluated = React.useMemo(() => {
+      let totalPoints = 0;
+      let hasCat0WithQty = false;
+      let hasCat0Selected = false;
+      let hasAnyCalculated = false;
+
+      const byCategory = {
+        '0': { qty: 0, points: 0, count: 0 },
+        '1': { qty: 0, points: 0, count: 0 },
+        '2': { qty: 0, points: 0, count: 0 },
+        '3': { qty: 0, points: 0, count: 0 },
+        '4': { qty: 0, points: 0, count: 0 }
+      };
+
+      const rows = substances.map((s, idx) => {
+        const catObj = ADR_TRANSPORT_CATEGORIES.find((c) => c.id === s.category) || null;
+        const parsedQty = parseFloat(String(s.quantity || '').replace(',', '.'));
+        const validQty = !isNaN(parsedQty) && parsedQty > 0 ? parsedQty : 0;
+
+        let points = 0;
+        let isCat0Block = false;
+
+        if (catObj) {
+          if (catObj.id === '0') {
+            hasCat0Selected = true;
+            if (validQty > 0) {
+              hasCat0WithQty = true;
+              isCat0Block = true;
+              hasAnyCalculated = true;
+            }
+          } else {
+            points = validQty * catObj.factor;
+            if (validQty > 0) {
+              hasAnyCalculated = true;
+            }
+          }
+
+          if (validQty > 0) {
+            byCategory[catObj.id].qty += validQty;
+            byCategory[catObj.id].points += points;
+            byCategory[catObj.id].count += 1;
+          }
+        }
+
+        totalPoints += points;
+
+        return {
+          ...s,
+          index: idx + 1,
+          catObj,
+          validQty,
+          points,
+          isCat0Block
+        };
+      });
+
+      const isExceeded = hasCat0WithQty || totalPoints > 1000;
+      const remainingPoints = Math.max(0, 1000 - totalPoints);
+      const exceededBy = Math.max(0, totalPoints - 1000);
+      const progressPct = hasCat0WithQty ? 100 : Math.min(100, (totalPoints / 1000) * 100);
+
+      return {
+        rows,
+        byCategory,
+        totalPoints,
+        hasCat0WithQty,
+        hasCat0Selected,
+        hasAnyCalculated,
+        isExceeded,
+        remainingPoints,
+        exceededBy,
+        progressPct
+      };
+    }, [substances]);
+
+    return (
+      <div className="space-y-3 animate-in fade-in">
+        {/* VERSTECKTER PDF-PROTOKOLL-CONTAINER */}
+        <div className="print-only print-container">
+          <h1 className="print-title">Gefahrgut-Protokoll (1000-Punkte-Regel / ADR 1.1.3.6)</h1>
+          <div className="print-meta">Erstellt am: {dateTime}</div>
+
+          <h2 className="print-section">1. Erfasste Gefahrgüter &amp; Punkteberechnung</h2>
+          <table className="print-table">
+            <thead>
+              <tr>
+                <th>Pos.</th>
+                <th>UN-Nr.</th>
+                <th>Beförderungskat.</th>
+                <th>Menge (kg / l)</th>
+                <th>Faktor</th>
+                <th>Punkte</th>
+              </tr>
+            </thead>
+            <tbody>
+              {evaluated.rows.map((row) => (
+                <tr key={row.id}>
+                  <td>{row.index}</td>
+                  <td><strong>{row.unNumber ? `UN ${row.unNumber}` : 'Nicht angegeben'}</strong></td>
+                  <td>{row.catObj ? row.catObj.title : 'Nicht gewählt'}</td>
+                  <td>{row.validQty > 0 ? `${formatAdrNumber(row.validQty)}` : '0'}</td>
+                  <td>
+                    {!row.catObj
+                      ? '-'
+                      : row.catObj.id === '0'
+                      ? 'Keine Freistellung'
+                      : `x ${row.catObj.factor}`}
+                  </td>
+                  <td className={row.isCat0Block ? 'print-warning' : ''}>
+                    <strong>
+                      {!row.catObj
+                        ? '-'
+                        : row.catObj.id === '0'
+                        ? (row.validQty > 0 ? 'Unzulässig (BK 0)' : '0 (BK 0)')
+                        : formatAdrNumber(row.points)}
+                    </strong>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h2 className="print-section">2. Summen je Beförderungskategorie (Beförderungspapier)</h2>
+          <table className="print-table">
+            <thead>
+              <tr>
+                <th>Beförderungskategorie</th>
+                <th>Höchstzul. Menge</th>
+                <th>Gesamtmenge (kg / l)</th>
+                <th>Faktor</th>
+                <th>Teilpunkte</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ADR_TRANSPORT_CATEGORIES.filter((c) => evaluated.byCategory[c.id].count > 0).map((cat) => {
+                const agg = evaluated.byCategory[cat.id];
+                return (
+                  <tr key={cat.id}>
+                    <td><strong>{cat.title}</strong></td>
+                    <td>{cat.maxQty}</td>
+                    <td>{formatAdrNumber(agg.qty)}</td>
+                    <td>{cat.id === '0' ? 'Keine Freistellung' : `x ${cat.factor}`}</td>
+                    <td className={cat.id === '0' ? 'print-warning' : ''}>
+                      <strong>{cat.id === '0' ? 'Keine Freistellung' : formatAdrNumber(agg.points)}</strong>
+                    </td>
+                  </tr>
+                );
+              })}
+              {ADR_TRANSPORT_CATEGORIES.every((c) => evaluated.byCategory[c.id].count === 0) && (
+                <tr>
+                  <td colSpan="5">Keine Mengen erfasst.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+
+          <div className="print-result-box">
+            <div className="print-result-header">Gesamtergebnis (ADR 1.1.3.6)</div>
+            <div>
+              <strong>Gesamtpunktzahl:</strong>{' '}
+              {evaluated.hasCat0WithQty ? (
+                <span className="print-warning">
+                  {formatAdrNumber(evaluated.totalPoints)} Punkte + Stoff der Beförderungskategorie 0
+                </span>
+              ) : (
+                <strong>{formatAdrNumber(evaluated.totalPoints)} / 1.000 Punkte</strong>
+              )}
+            </div>
+            <div>
+              <strong>Bewertung:</strong>{' '}
+              {evaluated.isExceeded ? (
+                <span className="print-warning">
+                  FREISTELLUNG ÜBERSCHRITTEN – Kennzeichnungspflichtiger Gefahrguttransport!
+                  {evaluated.hasCat0WithQty
+                    ? ' (Stoff der Beförderungskategorie 0 enthalten – max. zulässige Menge = 0)'
+                    : ` (Überschreitung um ${formatAdrNumber(evaluated.exceededBy)} Punkte)`}
+                </span>
+              ) : (
+                <span style={{ color: '#16a34a' }}>
+                  <strong>
+                    Freistellung nach ADR 1.1.3.6 zulässig (noch {formatAdrNumber(evaluated.remainingPoints)} Punkte frei).
+                  </strong>
+                </span>
+              )}
+            </div>
+          </div>
+
+          <h2 className="print-section">3. Übersicht Beförderungskategorien (ADR 1.1.3.6.3)</h2>
+          <table className="print-table">
+            <thead>
+              <tr>
+                <th>Kategorie</th>
+                <th>Höchstzulässige Menge</th>
+                <th>Multiplikationsfaktor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ADR_TRANSPORT_CATEGORIES.map((cat) => (
+                <tr key={`ref-${cat.id}`}>
+                  <td><strong>{cat.title}</strong></td>
+                  <td>{cat.maxQty === 'unbegrenzt' ? 'Unbegrenzt' : `${cat.maxQty} kg / l`}</td>
+                  <td>{cat.id === '0' ? 'Keine Freistellung möglich' : `Faktor ${cat.factor}`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* KOPFKARTE */}
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div className="flex items-center gap-2 text-orange-600">
+              <Adr1000Icon className="w-5 h-5 shrink-0" />
+              <h3 className="font-black uppercase tracking-wide text-xs">1000-Punkte-Regel (ADR 1.1.3.6)</h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowRefTable(!showRefTable)}
+              className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 flex items-center gap-1 transition-colors shrink-0"
+            >
+              <Info className="w-3.5 h-3.5" />
+              <span>{showRefTable ? 'Tabelle zu' : 'BK-Tabelle'}</span>
+            </button>
+          </div>
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Gib die <strong>UN-Nummer</strong> ein, wähle die <strong>Beförderungskategorie (0–4)</strong> sowie die <strong>Menge (kg/l)</strong>. Bei mehreren Gefahrgütern werden alle Punkte automatisch addiert.
+          </p>
+
+          {showRefTable && (
+            <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden animate-in fade-in slide-in-from-top-1">
+              <table className="w-full text-[11px] text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-800 text-white text-[10px] uppercase">
+                    <th className="p-2">Kat.</th>
+                    <th className="p-2 text-center">Max. Menge</th>
+                    <th className="p-2 text-right">Faktor</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 bg-white">
+                  {ADR_TRANSPORT_CATEGORIES.map((cat) => (
+                    <tr key={cat.id}>
+                      <td className="p-2 font-black text-slate-800">{cat.label}</td>
+                      <td className="p-2 text-center font-semibold text-slate-700">
+                        {cat.maxQty === 'unbegrenzt' ? 'Unbegrenzt' : `${cat.maxQty} kg/l`}
+                      </td>
+                      <td className="p-2 text-right font-bold text-orange-700">
+                        {cat.id === '0' ? 'Keine Freist.' : `× ${cat.factor}`}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        {/* STOFF-KARTEN */}
+        <div className="space-y-2.5">
+          {evaluated.rows.map((row) => (
+            <div
+              key={row.id}
+              className={`bg-white p-3.5 rounded-2xl shadow-sm border-2 transition-all space-y-3 ${
+                row.isCat0Block
+                  ? 'border-red-300'
+                  : row.catObj && row.validQty > 0
+                  ? 'border-orange-200'
+                  : 'border-slate-200'
+              }`}
+            >
+              {/* Karten-Header */}
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-black flex items-center justify-center shrink-0">
+                    {row.index}
+                  </span>
+                  <span className="font-black text-slate-700 text-xs uppercase tracking-wide">
+                    Gefahrgut {row.index}
+                    {row.unNumber ? ` · UN ${row.unNumber}` : ''}
+                  </span>
+                </div>
+                {substances.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeSubstance(row.id)}
+                    className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-500 transition-colors"
+                    title="Stoff entfernen"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              {/* UN-Nummer & Menge */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1">
+                    UN-Nummer
+                  </label>
+                  <div className="relative">
+                    <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-black text-orange-600 pointer-events-none">
+                      UN
+                    </span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={row.unNumber}
+                      onChange={(e) => updateSubstance(row.id, 'unNumber', e.target.value)}
+                      placeholder="z.B. 1203"
+                      className="w-full pl-10 pr-3 py-2.5 text-sm font-mono font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1">
+                    Menge (kg / l)
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="any"
+                      value={row.quantity}
+                      onChange={(e) => updateSubstance(row.id, 'quantity', e.target.value)}
+                      placeholder="0"
+                      className="w-full px-3 py-2.5 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Beförderungskategorie-Auswahl */}
+              <div>
+                <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">
+                  Beförderungskategorie (BK)
+                </label>
+                <div className="grid grid-cols-5 gap-1.5">
+                  {ADR_TRANSPORT_CATEGORIES.map((cat) => {
+                    const isSelected = row.category === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => updateSubstance(row.id, 'category', cat.id)}
+                        className={`py-2 px-1 rounded-xl border-2 flex flex-col items-center justify-center transition-all ${
+                          isSelected
+                            ? cat.activeClass
+                            : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-orange-300'
+                        }`}
+                      >
+                        <span className="text-xs font-black leading-none">{cat.label}</span>
+                        <span className={`text-[9px] font-bold mt-1 leading-none ${isSelected ? 'text-white/90' : 'text-slate-400'}`}>
+                          {cat.id === '0' ? 'Max 0' : `× ${cat.factor}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {row.catObj && (
+                  <div className="mt-1.5 text-[10px] text-slate-500 font-medium px-1">
+                    {row.catObj.title}: <strong>{row.catObj.shortHint}</strong>
+                  </div>
+                )}
+              </div>
+
+              {/* Live-Ergebnis dieses Stoffes */}
+              {row.catObj && (
+                <div
+                  className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${
+                    row.catObj.id === '0'
+                      ? 'bg-red-50 border-red-200 text-red-800'
+                      : 'bg-slate-50 border-slate-200 text-slate-700'
+                  }`}
+                >
+                  {row.catObj.id === '0' ? (
+                    <div className="flex items-center gap-2 font-bold">
+                      <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                      <span>
+                        {row.validQty > 0
+                          ? 'BK 0: Keine Freistellung möglich (sofort kennzeichnungspflichtig)!'
+                          : 'BK 0 gewählt: Höchstzulässige Menge = 0 (keine Freistellung).'}
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        {formatAdrNumber(row.validQty)} × {row.catObj.factor}
+                      </span>
+                      <span className="font-black text-sm text-orange-700">
+                        {formatAdrNumber(row.points)} Punkte
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {/* Weiteren Stoff hinzufügen */}
+          <button
+            type="button"
+            onClick={addSubstance}
+            className="w-full py-3 bg-white border-2 border-dashed border-orange-300 hover:border-orange-500 hover:bg-orange-50 text-orange-700 rounded-2xl font-bold uppercase tracking-wide text-xs transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+          >
+            <Box className="w-4 h-4" />
+            + Weiteren Stoff hinzufügen
+          </button>
+        </div>
+
+        {/* GESAMTERGEBNIS & AUSWERTUNG */}
+        {(evaluated.hasAnyCalculated || evaluated.hasCat0Selected) && (
+          <div className="space-y-3 animate-in slide-in-from-bottom-3 duration-300">
+            <div
+              className={`rounded-2xl p-4 text-white shadow-xl border-2 transition-colors ${
+                evaluated.isExceeded
+                  ? 'bg-gradient-to-br from-red-600 to-red-700 border-red-500'
+                  : 'bg-gradient-to-br from-emerald-600 to-teal-700 border-emerald-500'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
+                  {evaluated.isExceeded ? 'Über 1.000 Punkte / BK 0' : 'Innerhalb Freigrenze'}
+                </span>
+                <span className="text-xs font-mono font-bold opacity-90">
+                  {substances.length} {substances.length === 1 ? 'Stoff' : 'Stoffe'}
+                </span>
+              </div>
+
+              <div className="text-center py-2">
+                <p className="text-xs font-bold uppercase tracking-wider opacity-85 mb-1">
+                  Gesamtpunktzahl
+                </p>
+                <div className="text-5xl font-black tracking-tighter">
+                  {formatAdrNumber(evaluated.totalPoints)}{' '}
+                  <span className="text-xl font-bold opacity-80">/ 1.000</span>
+                </div>
+                {evaluated.hasCat0WithQty && (
+                  <div className="mt-2 inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-lg text-xs font-black">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    <span>Beförderungskategorie 0 enthalten!</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Fortschrittsbalken */}
+              <div className="mt-3 bg-black/20 rounded-full h-3 overflow-hidden">
+                <div
+                  className={`h-full transition-all duration-500 ${
+                    evaluated.isExceeded ? 'bg-amber-300' : 'bg-white'
+                  }`}
+                  style={{ width: `${evaluated.progressPct}%` }}
+                />
+              </div>
+
+              <div className="mt-3 pt-3 border-t border-white/20 text-xs leading-relaxed font-semibold flex items-start gap-2">
+                {evaluated.isExceeded ? (
+                  <>
+                    <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-amber-200" />
+                    <span>
+                      <strong>Keine Freistellung nach ADR 1.1.3.6!</strong>{' '}
+                      {evaluated.hasCat0WithQty
+                        ? 'Wegen Beförderungskategorie 0 ist der Transport sofort kennzeichnungspflichtig.'
+                        : `Freigrenze um ${formatAdrNumber(evaluated.exceededBy)} Punkte überschritten – kennzeichnungspflichtiger Gefahrguttransport!`}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-emerald-200" />
+                    <span>
+                      <strong>Freistellung nach ADR 1.1.3.6 möglich!</strong> Noch{' '}
+                      <strong>{formatAdrNumber(evaluated.remainingPoints)} Punkte</strong> bis zur Grenze verfügbar.
+                    </span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={resetAll}
+              className="w-full py-2 text-slate-400 hover:text-slate-600 text-xs font-bold uppercase tracking-wide transition-colors"
+            >
+              Alle Eingaben zurücksetzen
+            </button>
+
+            <PrintButton />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
   const KNOWLEDGE_TOPICS = [
+      { id: 'adr1000', label: '1000-Punkte-Regel', icon: Adr1000Icon, color: 'text-orange-600', bg: 'bg-orange-50', keywords: '1000 punkte regel adr 1.1.3.6 gefahrgut un nummer beförderungskategorie faktor 50 3 1 333 20 freistellung warntafel' },
       { id: 'blut', label: 'Blutentnahme', icon: BloodSampleIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
       { id: 'btm', label: 'BtM-Mengen', icon: BtmIcon, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
       { id: 'einziehung', label: 'Einziehung', icon: ConfiscationIcon, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
       { id: 'escooter', label: 'E-Scooter', icon: EscooterIcon, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
-      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlkDrogenDriveIcon, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger' },
+      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlkDrogenDriveIcon, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger bokraft ggvseb 28 13 gefahrgut bus taxi mietwagen personenbeförderung 0,249 0,49 3,49' },
       { id: 'hu', label: 'Hauptuntersuchung', icon: HuPlaketteIcon, color: 'text-teal-500', bg: 'bg-teal-50', keywords: 'tüv plakette farbe fristüberschreitung 329' },
       { id: 'juschg', label: 'Jugendschutz', icon: JugendschutzIcon, color: 'text-amber-600', bg: 'bg-amber-50', keywords: 'juschg kinder jugendliche gaststätte disco alkohol tabak kino' },
       { id: 'kcang', label: 'KCanG (Cannabis)', icon: CannabisLeafIcon, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
@@ -9798,7 +10544,7 @@ const ESCOOTER_TUNING_MODELS = [
     const dateTime = useDateTime();
     const [view, setView] = useState(initialView); 
     const [kzView, setKzView] = useState(null); 
-    const [alkDroView, setAlkDroView] = useState('ph1'); 
+    const [alkDroView, setAlkDroView] = useState(null); 
     const [kcangView, setKcangView] = useState('besitz'); 
     const [lasiView, setLasiView] = useState(null);
     const [lasiAblegereife, setLasiAblegereife] = useState('gurte'); 
@@ -9824,6 +10570,7 @@ const ESCOOTER_TUNING_MODELS = [
 
   // Beim Öffnen der Kachel-Reiter immer direkt auf die jeweilige Übersicht starten
   useEffect(() => {
+      if (view === 'alk_dro') setAlkDroView(null);
       if (view === 'unfall') setUnfallView(null);
       if (view === 'kindersitz') setKindersitzView(null);
       if (view === 'kz') setKzView(null);
@@ -9954,26 +10701,77 @@ const ESCOOTER_TUNING_MODELS = [
                 </div>
             )}
 
-            {/* FAHREN UNTER ALKOHOL/DROGEN (Zusammengefasster Reiter) */}
-            {view === 'alk_dro' && (
-                <div className="space-y-4">
-                    {/* Sub-Navigation */}
-                    <div className="flex overflow-x-auto gap-2 pb-3 mb-1 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
-                        {[
-                            { id: 'ph1', label: '§ 24a StVG' },
-                            { id: 'ph2', label: '§ 24c StVG' },
-                            { id: 'ph3', label: 'Medikamentenprivileg' }
-                        ].map(sub => (
-                            <button
-                                key={sub.id}
-                                onClick={() => setAlkDroView(sub.id)}
-                                className={`whitespace-nowrap px-3 py-2 rounded-xl text-xs font-bold transition-all border ${alkDroView === sub.id ? 'bg-teal-600 text-white border-teal-600 shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}`}
-                            >
-                                {sub.label}
-                            </button>
-                        ))}
-                    </div>
+            {/* 1000-PUNKTE-REGEL (ADR 1.1.3.6) */}
+            {view === 'adr1000' && (
+                <Adr1000PointsSection />
+            )}
 
+            {/* FAHREN UNTER ALKOHOL/DROGEN (Kachel-Übersicht & Unterreiter) */}
+            {view === 'alk_dro' && (
+                <div className="space-y-3 animate-in fade-in">
+                    {/* ZURÜCK-LEISTE INNERHALB EINES ALKOHOL/DROGEN-UNTERREITERS */}
+                    {alkDroView && (() => {
+                        const activeCat = ALK_DRO_CATEGORIES.find(c => c.id === alkDroView);
+                        return (
+                            <div className="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setAlkDroView(null)}
+                                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-xs font-bold transition-all shadow-sm shrink-0"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                    <span>Alkohol/Drogen</span>
+                                </button>
+                                {activeCat && (
+                                    <div className="text-right min-w-0">
+                                        <div className="font-black text-slate-800 text-xs truncate">{activeCat.label}</div>
+                                        <div className="text-[10px] font-bold text-slate-400 truncate">{activeCat.badge}</div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
+
+                    {/* ALKOHOL/DROGEN-HOMESCREEN: ÜBERSICHTSKACHELN MIT BILDERN */}
+                    {!alkDroView && (
+                        <div className="space-y-3 animate-in fade-in">
+                            <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
+                                <div className="p-2 rounded-xl bg-rose-50 text-rose-600 shrink-0">
+                                    <AlkDrogenDriveIcon className="w-5 h-5" />
+                                </div>
+                                <div>
+                                    <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Fahren unter Alkohol / Drogen</h3>
+                                    <p className="text-[11px] text-slate-500">Wähle einen Bereich aus, um Grenzwerte, Ausnahmen &amp; Sonderregeln zu öffnen.</p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {ALK_DRO_CATEGORIES.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        onClick={() => setAlkDroView(cat.id)}
+                                        className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 hover:border-rose-300 hover:shadow-md transition-all active:scale-[0.98] flex flex-col items-center text-center group"
+                                    >
+                                        <div className={`w-full rounded-xl p-2 mb-2 border ${cat.accent} group-hover:scale-[1.02] transition-transform`}>
+                                            <AlkDroCategorySvg id={cat.id} className="w-full h-16" />
+                                        </div>
+                                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full mb-1.5 ${cat.badgeColor}`}>
+                                            {cat.badge}
+                                        </span>
+                                        <div className="font-black text-slate-800 text-xs leading-snug">
+                                            {cat.label}
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
+                                            {cat.subtitle}
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {alkDroView && (
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         
                         {/* § 24a StVG */}
@@ -10083,7 +10881,106 @@ const ESCOOTER_TUNING_MODELS = [
                                 </div>
                             </div>
                         )}
+
+                        {/* BOKraft (Personenbeförderung) */}
+                        {alkDroView === 'bokraft' && (
+                            <div className="animate-in fade-in space-y-4">
+                                <div className="flex items-center justify-between gap-2 text-blue-700 pb-2 border-b border-slate-50">
+                                    <div className="flex items-center gap-2">
+                                        <Users className="w-5 h-5 shrink-0" />
+                                        <h3 className="font-black uppercase tracking-wide text-xs">BOKraft (Personenbeförderung)</h3>
+                                    </div>
+                                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 shrink-0">
+                                        § 8 Abs. 3–5
+                                    </span>
+                                </div>
+
+                                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                                    Dem im Fahrdienst eingesetzten Betriebspersonal ist es streng untersagt (<strong>0,0-Verbot</strong>):
+                                </p>
+
+                                <ul className="space-y-2.5 text-xs text-slate-700 font-medium">
+                                    <li className="flex gap-2.5 items-start bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div>
+                                        <span><strong>Während des Dienstes und der Dienstbereitschaft</strong> alkoholische Getränke oder andere die dienstliche Tätigkeit beeinträchtigende Mittel zu sich zu nehmen, <strong>oder</strong></span>
+                                    </li>
+                                    <li className="flex gap-2.5 items-start bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 shrink-0"></div>
+                                        <span><strong>die Fahrt anzutreten</strong>, obwohl es unter der Wirkung solcher Getränke oder Mittel steht.</span>
+                                    </li>
+                                </ul>
+
+                                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 space-y-1.5 text-xs text-slate-700">
+                                    <div className="text-[10px] font-black uppercase text-slate-400 tracking-wide">Geltungsbereich:</div>
+                                    <div><strong>§ 8 Abs. 3 Nr. 1:</strong> Obusverkehr sowie Linienverkehr mit Kraftfahrzeugen</div>
+                                    <div><strong>§ 8 Abs. 4:</strong> Gelegenheitsverkehr mit Kraftomnibussen (z. B. Reisebusse)</div>
+                                    <div><strong>§ 8 Abs. 5:</strong> Taxen- und Mietwagenverkehr sowie sonstiger Gelegenheitsverkehr mit PKW</div>
+                                </div>
+
+                                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-900 flex items-start gap-2.5">
+                                    <Gavel className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
+                                    <span><strong>Ordnungswidrigkeit:</strong> § 45 Abs. 2 Nr. 2a (Linienverkehr), Nr. 3a (KOM-Gelegenheitsverkehr) bzw. Nr. 4a (Taxi/Mietwagen) BOKraft i. V. m. § 61 Abs. 1 Nr. 4 PBefG (vorsätzlich oder fahrlässig).</span>
+                                </div>
+
+                                <div className="bg-slate-800 text-white p-3.5 rounded-xl text-xs font-bold flex gap-3 items-center shadow-sm">
+                                    <AlertTriangle className="w-6 h-6 shrink-0 text-amber-400" />
+                                    <span>Hinweis: Ab Erreichen der Grenzwerte des § 24a StVG (0,25 mg/l / 0,5 ‰ bzw. 3,5 ng/ml THC) oder bei Ausfallerscheinungen (§§ 316, 315c StGB) greifen die jeweiligen StVG-/StGB-Tatbestände.</span>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Gefahrgut (§ 28 Nr. 13 GGVSEB) */}
+                        {alkDroView === 'gefahrgut' && (
+                            <div className="animate-in fade-in space-y-4">
+                                <div className="flex items-center justify-between gap-2 text-orange-600 pb-2 border-b border-slate-50">
+                                    <div className="flex items-center gap-2">
+                                        <Truck className="w-5 h-5 shrink-0" />
+                                        <h3 className="font-black uppercase tracking-wide text-xs">Gefahrgut (§ 28 Nr. 13 GGVSEB)</h3>
+                                    </div>
+                                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800 shrink-0">
+                                        § 28 S. 1 Nr. 13
+                                    </span>
+                                </div>
+
+                                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                                    Gilt für Fahrzeugführer im Straßenverkehr mit <strong>kennzeichnungspflichtigen Beförderungseinheiten</strong> (orangefarbene Warntafeln):
+                                </p>
+
+                                <ul className="space-y-2.5 text-xs text-slate-700 font-medium">
+                                    <li className="flex gap-2.5 items-start bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-1.5 shrink-0"></div>
+                                        <span><strong>Während der Teilnahme am Straßenverkehr:</strong> Die Einnahme von alkoholischen Getränken oder der Substanz <strong>Tetrahydrocannabinol (THC)</strong> ist zu unterlassen.</span>
+                                    </li>
+                                    <li className="flex gap-2.5 items-start bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-1.5 shrink-0"></div>
+                                        <div className="space-y-1">
+                                            <span><strong>Fahrtantrittsverbot unter Wirkung von:</strong></span>
+                                            <ul className="list-disc list-inside text-[11px] text-slate-600 space-y-0.5 pl-1">
+                                                <li><strong>Alkohol:</strong> bis zu <strong>0,249 mg/l</strong> AAK oder bis zu <strong>0,49 ‰</strong> BAK</li>
+                                                <li><strong>THC (Cannabis):</strong> bis zu <strong>3,49 ng/ml</strong> THC im Blutserum</li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                                <div className="bg-teal-50 border border-teal-200 p-3 rounded-xl text-xs text-teal-900 flex items-start gap-2.5">
+                                    <Info className="w-4 h-4 shrink-0 text-teal-600 mt-0.5" />
+                                    <span><strong>Medikamentenprivileg (§ 28 Satz 2 GGVSEB):</strong> Gilt <u>nicht</u>, wenn die Substanz THC aus der bestimmungsgemäßen Einnahme eines für einen konkreten Krankheitsfall verschriebenen Arzneimittels herrührt.</span>
+                                </div>
+
+                                <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-900 flex items-start gap-2.5">
+                                    <Gavel className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
+                                    <span><strong>Ordnungswidrigkeit:</strong> § 37 Abs. 1 Nr. 20 Buchst. m GGVSEB i. V. m. § 10 Abs. 1 Nr. 1 Buchst. b GGBefG (vorsätzlich oder fahrlässig).</span>
+                                </div>
+
+                                <div className="bg-slate-800 text-white p-3.5 rounded-xl text-xs font-bold flex gap-3 items-center shadow-sm">
+                                    <AlertTriangle className="w-6 h-6 shrink-0 text-amber-400" />
+                                    <span>Hinweis: Ab Erreichen der Grenzwerte des § 24a StVG (0,25 mg/l / 0,5 ‰ bzw. 3,5 ng/ml THC) oder bei Ausfallerscheinungen (§§ 316, 315c StGB) greifen die jeweiligen StVG-/StGB-Tatbestände.</span>
+                                </div>
+                            </div>
+                        )}
                     </div>
+                    )}
                 </div>
             )}
 
@@ -15929,7 +16826,7 @@ const HomeView = ({ onSelect, onQuickJump }) => {
     const [globalQuery, setGlobalQuery] = useState('');
     
     // --- HIER UPDATE TEXT EINTRAGEN ---
-    const updateText = "‼️ Update 4.3: Waffengesetz & Aufenthaltsrechner integriert";
+    const updateText = "‼️ Update 4.3: Waffengesetz & Aufenthaltsrechner & 1000 Punkte Rechner integriert";
 
     const tiles = [
         { id: 'age', title: 'Altersrechner', icon: AgeHomeIcon, color: 'text-purple-500', bg: 'bg-purple-50', desc: '', keywords: 'alter geburtsdatum geburtstag jahre' },
