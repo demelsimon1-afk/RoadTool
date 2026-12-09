@@ -12,7 +12,7 @@ import {
 // ============================================================================
 // SCHRITT FÜR VS CODE / VERCEL:
 // Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
-import tatbestaendeData from './Tatbestaende.json';
+//import tatbestaendeData from './Tatbestaende.json';
 //const tatbestaendeData = [];
 // ============================================================================
 
@@ -1040,23 +1040,23 @@ const ConstructionConeIcon = ({ className }) => (
   </svg>
 );
 
-// Startbildschirm-Icon für den Bußgeldkatalog (Richterhammer mit Euro-Plakette)
+// Startbildschirm-Icon für den Bußgeldkatalog (Kräftiger Richterhammer auf Sockel mit großer €-Plakette)
 const BkatHomeIcon = ({ className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
-    {/* Richterhammer */}
-    <g transform="rotate(-40 11 11)">
-      <rect x="7" y="5.5" width="8.5" height="5.2" rx="1.2" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" />
-      <line x1="6.4" y1="4.8" x2="6.4" y2="11.4" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-      <line x1="16.1" y1="4.8" x2="16.1" y2="11.4" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
-      <rect x="10.1" y="10.7" width="2.3" height="11.5" rx="1.15" fill="currentColor" />
+    {/* Kräftiger Richterhammer schräg positioniert */}
+    <g transform="rotate(-42 11 12)">
+      {/* Hammerkopf */}
+      <rect x="4.8" y="4.2" width="11.6" height="6.8" rx="1.7" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.95" />
+      <line x1="7.4" y1="4.4" x2="7.4" y2="10.8" stroke="currentColor" strokeWidth="1.5" />
+      <line x1="13.8" y1="4.4" x2="13.8" y2="10.8" stroke="currentColor" strokeWidth="1.5" />
+      {/* Kräftiger Hammerstiel */}
+      <rect x="9.1" y="11" width="3" height="12.2" rx="1.4" fill="currentColor" />
     </g>
-    {/* Sockel */}
-    <rect x="2.8" y="21.5" width="11.2" height="2.8" rx="1.4" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.7" />
-    {/* Euro-Bußgeld-Plakette */}
-    <circle cx="21" cy="8.5" r="4.8" fill="currentColor" />
-    <path d="M22.7 7.0 A2.1 2.1 0 1 0 22.7 10.0" stroke="#ffffff" strokeWidth="1.45" strokeLinecap="round" />
-    <line x1="18.4" y1="7.9" x2="21.7" y2="7.9" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
-    <line x1="18.4" y1="9.1" x2="21.3" y2="9.1" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+    {/* Massiver Schlagblock unten links */}
+    <rect x="2.2" y="21.8" width="13.2" height="3.4" rx="1.5" fill="currentColor" />
+    {/* Große, kontraststarke Euro-Bußgeld-Plakette oben rechts */}
+    <circle cx="20.6" cy="8.2" r="5.6" fill="currentColor" />
+    <text x="20.3" y="11.3" textAnchor="middle" fontSize="9.2" fontWeight="900" fontFamily="sans-serif" fill="#ffffff">€</text>
   </svg>
 );
 
@@ -1077,6 +1077,184 @@ const StayPassportIcon = ({ className }) => (
     {/* Visum- / Einreise-Prüfzeichen */}
     <circle cx="20.8" cy="20.5" r="4.6" fill="currentColor" />
     <path d="M18.8 20.5l1.35 1.35 2.75-2.85" stroke="#ffffff" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+// Startbildschirm-Icon für den Altersrechner (Geburtstagskalender mit Torte & Personen-Plakette)
+const AgeHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Kalender-Kopfzeile & Rahmen */}
+    <path d="M5.8 5.5h12.9A2.8 2.8 0 0 1 21.5 8.3v1.5H3V8.3a2.8 2.8 0 0 1 2.8-2.8Z" fill="currentColor" fillOpacity="0.22" />
+    <rect x="3" y="5.5" width="18.5" height="18.5" rx="2.8" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.8" />
+    <line x1="3" y1="9.8" x2="21.5" y2="9.8" stroke="currentColor" strokeWidth="1.5" />
+    {/* Kalender-Ringe */}
+    <line x1="8" y1="3.2" x2="8" y2="7.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <line x1="16.5" y1="3.2" x2="16.5" y2="7.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    {/* Geburtstagstorte mit Kerze im Kalender */}
+    <rect x="6.2" y="16.5" width="9.2" height="4.8" rx="1.1" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.35" />
+    <path d="M6.6 18.5c.95.75 1.9.75 2.85 0s1.9-.75 2.85 0 1.9.75 2.85 0" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+    <line x1="10.8" y1="16.5" x2="10.8" y2="14.3" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" />
+    <path d="M10.8 11.2c.85.95 1.15 1.65.65 2.3a.85.85 0 0 1-1.3 0c-.5-.65-.2-1.35.65-2.3Z" fill="currentColor" />
+    {/* Personen-Plakette rechts unten */}
+    <circle cx="21" cy="20.5" r="4.8" fill="currentColor" />
+    <circle cx="21" cy="18.9" r="1.35" fill="#ffffff" />
+    <path d="M18.3 22.9c.45-1.35 1.5-2.05 2.7-2.05s2.25.7 2.7 2.05" stroke="#ffffff" strokeWidth="1.45" strokeLinecap="round" />
+  </svg>
+);
+
+// Startbildschirm-Icon für den Führerschein (EU-Kartenführerschein mit D-Feld, Passfoto & Lenkrad-Plakette)
+const DriverLicenseHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Führerschein-Karte */}
+    <rect x="2" y="5" width="21.5" height="15" rx="2.6" fill="currentColor" fillOpacity="0.12" stroke="currentColor" strokeWidth="1.8" />
+    {/* EU-Länderfeld links oben (D) */}
+    <rect x="4" y="7" width="4.4" height="4.8" rx="1" fill="currentColor" />
+    <text x="6.2" y="10.8" textAnchor="middle" fontSize="4.1" fontWeight="900" fontFamily="sans-serif" fill="#ffffff">D</text>
+    {/* Passfoto-Rahmen & Silhouette */}
+    <rect x="4" y="12.9" width="4.4" height="5.1" rx="0.9" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
+    <circle cx="6.2" cy="14.7" r="0.95" fill="currentColor" />
+    <path d="M4.8 17.5c.3-.8.8-1.2 1.4-1.2s1.1.4 1.4 1.2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+    {/* Führerschein-Datenzeilen */}
+    <line x1="10.4" y1="8.6" x2="20.6" y2="8.6" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
+    <line x1="10.4" y1="11.6" x2="18.2" y2="11.6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeOpacity="0.7" />
+    <line x1="10.4" y1="14.5" x2="15.4" y2="14.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeOpacity="0.7" />
+    {/* Lenkrad-Plakette rechts unten */}
+    <circle cx="20.8" cy="19.8" r="4.8" fill="currentColor" />
+    <circle cx="20.8" cy="19.8" r="2.5" stroke="#ffffff" strokeWidth="1.25" />
+    <circle cx="20.8" cy="19.8" r="0.7" fill="#ffffff" />
+    <line x1="18.5" y1="19.4" x2="23.1" y2="19.4" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+    <line x1="20.8" y1="20.3" x2="20.8" y2="22.2" stroke="#ffffff" strokeWidth="1.1" strokeLinecap="round" />
+  </svg>
+);
+
+// Startbildschirm-Icon für Geschwindigkeit (Tacho mit Skala, Zeiger & Laser-Zielkreuz-Plakette)
+const SpeedHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Tacho-Gehäuse */}
+    <path
+      d="M4.2 19.6a10.2 10.2 0 1 1 17.8 0"
+      fill="currentColor"
+      fillOpacity="0.12"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+    />
+    {/* Skalenstriche */}
+    <line x1="6.4" y1="13.5" x2="8.1" y2="13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="8.3" y1="8.8" x2="9.6" y2="10.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="13.1" y1="6.8" x2="13.1" y2="8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <line x1="17.9" y1="8.8" x2="16.6" y2="10.1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    {/* Tacho-Zeiger */}
+    <line x1="13.1" y1="15.8" x2="17.7" y2="10.8" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+    <circle cx="13.1" cy="15.8" r="1.8" fill="currentColor" />
+    {/* Digitales Geschwindigkeitsfeld */}
+    <rect x="8.8" y="19.1" width="8.6" height="3.2" rx="1.1" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.2" />
+    {/* Laser-Zielkreuz-Plakette rechts unten */}
+    <circle cx="21" cy="20.4" r="4.8" fill="currentColor" />
+    <circle cx="21" cy="20.4" r="2.2" stroke="#ffffff" strokeWidth="1.2" />
+    <line x1="21" y1="17.3" x2="21" y2="18.7" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="21" y1="22.1" x2="21" y2="23.5" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="17.9" y1="20.4" x2="19.3" y2="20.4" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+    <line x1="22.7" y1="20.4" x2="24.1" y2="20.4" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
+// Startbildschirm-Icon für Gewichte & Holz (Klassisches Eichgewicht mit großem kg & 3 gestapelte Holzstämme)
+const WeightWoodHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Runder Ringgriff des Eichgewichts */}
+    <circle cx="9.8" cy="5.4" r="2.4" stroke="currentColor" strokeWidth="1.95" />
+    {/* Massiver trapezförmiger Gewichtskörper */}
+    <path
+      d="M5.6 8.2h8.4a1.4 1.4 0 0 1 1.37 1.13l1.75 11.1A2.2 2.2 0 0 1 14.95 23H4.65a2.2 2.2 0 0 1-2.17-2.57l1.75-11.1A1.4 1.4 0 0 1 5.6 8.2Z"
+      fill="currentColor"
+      fillOpacity="0.16"
+      stroke="currentColor"
+      strokeWidth="1.95"
+      strokeLinejoin="round"
+    />
+    {/* Großes, gut lesbares kg */}
+    <text x="9.8" y="18.6" textAnchor="middle" fontSize="8.2" fontWeight="900" fontFamily="sans-serif" fill="currentColor">kg</text>
+    {/* Drei gestapelte Holzstämme (Polter mit Jahresringen) rechts unten */}
+    <g>
+      <circle cx="21.4" cy="15.8" r="2.8" fill="currentColor" />
+      <circle cx="21.4" cy="15.8" r="1.45" stroke="#ffffff" strokeWidth="0.9" />
+      <circle cx="21.4" cy="15.8" r="0.45" fill="#ffffff" />
+
+      <circle cx="18.5" cy="20.9" r="2.8" fill="currentColor" />
+      <circle cx="18.5" cy="20.9" r="1.45" stroke="#ffffff" strokeWidth="0.9" />
+      <circle cx="18.5" cy="20.9" r="0.45" fill="#ffffff" />
+
+      <circle cx="24.3" cy="20.9" r="2.8" fill="currentColor" />
+      <circle cx="24.3" cy="20.9" r="1.45" stroke="#ffffff" strokeWidth="0.9" />
+      <circle cx="24.3" cy="20.9" r="0.45" fill="#ffffff" />
+    </g>
+  </svg>
+);
+
+// Startbildschirm-Icon für Ladungssicherung (Pritschen-LKW mit Frachtkiste & zwei kräftigen Zurrgurten inkl. Ratschen)
+const LashingHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Frachtkiste / Ladung auf der Ladefläche */}
+    <rect x="3" y="6.6" width="13" height="12.6" rx="1.6" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.8" />
+    {/* Zwei markante Zurrgurte über die Ladung mit Ratschen-Markierung */}
+    <rect x="5.3" y="6" width="2.5" height="13.8" rx="0.7" fill="currentColor" />
+    <line x1="5.7" y1="12" x2="7.4" y2="12" stroke="#ffffff" strokeWidth="1.15" strokeLinecap="round" />
+    <line x1="5.7" y1="13.9" x2="7.4" y2="13.9" stroke="#ffffff" strokeWidth="1.15" strokeLinecap="round" />
+
+    <rect x="11.2" y="6" width="2.5" height="13.8" rx="0.7" fill="currentColor" />
+    <line x1="11.6" y1="12" x2="13.3" y2="12" stroke="#ffffff" strokeWidth="1.15" strokeLinecap="round" />
+    <line x1="11.6" y1="13.9" x2="13.3" y2="13.9" stroke="#ffffff" strokeWidth="1.15" strokeLinecap="round" />
+
+    {/* Ladefläche */}
+    <line x1="1.8" y1="19.6" x2="17.6" y2="19.6" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+    {/* LKW-Führerhaus */}
+    <path
+      d="M17.6 19.6v-9a1.4 1.4 0 0 1 1.4-1.4h3.1a1.6 1.6 0 0 1 1.38.8l2.12 3.55c.2.33.3.71.3 1.1v4.95H17.6Z"
+      fill="currentColor"
+      fillOpacity="0.2"
+      stroke="currentColor"
+      strokeWidth="1.85"
+      strokeLinejoin="round"
+    />
+    {/* Windschutzscheibe */}
+    <path d="M19.8 11.2h2l1.5 2.5h-3.5v-2.5Z" fill="currentColor" fillOpacity="0.45" />
+    {/* Räder */}
+    <circle cx="7.4" cy="22" r="2.6" fill="currentColor" />
+    <circle cx="7.4" cy="22" r="0.95" fill="#ffffff" />
+    <circle cx="21.6" cy="22" r="2.6" fill="currentColor" />
+    <circle cx="21.6" cy="22" r="0.95" fill="#ffffff" />
+  </svg>
+);
+
+// Startbildschirm-Icon für die Wissensdatenbank (Aufgeschlagenes Handbuch mit Lupen-Plakette)
+const KnowledgeHomeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" className={className}>
+    {/* Linke Buchseite */}
+    <path
+      d="M12.5 7.4C10.5 5.8 7 5.2 3.2 5.7a1 1 0 0 0-.85 1v12.8a1 1 0 0 0 1.1.99c3.5-.4 6.8.15 9.05 1.61V7.4Z"
+      fill="currentColor"
+      fillOpacity="0.14"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    {/* Rechte Buchseite */}
+    <path
+      d="M12.5 7.4c2-1.6 5.5-2.2 9.3-1.7a1 1 0 0 1 .85 1v12.8a1 1 0 0 1-1.1.99c-3.5-.4-6.8.15-9.05 1.61V7.4Z"
+      fill="currentColor"
+      fillOpacity="0.14"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+    {/* Textzeilen auf beiden Seiten */}
+    <path d="M5.4 9.8c1.6-.2 3.1 0 4.5.5M5.4 13c1.6-.2 3.1 0 4.5.5M5.4 16.2c1.4-.15 2.7 0 3.9.4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeOpacity="0.65" />
+    <path d="M15.1 10.3c1.4-.5 2.9-.7 4.5-.5M15.1 13.5c1.1-.4 2.2-.55 3.4-.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeOpacity="0.65" />
+    {/* Nachschlage-Lupen-Plakette rechts unten */}
+    <circle cx="20.6" cy="20.2" r="4.9" fill="currentColor" />
+    <circle cx="20" cy="19.6" r="1.95" stroke="#ffffff" strokeWidth="1.45" />
+    <line x1="21.45" y1="21.05" x2="22.9" y2="22.5" stroke="#ffffff" strokeWidth="1.65" strokeLinecap="round" />
   </svg>
 );
 
@@ -1164,6 +1342,228 @@ const AutobahnIcon = ({ className }) => (
         <path d="M6 12h12" />
         <path d="M5 16h14" />
     </svg>
+);
+
+// --- THEMEN-SPEZIFISCHE SYMBOLE FÜR DIE WISSENSDATENBANK ---
+// BtM-Mengen: Kapsel & Tablette mit Bruchrille
+const BtmIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <g transform="rotate(-45 9.5 11)">
+      <rect x="3" y="7.5" width="13" height="7" rx="3.5" fill="currentColor" fillOpacity="0.12" />
+      <path d="M9.5 7.5h3a3.5 3.5 0 0 1 0 7h-3Z" fill="currentColor" fillOpacity="0.28" stroke="none" />
+      <line x1="9.5" y1="7.5" x2="9.5" y2="14.5" />
+    </g>
+    <circle cx="17.5" cy="17.5" r="3.6" fill="currentColor" fillOpacity="0.15" />
+    <line x1="15.2" y1="16.2" x2="19.8" y2="18.8" strokeWidth="1.5" />
+  </svg>
+);
+
+// E-Scooter: Elektroroller mit Lenkstange, Trittbrett, Rädern & E-Blitz
+const EscooterIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="5.5" cy="18.5" r="2.3" fill="currentColor" fillOpacity="0.18" />
+    <circle cx="18.5" cy="18.5" r="2.3" fill="currentColor" fillOpacity="0.18" />
+    <path d="M7.8 18.5h7.8l2-2.6" />
+    <path d="M18 16.2 15.2 5.2h-2.8" />
+    <path d="M15.2 5.2h2.3" />
+    <path d="M5.5 16.2a2.5 2.5 0 0 1 2.3-1.4" />
+    <path d="M9.8 7.5 8 11h2.3l-1.5 3.2" strokeWidth="1.7" />
+  </svg>
+);
+
+// Fahren unter Alkohol/Drogen: Lenkrad & durchgestrichenes Glas
+const AlkDrogenDriveIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="8.8" cy="14.8" r="6" fill="currentColor" fillOpacity="0.12" />
+    <circle cx="8.8" cy="14.8" r="1.4" fill="currentColor" />
+    <path d="M3.2 13.8h4.2M10.2 13.8h4.2M8.8 16.2v4.4" />
+    <path d="M15.2 3h5.4l-.6 3.8a2.1 2.1 0 0 1-2.1 1.8 2.1 2.1 0 0 1-2.1-1.8L15.2 3Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M17.9 8.6v4.2M16 12.8h3.8" />
+    <line x1="14.5" y1="3.5" x2="21.5" y2="11.5" strokeWidth="2.1" />
+  </svg>
+);
+
+// Hauptuntersuchung: HU-Plakette mit 12-Uhr-Markierung & Monatsstrichen
+const HuPlaketteIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="9.5" fill="currentColor" fillOpacity="0.14" />
+    <path d="M9.8 2.8h4.4l-.5 2.4h-3.4l-.5-2.4Z" fill="currentColor" stroke="none" />
+    <line x1="12" y1="19.5" x2="12" y2="21.2" strokeWidth="1.5" />
+    <line x1="2.8" y1="12" x2="4.5" y2="12" strokeWidth="1.5" />
+    <line x1="19.5" y1="12" x2="21.2" y2="12" strokeWidth="1.5" />
+    <line x1="5.4" y1="5.4" x2="6.6" y2="6.6" strokeWidth="1.5" />
+    <line x1="18.6" y1="5.4" x2="17.4" y2="6.6" strokeWidth="1.5" />
+    <line x1="5.4" y1="18.6" x2="6.6" y2="17.4" strokeWidth="1.5" />
+    <line x1="18.6" y1="18.6" x2="17.4" y2="17.4" strokeWidth="1.5" />
+    <circle cx="12" cy="12" r="5.1" strokeWidth="1.4" />
+    <text x="12" y="14.1" textAnchor="middle" fontSize="6.2" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">HU</text>
+  </svg>
+);
+
+// Jugendschutz: Schutzschild mit „18“
+const JugendschutzIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 2.5 4.2 5.8v5.7c0 5.1 3.3 9.2 7.8 10.5 4.5-1.3 7.8-5.4 7.8-10.5V5.8L12 2.5Z" fill="currentColor" fillOpacity="0.14" />
+    <text x="12" y="14.8" textAnchor="middle" fontSize="8.2" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">18</text>
+  </svg>
+);
+
+// KCanG (Cannabis): 5-fingriges Hanfblatt
+const CannabisLeafIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 17.5V21.5" strokeWidth="1.9" />
+    <path d="M12 17.5C10.5 13 10.5 7 12 2.5C13.5 7 13.5 13 12 17.5Z" fill="currentColor" fillOpacity="0.22" />
+    <path d="M12 17.2C8.8 14.2 6.2 10.4 5.2 6.6C8.3 8.8 10.6 12.6 12 17.2Z" fill="currentColor" fillOpacity="0.18" />
+    <path d="M12 17.2C15.2 14.2 17.8 10.4 18.8 6.6C15.7 8.8 13.4 12.6 12 17.2Z" fill="currentColor" fillOpacity="0.18" />
+    <path d="M11.8 17.4C8.4 17 5 15.6 2.5 13.2C5.8 13.4 9 14.8 11.8 17.4Z" fill="currentColor" fillOpacity="0.15" />
+    <path d="M12.2 17.4C15.6 17 19 15.6 21.5 13.2C18.2 13.4 15 14.8 12.2 17.4Z" fill="currentColor" fillOpacity="0.15" />
+  </svg>
+);
+
+// Sitz, Gurt & Helm: Kindersitz mit Gurt & Schutzhelm
+const SeatBeltHelmetIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Sitzschale & Gurt links */}
+    <path d="M4.5 5.5 6.3 15.5h6.5a1.5 1.5 0 0 1 1.5 1.5v2H5.6a2 2 0 0 1-2-1.6L2.4 6.2a1.2 1.2 0 0 1 2.1-.7Z" fill="currentColor" fillOpacity="0.16" />
+    <path d="M5.2 9.5 11.8 15.5" strokeWidth="2.1" />
+    {/* Schutzhelm rechts oben */}
+    <path d="M12.2 11a4.8 4.8 0 0 1 9.5-1c.2 1.8-.8 3.2-2.5 3.2h-4.6c-1.4 0-2.4-.9-2.4-2.2Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M17.2 8.4h4.3c.3.7.3 1.4.1 2.1h-4.4a1.05 1.05 0 0 1 0-2.1Z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+// Kennzeichen: Deutliches Euro-Kennzeichen mit Länderbalken (D), Buchstabe, Plaketten & Ziffern
+const LicensePlateIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect x="1.5" y="5.5" width="21" height="13" rx="2.2" fill="currentColor" fillOpacity="0.1" />
+    <path d="M3.7 5.5H6v13H3.7a2.2 2.2 0 0 1-2.2-2.2V7.7a2.2 2.2 0 0 1 2.2-2.2Z" fill="currentColor" stroke="none" />
+    <circle cx="3.75" cy="9.1" r="1.15" stroke="#ffffff" strokeWidth="0.9" strokeDasharray="1.1 1.1" />
+    <text x="3.75" y="16.2" textAnchor="middle" fontSize="5.2" fontWeight="900" fontFamily="sans-serif" fill="#ffffff" stroke="none">D</text>
+    <text x="9.3" y="14.9" textAnchor="middle" fontSize="8.2" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">A</text>
+    <circle cx="13.2" cy="9.8" r="1.0" fill="currentColor" stroke="none" />
+    <circle cx="13.2" cy="14.1" r="1.1" fill="currentColor" stroke="none" />
+    <text x="18.1" y="14.9" textAnchor="middle" fontSize="7.8" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">12</text>
+  </svg>
+);
+
+// PKW-Transporter: Klarer Doppelstock-Autotransporter mit Führerhaus und zwei geladenen PKW
+const CarTransporterIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Führerhaus rechts */}
+    <path d="M16.2 17.6V9.4h3.5l2.5 3.1v5.1h-6Z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M18 11.1h1.5l1.3 1.7H18v-1.7Z" fill="currentColor" fillOpacity="0.3" stroke="none" />
+    {/* Unterdeck & Oberdeck mit Stützen */}
+    <line x1="1.8" y1="17.6" x2="16.2" y2="17.6" strokeWidth="1.9" />
+    <line x1="2" y1="10.6" x2="15.4" y2="10.6" strokeWidth="1.7" />
+    <line x1="3" y1="10.6" x2="3" y2="17.6" strokeWidth="1.3" />
+    <line x1="15" y1="10.6" x2="15" y2="17.6" strokeWidth="1.3" />
+    {/* Oberer PKW */}
+    <path d="M3.6 9.2V7.4l1.8-2.2h4.7l1.9 2.2h1.9v1.8H3.6Z" fill="currentColor" fillOpacity="0.22" />
+    <circle cx="5.8" cy="9.5" r="1.05" fill="currentColor" stroke="none" />
+    <circle cx="11.8" cy="9.5" r="1.05" fill="currentColor" stroke="none" />
+    {/* Unterer PKW */}
+    <path d="M4.2 16.4v-1.5l1.6-1.9h4.4l1.7 1.9h1.6v1.5H4.2Z" fill="currentColor" fillOpacity="0.22" />
+    <circle cx="6.2" cy="16.6" r="1.0" fill="currentColor" stroke="none" />
+    <circle cx="11.6" cy="16.6" r="1.0" fill="currentColor" stroke="none" />
+    {/* Transporter-Räder */}
+    <circle cx="5" cy="19.6" r="1.75" fill="currentColor" fillOpacity="0.2" />
+    <circle cx="11.5" cy="19.6" r="1.75" fill="currentColor" fillOpacity="0.2" />
+    <circle cx="19.4" cy="19.6" r="1.75" fill="currentColor" fillOpacity="0.2" />
+  </svg>
+);
+
+// Reifen: 3/4-Autoreifen mit klarer Lauffläche, Profilrillen und Felge
+const TireIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Reifenkörper (Lauffläche rechts) */}
+    <path d="M9.5 3.5h5.2c3.4 0 6.1 3.8 6.1 8.5s-2.7 8.5-6.1 8.5H9.5" fill="currentColor" fillOpacity="0.16" />
+    {/* Profilrillen auf der Lauffläche */}
+    <path d="M13.6 5.6l3.3.7M15.1 8.8l4.1.6M15.6 12h4.6M15.1 15.2l4.1-.6M13.6 18.4l3.3-.7" strokeWidth="1.5" />
+    {/* Vordere Reifenflanke */}
+    <ellipse cx="9.5" cy="12" rx="6.1" ry="8.5" fill="currentColor" fillOpacity="0.1" />
+    {/* Felge & Radnabe */}
+    <ellipse cx="9.5" cy="12" rx="3.3" ry="4.8" strokeWidth="1.6" />
+    <circle cx="9.5" cy="12" r="1.15" fill="currentColor" stroke="none" />
+    <circle cx="9.5" cy="9.2" r="0.6" fill="currentColor" stroke="none" />
+    <circle cx="9.5" cy="14.8" r="0.6" fill="currentColor" stroke="none" />
+    <circle cx="7.6" cy="12" r="0.6" fill="currentColor" stroke="none" />
+    <circle cx="11.4" cy="12" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+// Taxi / Mietwagen: Markantes beleuchtetes TAXI-Dachschild
+const TaxiIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Leuchtstrahlen oben */}
+    <path d="M12 2.4v1.7M6.8 3.6l.9 1.3M17.2 3.6l-.9 1.3" strokeWidth="1.7" />
+    {/* TAXI-Dachschild */}
+    <path d="M3.6 16.2 5.1 7.8A2 2 0 0 1 7.1 6.2h9.8a2 2 0 0 1 2 1.6l1.5 8.4H3.6Z" fill="currentColor" fillOpacity="0.2" />
+    <text x="12" y="13.4" textAnchor="middle" fontSize="5.4" fontWeight="900" fontFamily="sans-serif" letterSpacing="0.3" fill="currentColor" stroke="none">TAXI</text>
+    {/* Magnetfuß & Autodach-Linie */}
+    <rect x="6.5" y="16.2" width="11" height="2" rx="0.8" fill="currentColor" fillOpacity="0.35" strokeWidth="1.4" />
+    <path d="M2.2 20.2Q12 17.6 21.8 20.2" strokeWidth="1.9" />
+  </svg>
+);
+
+// Waffengesetz (WaffG): Pistolen-Silhouette mit Paragrafenzeichen-Plakette
+const WaffgIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Pistolen-Silhouette */}
+    <path d="M2.5 5.2h16.2v4.3h-8.3l-1.7 6.8H5l1.5-6.8h-4V5.2Z" fill="currentColor" fillOpacity="0.18" />
+    <path d="M10.4 9.5v2.4h3V9.5" strokeWidth="1.5" />
+    <line x1="4.8" y1="7.3" x2="16.2" y2="7.3" strokeWidth="1.3" strokeOpacity="0.65" />
+    {/* Paragrafen-Badge */}
+    <circle cx="17.4" cy="17.4" r="4.6" fill="currentColor" stroke="none" />
+    <text x="17.4" y="19.6" textAnchor="middle" fontSize="6.8" fontWeight="900" fontFamily="sans-serif" fill="#ffffff" stroke="none">§</text>
+  </svg>
+);
+
+// Unfall: Zwei kollidierende PKW mit Aufprallstern
+const AccidentIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 3v3.2M8.8 4.8l1.6 2.2M15.2 4.8l-1.6 2.2M7.8 9.2l2.3.5M16.2 9.2l-2.3.5" strokeWidth="1.8" />
+    <path d="M2 18.2v-3.4l2.1-2.6h4.2l1.9 2.6v3.4H2Z" fill="currentColor" fillOpacity="0.18" />
+    <circle cx="4.4" cy="18.8" r="1.5" fill="currentColor" fillOpacity="0.25" />
+    <circle cx="8.4" cy="18.8" r="1.5" fill="currentColor" fillOpacity="0.25" />
+    <path d="M22 18.2v-3.4l-2.1-2.6h-4.2l-1.9 2.6v3.4H22Z" fill="currentColor" fillOpacity="0.18" />
+    <circle cx="19.6" cy="18.8" r="1.5" fill="currentColor" fillOpacity="0.25" />
+    <circle cx="15.6" cy="18.8" r="1.5" fill="currentColor" fillOpacity="0.25" />
+  </svg>
+);
+
+// Rauchverbot: Klassisches rundes Verbotszeichen mit durchgestrichener Zigarette & Rauchfahne
+const NoSmokingIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Äußerer Verbotskreis */}
+    <circle cx="12" cy="12" r="9.5" fill="currentColor" fillOpacity="0.1" strokeWidth="1.9" />
+    {/* Zigarette: Filter, Körper & Glutspitze */}
+    <rect x="5.4" y="12.6" width="3.4" height="2.8" rx="0.5" fill="currentColor" fillOpacity="0.45" strokeWidth="1.3" />
+    <rect x="8.8" y="12.6" width="7.4" height="2.8" rx="0.3" fill="currentColor" fillOpacity="0.14" strokeWidth="1.3" />
+    <rect x="16.9" y="12.6" width="1.7" height="2.8" rx="0.4" fill="currentColor" stroke="none" />
+    {/* Aufsteigende Rauchlinien */}
+    <path d="M16.2 10.7c0-.9.8-1.1.8-2s-.8-1.1-.8-1.9" strokeWidth="1.3" />
+    <path d="M18.4 10.7c0-.7.6-1 .6-1.8" strokeWidth="1.2" />
+    {/* Verbots-Schrägstrich */}
+    <line x1="5.4" y1="5.4" x2="18.6" y2="18.6" strokeWidth="2.2" />
+  </svg>
+);
+
+// Einziehung (§ 29a OWiG): Geldsack mit Euro-Symbol & Schloss-Plakette (eingezogene Taterträge)
+const ConfiscationIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Geldsack-Bund & Verschluss */}
+    <path d="M7.6 3.1h5.2l-1.1 2.8H8.7L7.6 3.1Z" fill="currentColor" fillOpacity="0.28" />
+    <line x1="7.7" y1="6.3" x2="12.7" y2="6.3" strokeWidth="1.8" />
+    {/* Geldsack-Körper */}
+    <path d="M8.4 6.5h3.6c2.9 1.5 4.8 4.4 5 7.5-.4 3.7-2.9 6.2-6.8 6.2-4.2 0-6.8-2.2-6.8-5.5 0-3.6 1.9-6.8 5-8.2Z" fill="currentColor" fillOpacity="0.15" />
+    {/* Euro-Zeichen im Geldsack */}
+    <text x="9.9" y="16.6" textAnchor="middle" fontSize="7.4" fontWeight="900" fontFamily="sans-serif" fill="currentColor" stroke="none">€</text>
+    {/* Einziehungs- / Sicherstellungs-Badge mit Vorhängeschloss */}
+    <circle cx="17.8" cy="17.4" r="4.7" fill="currentColor" stroke="none" />
+    <path d="M16.4 16.9v-1.1a1.4 1.4 0 0 1 2.8 0v1.1" stroke="#ffffff" strokeWidth="1.35" fill="none" />
+    <rect x="15.4" y="16.8" width="4.8" height="3.4" rx="0.8" fill="#ffffff" stroke="none" />
+    <circle cx="17.8" cy="18.5" r="0.55" fill="currentColor" stroke="none" />
+  </svg>
 );
 
 // --- FAHRZEUGAUFBAU GRAFIKEN (NIEDERZURREN) ---
@@ -8583,7 +8983,7 @@ const ESCOOTER_TUNING_MODELS = [
           <div className="space-y-3 animate-in fade-in">
             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-red-50 text-red-600 shrink-0">
-                <ShieldAlert className="w-5 h-5" />
+                <WaffgIcon className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Waffengesetz (WaffG – Stand 10/2026)</h3>
@@ -9211,24 +9611,24 @@ const ESCOOTER_TUNING_MODELS = [
   // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
   const KNOWLEDGE_TOPICS = [
       { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
-      { id: 'btm', label: 'BtM-Mengen', icon: AlertCircle, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
-      { id: 'einziehung', label: 'Einziehung', icon: ScaleLaw, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
-      { id: 'escooter', label: 'E-Scooter', icon: Zap, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
-      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlertTriangle, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger' },
-      { id: 'hu', label: 'Hauptuntersuchung', icon: Search, color: 'text-teal-500', bg: 'bg-teal-50', keywords: 'tüv plakette farbe fristüberschreitung 329' },
-      { id: 'juschg', label: 'Jugendschutz', icon: Users, color: 'text-amber-600', bg: 'bg-amber-50', keywords: 'juschg kinder jugendliche gaststätte disco alkohol tabak kino' },
-      { id: 'kcang', label: 'KCanG (Cannabis)', icon: Trees, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
-      { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: Shield, color: 'text-pink-500', bg: 'bg-pink-50', keywords: 'kindersitzpflicht 150 cm 12 jahre gurtpflicht ausnahmen helmpflicht ece 22 i-size' },
-      { id: 'kz', label: 'Kennzeichen', icon: FileText, color: 'text-cyan-500', bg: 'bg-cyan-50', keywords: 'kurzzeitkennzeichen ausfuhrkennzeichen rote kennzeichen oldtimer versicherungskennzeichen fzv probefahrt überführung' },
+      { id: 'btm', label: 'BtM-Mengen', icon: BtmIcon, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
+      { id: 'einziehung', label: 'Einziehung', icon: ConfiscationIcon, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
+      { id: 'escooter', label: 'E-Scooter', icon: EscooterIcon, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
+      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlkDrogenDriveIcon, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger' },
+      { id: 'hu', label: 'Hauptuntersuchung', icon: HuPlaketteIcon, color: 'text-teal-500', bg: 'bg-teal-50', keywords: 'tüv plakette farbe fristüberschreitung 329' },
+      { id: 'juschg', label: 'Jugendschutz', icon: JugendschutzIcon, color: 'text-amber-600', bg: 'bg-amber-50', keywords: 'juschg kinder jugendliche gaststätte disco alkohol tabak kino' },
+      { id: 'kcang', label: 'KCanG (Cannabis)', icon: CannabisLeafIcon, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
+      { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: SeatBeltHelmetIcon, color: 'text-pink-500', bg: 'bg-pink-50', keywords: 'kindersitzpflicht 150 cm 12 jahre gurtpflicht ausnahmen helmpflicht ece 22 i-size' },
+      { id: 'kz', label: 'Kennzeichen', icon: LicensePlateIcon, color: 'text-cyan-500', bg: 'bg-cyan-50', keywords: 'kurzzeitkennzeichen ausfuhrkennzeichen rote kennzeichen oldtimer versicherungskennzeichen fzv probefahrt überführung' },
       { id: 'lasi', label: 'Ladungssicherung', icon: LashingStrapIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', keywords: 'vdi 2700 ablegereife gurte ketten antirutschmatte kippgefahr code l xl formschluss reibwert' },
       { id: 'ebike', label: 'Pedelec & E-Bike', icon: Bike, color: 'text-green-500', bg: 'bg-green-50', keywords: 'pedelec s-pedelec 25 45 kmh mofa fahrrad helmpflicht radweg' },
-      { id: 'pkw', label: 'PKW-Transporter', icon: Car, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'vdi 2700 blatt 8.1 verladebild radkeil vorleger autotransporter mulde brille' },
-      { id: 'rauchverbot', label: 'Rauchverbot', icon: CigaretteOff, color: 'text-slate-500', bg: 'bg-slate-100', keywords: 'lnrschg bw nichtraucherschutz spielplatz haltestelle e-zigarette' },
-      { id: 'reifen', label: 'Reifen', icon: CircleDashed, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
+      { id: 'pkw', label: 'PKW-Transporter', icon: CarTransporterIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'vdi 2700 blatt 8.1 verladebild radkeil vorleger autotransporter mulde brille' },
+      { id: 'rauchverbot', label: 'Rauchverbot', icon: NoSmokingIcon, color: 'text-slate-500', bg: 'bg-slate-100', keywords: 'lnrschg bw nichtraucherschutz spielplatz haltestelle e-zigarette' },
+      { id: 'reifen', label: 'Reifen', icon: TireIcon, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
-      { id: 'taxi', label: 'Taxi / Mietwagen', icon: Briefcase, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
-      { id: 'unfall', label: 'Unfall', icon: ConstructionConeIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
-      { id: 'waffg', label: 'Waffengesetz', icon: ShieldAlert, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
+      { id: 'taxi', label: 'Taxi / Mietwagen', icon: TaxiIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
+      { id: 'unfall', label: 'Unfall', icon: AccidentIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
+      { id: 'waffg', label: 'Waffengesetz', icon: WaffgIcon, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
   function KnowledgeBaseView({ initialView = 'overview', initialWaffgCat = null, initialWaffgWeaponId = null, initialWaffgSearch = '', onBack, onGoHome }) {
@@ -9588,7 +9988,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {kcangView === 'besitz' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-emerald-700 pb-2 border-b border-slate-50">
-                                    <Trees className="w-5 h-5" />
+                                    <CannabisLeafIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">Grundsätzliche Besitzregelungen (§ 3 KCanG)</h3>
                                 </div>
                                 
@@ -9684,7 +10084,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {kcangView === 'anbau' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-emerald-700 pb-2 border-b border-slate-50">
-                                    <Trees className="w-5 h-5" />
+                                    <CannabisLeafIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">Privater Eigenanbau (§ 9 KCanG)</h3>
                                 </div>
 
@@ -10095,7 +10495,7 @@ const ESCOOTER_TUNING_MODELS = [
                  <div className="space-y-4 animate-in fade-in">
                      <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-3 text-teal-700 pb-2 border-b border-slate-50">
-                            <AlertCircle className="w-5 h-5" />
+                            <BtmIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Nicht geringe Mengen (KCanG &amp; BtMG)</h3>
                         </div>
 
@@ -10197,7 +10597,7 @@ const ESCOOTER_TUNING_MODELS = [
                 <div className="space-y-4 animate-in fade-in">
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-4 text-amber-600 pb-2 border-b border-slate-50">
-                            <ScaleLaw className="w-5 h-5" />
+                            <ConfiscationIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Einziehung von Taterträgen (§ 29a OWiG)</h3>
                         </div>
                         <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
@@ -10294,7 +10694,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {escooterSpeed === 'bis22' && escooterOrigin === 'de' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
-                                    <Zap className="w-5 h-5" />
+                                    <EscooterIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">E-Scooter bis 22 km/h (eKFV) - DE</h3>
                                 </div>
                                 <div className="space-y-4">
@@ -10420,7 +10820,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {escooterSpeed === 'bis22' && escooterOrigin === 'aus' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
-                                    <Zap className="w-5 h-5" />
+                                    <EscooterIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">E-Scooter bis 22 km/h (eKFV) - Ausland</h3>
                                 </div>
                                 <div className="space-y-4">
@@ -10502,7 +10902,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {escooterSpeed === 'ab23' && escooterOrigin === 'de' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
-                                    <Zap className="w-5 h-5" />
+                                    <EscooterIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">E-Scooter ab 23 km/h - DE</h3>
                                 </div>
                                 <div className="space-y-4">
@@ -10592,7 +10992,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {escooterSpeed === 'ab23' && escooterOrigin === 'aus' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
-                                    <Zap className="w-5 h-5" />
+                                    <EscooterIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">E-Scooter ab 23 km/h - Ausland (z.B. Schweiz)</h3>
                                 </div>
                                 <div className="space-y-4">
@@ -10905,7 +11305,7 @@ const ESCOOTER_TUNING_MODELS = [
                 <div className="space-y-4 animate-in fade-in">
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-4 text-teal-700 pb-2 border-b border-slate-50">
-                            <Search className="w-5 h-5" />
+                            <HuPlaketteIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Hauptuntersuchung (HU)</h3>
                         </div>
 
@@ -11168,7 +11568,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-pink-50 text-pink-600 shrink-0">
-                                    <Shield className="w-5 h-5" />
+                                    <SeatBeltHelmetIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Sitz, Gurt &amp; Helm (§§ 21, 21a StVO)</h3>
@@ -11403,7 +11803,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-cyan-50 text-cyan-600 shrink-0">
-                                    <FileText className="w-5 h-5" />
+                                    <LicensePlateIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Besondere Kennzeichen (FZV)</h3>
@@ -12144,7 +12544,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-blue-50 text-blue-600 shrink-0">
-                                    <Car className="w-5 h-5" />
+                                    <CarTransporterIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">PKW-Transporter (VDI 2700 Blatt 8.1)</h3>
@@ -12181,7 +12581,7 @@ const ESCOOTER_TUNING_MODELS = [
                     {pkwView && (
                     <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-5 text-blue-700 pb-2 border-b border-slate-50">
-                            <Car className="w-5 h-5" />
+                            <CarTransporterIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">PKW-Transporter (VDI 2700 Blatt 8.1)</h3>
                         </div>
 
@@ -12495,7 +12895,7 @@ const ESCOOTER_TUNING_MODELS = [
                  <div className="space-y-4 animate-in fade-in">
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-4 text-slate-700 pb-2 border-b border-slate-50">
-                            <CigaretteOff className="w-5 h-5" />
+                            <NoSmokingIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Landesnichtraucherschutzgesetz (LNRSchG BW)</h3>
                         </div>
 
@@ -12575,7 +12975,7 @@ const ESCOOTER_TUNING_MODELS = [
                 <div className="space-y-3 animate-in fade-in">
                     <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-3">
                         <div className="flex items-center gap-2 text-slate-700 pb-2 border-b border-slate-50">
-                            <CircleDashed className="w-5 h-5" />
+                            <TireIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Bereifung (§ 36 StVZO / § 2 Abs. 3a StVO)</h3>
                         </div>
 
@@ -13080,7 +13480,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {taxiView === 'taxi' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
-                                    <Car className="w-5 h-5" />
+                                    <TaxiIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">Verkehr mit Taxen (§ 47 PBefG)</h3>
                                 </div>
                                 
@@ -13210,7 +13610,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-red-50 text-red-600 shrink-0">
-                                    <ConstructionConeIcon className="w-5 h-5" />
+                                    <AccidentIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Unfallaufnahme</h3>
@@ -15387,14 +15787,14 @@ const HomeView = ({ onSelect, onQuickJump }) => {
     const updateText = "‼️ Update 4.3: Waffengesetz & Aufenthaltsrechner integriert";
 
     const tiles = [
-        { id: 'age', title: 'Altersrechner', icon: Calendar, color: 'text-purple-500', bg: 'bg-purple-50', desc: '', keywords: 'alter geburtsdatum geburtstag jahre' },
+        { id: 'age', title: 'Altersrechner', icon: AgeHomeIcon, color: 'text-purple-500', bg: 'bg-purple-50', desc: '', keywords: 'alter geburtsdatum geburtstag jahre' },
         { id: 'stay', title: 'Aufenthaltsrechner', icon: StayPassportIcon, color: 'text-emerald-600', bg: 'bg-emerald-50', desc: 'EU-Visum-VO • BeschV', keywords: 'visum schengen 90 180 tage drittstaat beschv aufenthg arbeitserlaubnis pass' },
         { id: 'bkat', title: 'BKat', icon: BkatHomeIcon, color: 'text-orange-500', bg: 'bg-orange-50', desc: 'Bußgeldkatalog', keywords: 'bußgeld tbnr tatbestand punkte fahrverbot stvo fzv stvzo' },
-        { id: 'license', title: 'Führerschein', icon: CreditCard, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen • Klassen', keywords: 'fahrerlaubnis fev schlüsselzahl klasse am a1 a2 b96 be c1 ce d1 de' },
-        { id: 'speed', title: 'Geschwindigkeit', icon: Gauge, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser • Hinterherfahren', keywords: 'blitzer toleranz tacho tempo überschreitung autobahn innerorts außerorts' },
-        { id: 'weight', title: 'Gewichte & Holz', icon: Scale, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung • Holzgewicht', keywords: 'waage zgm toleranz anhänger zug festmeter raummaß fichte buche eiche' },
-        { id: 'lashing', title: 'Ladungssicherung', icon: Truck, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren • Diagonalzurren • PKW-Transporter', keywords: 'lasi gurt stf lc reibwert winkel formschluss code l xl pkw transporter' },
-        { id: 'knowledge', title: 'Wissensdatenbank', icon: BookOpen, color: 'text-teal-500', bg: 'bg-teal-50', desc: '', keywords: 'handbuch nachschlagewerk wissen regeln gesetze' }
+        { id: 'license', title: 'Führerschein', icon: DriverLicenseHomeIcon, color: 'text-sky-500', bg: 'bg-sky-50', desc: 'Schlüsselzahlen • Klassen', keywords: 'fahrerlaubnis fev schlüsselzahl klasse am a1 a2 b96 be c1 ce d1 de' },
+        { id: 'speed', title: 'Geschwindigkeit', icon: SpeedHomeIcon, color: 'text-amber-500', bg: 'bg-amber-50', desc: 'Laser • Hinterherfahren', keywords: 'blitzer toleranz tacho tempo überschreitung autobahn innerorts außerorts' },
+        { id: 'weight', title: 'Gewichte & Holz', icon: WeightWoodHomeIcon, color: 'text-blue-500', bg: 'bg-blue-50', desc: 'Überladung • Holzgewicht', keywords: 'waage zgm toleranz anhänger zug festmeter raummaß fichte buche eiche' },
+        { id: 'lashing', title: 'Ladungssicherung', icon: LashingHomeIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', desc: 'Niederzurren • Diagonalzurren • PKW-Transporter', keywords: 'lasi gurt stf lc reibwert winkel formschluss code l xl pkw transporter' },
+        { id: 'knowledge', title: 'Wissensdatenbank', icon: KnowledgeHomeIcon, color: 'text-teal-500', bg: 'bg-teal-50', desc: '', keywords: 'handbuch nachschlagewerk wissen regeln gesetze' }
     ];
 
     // Globale Schnellsuche über Module, Handbuch, WaffG, Führerschein-Schlüsselzahlen/-Klassen & BKat
@@ -15456,7 +15856,7 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                 badgeClass: item.status === 'verboten' ? 'bg-red-100 text-red-700' : item.status === 'erlaubnis' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-700',
                 title: item.name,
                 subtitle: `${item.badge} · ${item.shortRef}`,
-                icon: ShieldAlert,
+                icon: WaffgIcon,
                 iconColor: 'text-red-600',
                 iconBg: 'bg-red-50',
                 action: { type: 'waffg_item', itemId: item.id }
