@@ -1566,6 +1566,88 @@ const ConfiscationIcon = ({ className }) => (
   </svg>
 );
 
+// Blutentnahme: Spritze mit Skala & Bluttropfen-Plakette im einheitlichen Duotone-Stil
+const BloodSampleIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <g transform="rotate(-45 10.5 11.5)">
+      {/* Spritzenzylinder mit Füllung & Skala */}
+      <rect x="5.8" y="8" width="10.8" height="6" rx="1.2" fill="currentColor" fillOpacity="0.14" />
+      <rect x="5.8" y="8" width="5.2" height="6" rx="0.8" fill="currentColor" fillOpacity="0.3" stroke="none" />
+      <line x1="8.8" y1="8.2" x2="8.8" y2="10.3" strokeWidth="1.35" />
+      <line x1="11.6" y1="8.2" x2="11.6" y2="10.3" strokeWidth="1.35" />
+      <line x1="14.2" y1="8.2" x2="14.2" y2="10.3" strokeWidth="1.35" />
+      {/* Fingerflansch, Kolben & Kanüle */}
+      <line x1="16.6" y1="6.4" x2="16.6" y2="15.6" strokeWidth="1.85" />
+      <line x1="16.6" y1="11" x2="20" y2="11" strokeWidth="1.8" />
+      <line x1="20" y1="8.4" x2="20" y2="13.6" strokeWidth="2" />
+      <line x1="5.8" y1="11" x2="1.2" y2="11" strokeWidth="1.6" />
+    </g>
+    {/* Bluttropfen-Plakette rechts unten */}
+    <circle cx="17.8" cy="17.6" r="4.5" fill="currentColor" stroke="none" />
+    <path d="M17.8 14.7c1.25 1.65 1.95 2.6 1.95 3.6a1.95 1.95 0 1 1-3.9 0c0-1 .7-1.95 1.95-3.6Z" fill="#ffffff" stroke="none" />
+  </svg>
+);
+
+// Ladungssicherung (Wissensdatenbank): Palette mit Frachtkiste, Niederzurr-Gurt & Ratsche
+const LasiKnowledgeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Ladefläche */}
+    <line x1="1.8" y1="20" x2="22.2" y2="20" strokeWidth="2" />
+    {/* Palette unter der Ladung */}
+    <rect x="6" y="16.8" width="12" height="3" rx="0.6" fill="currentColor" fillOpacity="0.26" strokeWidth="1.4" />
+    <line x1="10" y1="16.8" x2="10" y2="19.8" strokeWidth="1.3" />
+    <line x1="14" y1="16.8" x2="14" y2="19.8" strokeWidth="1.3" />
+    {/* Frachtkiste */}
+    <rect x="6" y="5.4" width="12" height="11.4" rx="1.4" fill="currentColor" fillOpacity="0.14" />
+    {/* Niederzurr-Gurt von links nach rechts über die Ladung */}
+    <path d="M3.1 19.6 6 5.4h12l2.9 14.2" strokeWidth="2.1" />
+    {/* Mittiger Zurrgurt & Ratschenschloss */}
+    <rect x="10.7" y="5.4" width="2.6" height="11.4" fill="currentColor" fillOpacity="0.32" stroke="none" />
+    <rect x="9.5" y="9.1" width="5" height="3.8" rx="0.9" fill="currentColor" stroke="none" />
+    <line x1="10.7" y1="11" x2="13.3" y2="11" stroke="#ffffff" strokeWidth="1.25" />
+    {/* Zurrösen links & rechts */}
+    <circle cx="3.1" cy="19.2" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="20.9" cy="19.2" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+// Pedelec & E-Bike: Fahrrad mit Rahmenakku & E-Blitz-Plakette im Duotone-Stil
+const EbikeIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* Hinter- & Vorderrad */}
+    <circle cx="5.5" cy="17.6" r="3.2" fill="currentColor" fillOpacity="0.16" />
+    <circle cx="18.5" cy="17.6" r="3.2" fill="currentColor" fillOpacity="0.16" />
+    {/* Fahrradrahmen */}
+    <path d="M5.5 17.6h5.5l4.4-5.4H9.4L5.5 17.6Z" />
+    {/* Sattel & Lenker */}
+    <path d="M11 17.6 8.8 10.4M7.2 10.4h3.2" />
+    <path d="M18.5 17.6 15.2 10.2h2.5" />
+    {/* Akku am Unterrohr */}
+    <line x1="12.2" y1="16" x2="14.3" y2="13.4" strokeWidth="3.2" strokeOpacity="0.55" />
+    {/* Elektro-Plakette mit Blitz oben mittig */}
+    <circle cx="12" cy="5.2" r="3.8" fill="currentColor" stroke="none" />
+    <path d="M12.5 2.7 10.5 5.5h1.6l-.6 2.2 2-2.8h-1.6l.6-2.2Z" fill="#ffffff" stroke="none" />
+  </svg>
+);
+
+// Sozialvorschriften: LKW kombiniert mit Uhr-Plakette (Lenk- & Ruhezeiten)
+const SozialIcon = ({ className }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    {/* LKW-Kofferaufbau */}
+    <rect x="2" y="9.2" width="11.5" height="8.8" rx="1.4" fill="currentColor" fillOpacity="0.15" />
+    <line x1="4.4" y1="12.5" x2="11" y2="12.5" strokeWidth="1.3" strokeOpacity="0.55" />
+    {/* LKW-Führerhaus */}
+    <path d="M13.5 18v-5.8h3.7l2.9 2.6V18h-6.6Z" fill="currentColor" fillOpacity="0.22" />
+    {/* Räder */}
+    <circle cx="6.2" cy="19.6" r="1.9" fill="currentColor" fillOpacity="0.24" />
+    <circle cx="17.2" cy="19.6" r="1.9" fill="currentColor" fillOpacity="0.24" />
+    {/* Uhr-Plakette oben rechts (Lenk- & Ruhezeiten) */}
+    <circle cx="17.8" cy="6.2" r="4.4" fill="currentColor" stroke="none" />
+    <circle cx="17.8" cy="6.2" r="2.9" stroke="#ffffff" strokeWidth="1.2" fill="none" />
+    <path d="M17.8 4.6v1.7l1.2.8" stroke="#ffffff" strokeWidth="1.3" />
+  </svg>
+);
+
 // --- FAHRZEUGAUFBAU GRAFIKEN (NIEDERZURREN) ---
 const VanBoxSvg = ({ className = "w-28 h-12" }) => (
   <svg viewBox="0 0 190 78" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -9287,52 +9369,131 @@ const ESCOOTER_TUNING_MODELS = [
       case 'sitz':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Kindersitz-Kontur */}
-            <path d="M36 14 C36 10 42 10 46 14 L52 44 H76 C80 44 82 47 82 51 V56 H42 C36 56 32 52 32 46 L30 22 C30 16 32 14 36 14 Z" fill="#fce7f3" stroke="#db2777" strokeWidth="2.2" strokeLinejoin="round" />
-            {/* Gurtverlauf */}
-            <path d="M44 22 L66 44 M54 22 L46 44" stroke="#1e293b" strokeWidth="2.4" strokeLinecap="round" />
-            <circle cx="53" cy="34" r="3" fill="#dc2626" />
-            {/* 150 cm / 12 J. Badge */}
-            <rect x="86" y="16" width="44" height="38" rx="6" fill="#ffffff" stroke="#ec4899" strokeWidth="1.8" />
-            <text x="108" y="31" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#be185d">&lt; 150 cm</text>
-            <text x="108" y="40" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#94a3b8">UND</text>
-            <text x="108" y="49" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#be185d">&lt; 12 J.</text>
+            {/* ISOFIX-Basis / Sockel */}
+            <rect x="20" y="55" width="52" height="7" rx="3" fill="#334155" />
+            <rect x="14" y="57.5" width="9" height="3.5" rx="1" fill="#64748b" />
+            {/* Kindersitz-Schale mit Kopfstütze & Seitenwange */}
+            <path
+              d="M23 11 C23 8 27 7 32 7 C37 7 40 9.5 41 14 L45 36 C46 40 49 42 54 42 H67 C71 42 74 45 74 49 V55 H31 C25 55 21 51 20 45 L17 19 C16.5 14 19 11 23 11 Z"
+              fill="#fbcfe8"
+              stroke="#be185d"
+              strokeWidth="2.1"
+              strokeLinejoin="round"
+            />
+            {/* Innenpolster / Rückenlehne */}
+            <path
+              d="M26 15 C28 13 33 13 35 16 L39 39 C40 43 44 46 49 46 H65"
+              stroke="#db2777"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeOpacity="0.65"
+            />
+            {/* Kind-Silhouette im Sitz */}
+            <circle cx="48" cy="21" r="6" fill="#be185d" fillOpacity="0.22" stroke="#be185d" strokeWidth="1.8" />
+            <path
+              d="M42 30 C42 28 45 27 49 27 C53 27 56 29 56 34 V42 H43 Z"
+              fill="#be185d"
+              fillOpacity="0.18"
+              stroke="#be185d"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            {/* 5-Punkt-Gurt & zentrales Gurtschloss */}
+            <path d="M40 28 L49 38 M55 29 L49 38 M49 38 V44" stroke="#1e293b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="46.2" y="35.5" width="5.6" height="5" rx="1.2" fill="#e11d48" stroke="#ffffff" strokeWidth="0.9" />
+            {/* Info-Plakette rechts (< 150 cm UND < 12 J.) */}
+            <rect x="82" y="13" width="48" height="46" rx="7" fill="#ffffff" stroke="#ec4899" strokeWidth="1.8" />
+            <rect x="82" y="13" width="48" height="12" rx="6" fill="#fce7f3" />
+            <text x="106" y="21.5" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#9d174d">PFLICHT</text>
+            <text x="106" y="34.5" textAnchor="middle" fontSize="8.8" fontWeight="900" fill="#be185d">&lt; 150 cm</text>
+            <text x="106" y="43.5" textAnchor="middle" fontSize="6.2" fontWeight="800" fill="#94a3b8">UND</text>
+            <text x="106" y="53" textAnchor="middle" fontSize="8.8" fontWeight="900" fill="#be185d">&lt; 12 J.</text>
           </svg>
         );
       case 'helm':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Motorradhelm */}
-            <path d="M22 46 C22 22 38 12 56 12 C74 12 86 24 86 42 C86 50 80 56 70 56 H32 C26 56 22 52 22 46 Z" fill="#e0e7ff" stroke="#3730a3" strokeWidth="2.2" />
-            {/* Visier */}
-            <path d="M56 24 H82 C84 29 84 35 82 39 H56 C52 39 50 35 50 31.5 C50 27 52 24 56 24 Z" fill="#1e293b" />
-            {/* ECE 22 Plakette */}
-            <circle cx="110" cy="36" r="16" fill="#ffffff" stroke="#4f46e5" strokeWidth="2" />
-            <text x="110" y="34" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#3730a3">ECE</text>
-            <text x="110" y="44" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#4f46e5">R 22</text>
+            {/* Integral-Motorradhelm (Schale mit Kinnpartie) */}
+            <path
+              d="M17 44 C15 24 29 10 49 10 C67 10 80 19 83 34 L86 45 C87 50 83 54 77 55 L52 57 C39 58 26 57 20 53 C17.5 51 17 48 17 44 Z"
+              fill="#e0e7ff"
+              stroke="#312e81"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            {/* Dekorstreifen oben auf der Helmschale */}
+            <path d="M27 20 C37 13 54 12 67 17" stroke="#6366f1" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.6" />
+            {/* Konturiertes Visier */}
+            <path
+              d="M52 24 C63 23 75 25 81 30 L83 39 C75 41 62 41 53 39 C49 38 47 34 48 29 C48.5 26 50 24.3 52 24 Z"
+              fill="#1e293b"
+              stroke="#0f172a"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            {/* Visier-Lichtreflex */}
+            <path d="M55 27.5 L72 28.5" stroke="#93c5fd" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.8" />
+            {/* Visier-Gelenk & Kinnbelüftung */}
+            <circle cx="44" cy="34" r="3" fill="#ffffff" stroke="#312e81" strokeWidth="1.6" />
+            <path d="M68 48 H79" stroke="#312e81" strokeWidth="2" strokeLinecap="round" />
+            {/* Nackenpolster / Unterkante */}
+            <path d="M21 53 C34 57 52 57 74 55" stroke="#312e81" strokeWidth="3.2" strokeLinecap="round" />
+            {/* ECE R 22 Prüfsiegel rechts */}
+            <circle cx="111" cy="36" r="18" fill="#ffffff" stroke="#4f46e5" strokeWidth="2.1" />
+            <circle cx="111" cy="36" r="14.5" stroke="#c7d2fe" strokeWidth="1.2" strokeDasharray="2.5 2" />
+            <text x="111" y="34" textAnchor="middle" fontSize="9.2" fontWeight="900" fill="#312e81">ECE</text>
+            <text x="111" y="44.5" textAnchor="middle" fontSize="7.8" fontWeight="800" fill="#4f46e5">R 22</text>
           </svg>
         );
       case 'ausnahmen':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
-            {/* Sicherheitsgurt diagonal */}
-            <rect x="22" y="14" width="46" height="44" rx="8" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
-            <line x1="28" y1="20" x2="62" y2="52" stroke="#1e293b" strokeWidth="6" strokeLinecap="round" />
-            <rect x="40" y="31" width="12" height="10" rx="2" fill="#dc2626" />
-            {/* Info-Ausnahme rechts */}
-            <rect x="78" y="16" width="48" height="40" rx="6" fill="#ffffff" stroke="#d97706" strokeWidth="1.8" />
-            <text x="102" y="31" textAnchor="middle" fontSize="8" fontWeight="900" fill="#b45309">§ 21a (1)</text>
-            <text x="102" y="42" textAnchor="middle" fontSize="7" fontWeight="700" fill="#78350f">Paket · Bus</text>
-            <text x="102" y="51" textAnchor="middle" fontSize="7" fontWeight="700" fill="#78350f">Schrittg.</text>
+            {/* Autositz mit angeschnallter Person */}
+            <rect x="14" y="10" width="56" height="52" rx="10" fill="#fef3c7" stroke="#d97706" strokeWidth="1.9" />
+            {/* Kopfstütze & Kopf */}
+            <rect x="27" y="14" width="18" height="10" rx="3" fill="#fde68a" stroke="#b45309" strokeWidth="1.3" />
+            <circle cx="36" cy="24" r="6" fill="#ffffff" stroke="#78350f" strokeWidth="1.8" />
+            {/* Oberkörper */}
+            <path
+              d="M23 56 V41 C23 35 28 32 36 32 C44 32 49 35 49 41 V56"
+              fill="#ffffff"
+              stroke="#78350f"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* 3-Punkt-Sicherheitsgurt diagonal + Beckengurt */}
+            <line x1="25" y1="33" x2="48" y2="52" stroke="#1e293b" strokeWidth="5" strokeLinecap="round" />
+            <line x1="24" y1="52" x2="49" y2="52" stroke="#1e293b" strokeWidth="3.5" strokeLinecap="round" />
+            {/* Markantes Gurtschloss mit rotem Auslöser */}
+            <rect x="49" y="46" width="14" height="11" rx="2.2" fill="#334155" stroke="#0f172a" strokeWidth="1.3" />
+            <rect x="52" y="48.5" width="8" height="4.5" rx="1" fill="#ef4444" />
+            {/* Paragrafen-Karte rechts (§ 21a Abs. 1) */}
+            <rect x="77" y="13" width="52" height="46" rx="7" fill="#ffffff" stroke="#d97706" strokeWidth="1.8" />
+            <rect x="77" y="13" width="52" height="14" rx="6" fill="#fef3c7" />
+            <text x="103" y="23" textAnchor="middle" fontSize="8" fontWeight="900" fill="#92400e">§ 21a (1)</text>
+            <text x="103" y="37" textAnchor="middle" fontSize="7" fontWeight="800" fill="#78350f">Paket · Bus</text>
+            <text x="103" y="48" textAnchor="middle" fontSize="7" fontWeight="800" fill="#78350f">Schrittg.</text>
           </svg>
         );
       case 'tatbestande':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
-            <rect x="16" y="14" width="108" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" strokeWidth="2" />
-            <text x="70" y="31" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#1e293b">121172 · 121600</text>
-            <rect x="34" y="38" width="72" height="14" rx="4" fill="#dc2626" />
-            <text x="70" y="48" textAnchor="middle" fontSize="8" fontWeight="900" fill="#ffffff">15 € – 70 € · 1 Pkt</text>
+            {/* Richterhammer links */}
+            <g transform="rotate(-38 35 34)">
+              <rect x="22" y="19" width="24" height="13" rx="3" fill="#fee2e2" stroke="#b91c1c" strokeWidth="2.1" />
+              <line x1="27" y1="19.5" x2="27" y2="31.5" stroke="#b91c1c" strokeWidth="1.6" />
+              <line x1="41" y1="19.5" x2="41" y2="31.5" stroke="#b91c1c" strokeWidth="1.6" />
+              <rect x="31.2" y="32" width="5.6" height="23" rx="2.4" fill="#991b1b" />
+            </g>
+            {/* Schlagblock */}
+            <rect x="13" y="54" width="28" height="6" rx="2.5" fill="#7f1d1d" />
+            {/* Bußgeld-Karte rechts */}
+            <rect x="57" y="12" width="72" height="48" rx="8" fill="#ffffff" stroke="#dc2626" strokeWidth="2" />
+            <rect x="57" y="12" width="72" height="14" rx="7" fill="#fee2e2" />
+            <text x="93" y="22" textAnchor="middle" fontSize="7.5" fontWeight="900" fill="#991b1b">BKAT · TBNR</text>
+            <text x="93" y="36.5" textAnchor="middle" fontSize="8.8" fontWeight="900" fontFamily="monospace" fill="#1e293b">121172 · 121600</text>
+            <rect x="65" y="42" width="56" height="13" rx="4" fill="#dc2626" />
+            <text x="93" y="51" textAnchor="middle" fontSize="7.6" fontWeight="900" fill="#ffffff">15–70 € · 1 Pkt</text>
           </svg>
         );
       default:
@@ -9370,7 +9531,9 @@ const ESCOOTER_TUNING_MODELS = [
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
             <rect x="10" y="18" width="120" height="36" rx="4" fill="#ffffff" stroke="#0f172a" strokeWidth="2.4" />
-            <text x="58" y="42" textAnchor="middle" fontSize="14" fontWeight="900" fontFamily="monospace" fill="#0f172a">FR 123A</text>
+            <rect x="10" y="18" width="13" height="36" rx="3" fill="#1d4ed8" />
+            <text x="16.5" y="47" textAnchor="middle" fontSize="9" fontWeight="900" fill="#ffffff">D</text>
+            <text x="64" y="42" textAnchor="middle" fontSize="14" fontWeight="900" fontFamily="monospace" fill="#0f172a">FR 123A</text>
             {/* Rotes Ablaufdatum-Feld */}
             <rect x="106" y="18" width="24" height="36" rx="2" fill="#dc2626" stroke="#0f172a" strokeWidth="1.8" />
             <text x="118" y="29" textAnchor="middle" fontSize="7" fontWeight="900" fill="#ffffff">30</text>
@@ -9610,7 +9773,7 @@ const ESCOOTER_TUNING_MODELS = [
 
   // Zentrale Liste aller Handbuch-Themen (für Übersicht, Menü, Header-Titel & globale Startseiten-Suche)
   const KNOWLEDGE_TOPICS = [
-      { id: 'blut', label: 'Blutentnahme', icon: Syringe, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
+      { id: 'blut', label: 'Blutentnahme', icon: BloodSampleIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
       { id: 'btm', label: 'BtM-Mengen', icon: BtmIcon, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
       { id: 'einziehung', label: 'Einziehung', icon: ConfiscationIcon, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
       { id: 'escooter', label: 'E-Scooter', icon: EscooterIcon, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
@@ -9620,12 +9783,12 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'kcang', label: 'KCanG (Cannabis)', icon: CannabisLeafIcon, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
       { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: SeatBeltHelmetIcon, color: 'text-pink-500', bg: 'bg-pink-50', keywords: 'kindersitzpflicht 150 cm 12 jahre gurtpflicht ausnahmen helmpflicht ece 22 i-size' },
       { id: 'kz', label: 'Kennzeichen', icon: LicensePlateIcon, color: 'text-cyan-500', bg: 'bg-cyan-50', keywords: 'kurzzeitkennzeichen ausfuhrkennzeichen rote kennzeichen oldtimer versicherungskennzeichen fzv probefahrt überführung' },
-      { id: 'lasi', label: 'Ladungssicherung', icon: LashingStrapIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', keywords: 'vdi 2700 ablegereife gurte ketten antirutschmatte kippgefahr code l xl formschluss reibwert' },
-      { id: 'ebike', label: 'Pedelec & E-Bike', icon: Bike, color: 'text-green-500', bg: 'bg-green-50', keywords: 'pedelec s-pedelec 25 45 kmh mofa fahrrad helmpflicht radweg' },
+      { id: 'lasi', label: 'Ladungssicherung', icon: LasiKnowledgeIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', keywords: 'vdi 2700 ablegereife gurte ketten antirutschmatte kippgefahr code l xl formschluss reibwert' },
+      { id: 'ebike', label: 'Pedelec & E-Bike', icon: EbikeIcon, color: 'text-green-500', bg: 'bg-green-50', keywords: 'pedelec s-pedelec 25 45 kmh mofa fahrrad helmpflicht radweg' },
       { id: 'pkw', label: 'PKW-Transporter', icon: CarTransporterIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'vdi 2700 blatt 8.1 verladebild radkeil vorleger autotransporter mulde brille' },
       { id: 'rauchverbot', label: 'Rauchverbot', icon: NoSmokingIcon, color: 'text-slate-500', bg: 'bg-slate-100', keywords: 'lnrschg bw nichtraucherschutz spielplatz haltestelle e-zigarette' },
       { id: 'reifen', label: 'Reifen', icon: TireIcon, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
-      { id: 'sozial', label: 'Sozialvorschriften', icon: Truck, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
+      { id: 'sozial', label: 'Sozialvorschriften', icon: SozialIcon, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: TaxiIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
       { id: 'unfall', label: 'Unfall', icon: AccidentIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
       { id: 'waffg', label: 'Waffengesetz', icon: WaffgIcon, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
@@ -9929,7 +10092,7 @@ const ESCOOTER_TUNING_MODELS = [
                 <div className="space-y-4">
                     <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <div className="flex items-center gap-2 mb-4 text-teal-700 pb-2 border-b border-slate-50">
-                            <Syringe className="w-5 h-5" />
+                            <BloodSampleIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Hinweise zur Blutentnahme</h3>
                         </div>
                         
@@ -10240,7 +10403,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-green-50 text-green-600 shrink-0">
-                                    <Bike className="w-5 h-5" />
+                                    <EbikeIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Pedelec &amp; E-Bike</h3>
@@ -10281,7 +10444,7 @@ const ESCOOTER_TUNING_MODELS = [
                         {ebikeView === 'pedelec25' && (
                             <div className="animate-in fade-in">
                                 <div className="flex items-center gap-2 mb-4 text-green-700 pb-2 border-b border-slate-50">
-                                    <Bike className="w-5 h-5" />
+                                    <EbikeIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">Pedelec (bis 25 km/h)</h3>
                                 </div>
                                 
@@ -10499,14 +10662,6 @@ const ESCOOTER_TUNING_MODELS = [
                             <h3 className="font-black uppercase tracking-wide text-xs">Nicht geringe Mengen (KCanG &amp; BtMG)</h3>
                         </div>
 
-                        <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl mb-4 text-xs text-emerald-900 leading-relaxed">
-                            <strong className="block text-emerald-800 uppercase mb-1">Cannabis (§ 34 Abs. 3 S. 2 Nr. 4 KCanG – kein BtM mehr seit 01.04.2024)</strong>
-                            Verbindlicher Wirkstoffgrenzwert: <strong>7,5 g reines THC</strong>. Der BGH hat diesen Grenzwert ausdrücklich auch für das KCanG bestätigt
-                            <span className="block text-[10px] font-mono text-emerald-700 mt-1">
-                                BGH, Beschl. v. 18.04.2024 – 1 StR 106/24 (sowie Beschl. v. 23.04.2024 – 5 StR 153/24)
-                            </span>
-                        </div>
-
                         <p className="text-[10px] font-bold uppercase text-slate-400 mb-2">
                             Verbindliche BGH-Wirkstoffgrenzwerte &amp; grobe Praxis-Bruttoanhaltswerte:
                         </p>
@@ -10618,13 +10773,14 @@ const ESCOOTER_TUNING_MODELS = [
 
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                                     <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Überhöhe</span>
-                                    <span className="font-black text-slate-800 text-base">ab 4,20 m</span>
+                                    <span className="font-black text-slate-800 text-base block">ab 20 cm Überschreitung</span>
+                                    <span className="text-[10px] text-slate-500 font-medium block mt-0.5">(ab 4,20 m bei Regelhöhe 4,00 m)</span>
                                 </div>
 
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                                     <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Überbreite</span>
-                                    <span className="font-black text-slate-800 text-sm block">über zul. Maß (ohne Genehmigung)</span>
-                                    <span className="text-[10px] text-slate-500 font-medium block mt-0.5">(Regelbreite 2,55 m / Kühlfzg. 2,60 m – lokalen Erlass prüfen)</span>
+                                    <span className="font-black text-slate-800 text-base block">ab 20 cm Überschreitung</span>
+                                    <span className="text-[10px] text-slate-500 font-medium block mt-0.5">(ab 2,75 m bei 2,55 m / ab 2,80 m bei Kühlfzg. 2,60 m)</span>
                                 </div>
 
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
@@ -10920,13 +11076,8 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                    </div>
-
-                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl flex items-start gap-3 shadow-sm text-xs text-indigo-900 font-medium">
-                                        <CreditCard className="w-5 h-5 shrink-0 text-indigo-500 mt-0.5" />
-                                        <div>
-                                             <strong className="block text-indigo-800 text-sm mb-1">Fahrerlaubnis Klasse B zwingend erforderlich</strong>
-                                             Zum Führen eines solchen Fahrzeugs ist nach vertretener Rechtsauffassung zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
+                                        <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
+                                            <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>70 €</strong>, <strong>1 Pkt.</strong>) <span className="text-red-700/80">| Halter: TBNr. 804512 (70 €)</span>
                                         </div>
                                     </div>
 
@@ -10952,7 +11103,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118', cost: '40 €' }, { role: 'Halter', tbnr: '804006', cost: '40 €' }]} />
                                         <BkatRow title="Kleinkraftrad mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '349130', cost: '5 €' }, { role: 'Halter', tbnr: '331054', cost: '15 €' }]} />
                                         <BkatRow title="Kleinkraftrad mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '355000', cost: '15 €' }, { role: 'Halter', tbnr: '331006', cost: '25 €' }]} />
-                                        <BkatRow title="Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
+                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
                                         <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100', cost: '5 €' }]} />
                                         <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100', cost: '55 €' }]} />
                                         <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154', cost: '15 €' }]} />
@@ -11010,13 +11161,8 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                    </div>
-
-                                    <div className="bg-indigo-50 border border-indigo-200 p-3 rounded-xl flex items-start gap-3 shadow-sm text-xs text-indigo-900 font-medium">
-                                        <CreditCard className="w-5 h-5 shrink-0 text-indigo-500 mt-0.5" />
-                                        <div>
-                                             <strong className="block text-indigo-800 text-sm mb-1">Fahrerlaubnis Klasse B zwingend erforderlich</strong>
-                                             Zum Führen eines solchen Fahrzeugs ist nach vertretener Rechtsauffassung zwingend die FE-Klasse B erforderlich. Hintergrund ist, dass die Fahrerlaubnisklassen AM, A1, A2 und A voraussetzen, dass die jeweiligen Kraftfahrzeuge einen Sitzplatz aufweisen (siehe VO (EG) 168/2013). Selbiges gilt für eine Mofa-Prüfbescheinigung.
+                                        <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
+                                            <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>70 €</strong>, <strong>1 Pkt.</strong>) <span className="text-red-700/80">| Halter: TBNr. 804512 (70 €)</span>
                                         </div>
                                     </div>
 
@@ -11045,7 +11191,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118', cost: '40 €' }, { role: 'Halter', tbnr: '804006', cost: '40 €' }]} />
                                         <BkatRow title="Kleinkraftrad mit defektem Licht (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '5 €' }, { role: 'Halter', tbnr: '331006', cost: '15 €' }]} />
                                         <BkatRow title="Kleinkraftrad mit defekter Klingel (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '15 €' }, { role: 'Halter', tbnr: '331006', cost: '25 €' }]} />
-                                        <BkatRow title="Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
+                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
                                         <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100', cost: '5 €' }]} />
                                         <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100', cost: '55 €' }]} />
                                         <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154', cost: '15 €' }]} />
@@ -11309,7 +11455,7 @@ const ESCOOTER_TUNING_MODELS = [
                             <h3 className="font-black uppercase tracking-wide text-xs">Hauptuntersuchung (HU)</h3>
                         </div>
 
-                        {/* Plaketten-Farben (2026 - 2032) */}
+                        {/* Plaketten-Farben (2026 - 2031) */}
                         <div className="flex overflow-x-auto gap-4 pb-4 mb-2 px-2 custom-scrollbar" style={{ WebkitOverflowScrolling: 'touch' }}>
                             {[
                                 { year: 2026, bg: 'bg-blue-400', short: '26' },
@@ -11317,8 +11463,7 @@ const ESCOOTER_TUNING_MODELS = [
                                 { year: 2028, bg: 'bg-[#8B4513]', short: '28' }, // Braun
                                 { year: 2029, bg: 'bg-pink-300', short: '29' },  // Rosa
                                 { year: 2030, bg: 'bg-green-500', short: '30' },
-                                { year: 2031, bg: 'bg-orange-500', short: '31' },
-                                { year: 2032, bg: 'bg-blue-400', short: '32' }
+                                { year: 2031, bg: 'bg-orange-500', short: '31' }
                             ].map((plakette) => (
                                 <div key={plakette.year} className="flex flex-col items-center gap-1.5 shrink-0">
                                     <div className={`w-10 h-10 rounded-full ${plakette.bg} border-2 border-slate-800 shadow-sm flex items-center justify-center font-bold text-slate-800 text-[10px] relative`}>
@@ -12087,7 +12232,7 @@ const ESCOOTER_TUNING_MODELS = [
                         <div className="space-y-3 animate-in fade-in">
                             <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 shrink-0">
-                                    <LashingStrapIcon className="w-5 h-5" />
+                                    <LasiKnowledgeIcon className="w-5 h-5" />
                                 </div>
                                 <div>
                                     <h3 className="font-black text-slate-800 text-xs uppercase tracking-wide">Ladungssicherung (VDI 2700)</h3>
@@ -12127,7 +12272,7 @@ const ESCOOTER_TUNING_MODELS = [
                             {/* Allgemein & Verdrehschutz */}
                             <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                                 <div className="flex items-center gap-2 mb-4 text-teal-700 pb-2 border-b border-slate-50">
-                                    <LashingStrapIcon className="w-5 h-5" />
+                                    <LasiKnowledgeIcon className="w-5 h-5" />
                                     <h3 className="font-black uppercase tracking-wide text-xs">LaSi - Allgemein & Verdrehschutz</h3>
                                 </div>
                                 <ol className="space-y-3 text-sm text-slate-700 font-medium list-decimal list-inside">
@@ -13082,7 +13227,7 @@ const ESCOOTER_TUNING_MODELS = [
                     {sozialView === 'gueterverkehr' && (
                         <div className="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4 animate-in fade-in">
                             <div className="flex items-center gap-2 text-orange-600 pb-2 border-b border-slate-100">
-                                <Clock className="w-5 h-5 shrink-0" />
+                                <SozialIcon className="w-5 h-5 shrink-0" />
                                 <h3 className="font-black uppercase tracking-wide text-xs">Lenk- und Ruhezeiten (VO (EG) 561/2006 &amp; FPersV)</h3>
                             </div>
 
