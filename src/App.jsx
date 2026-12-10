@@ -13,7 +13,7 @@ import {
 // SCHRITT FÜR VS CODE / VERCEL:
 // Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
 import tatbestaendeData from './Tatbestaende.json';
-//const tatbestaendeData = [];
+const tatbestaendeData = [];
 // ============================================================================
 
 // --- THEME & DATETIME CONTEXT ---
@@ -9295,6 +9295,8 @@ const ESCOOTER_TUNING_MODELS = [
   // UNFALL – ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN (OHNE SLIDER, WIE WAFFG)
   // ============================================================================
   const UNFALL_CATEGORIES = [
+    { id: 'bremsspur', label: 'Bremsspur → v₀', subtitle: 'Ausgangsgeschwindigkeit aus Bremsspur', badge: 'Rechner', accent: 'bg-red-50 border-red-100', badgeColor: 'bg-red-100 text-red-700' },
+    { id: 'driftspur', label: 'Driftspur → v', subtitle: 'Kurvengeschwindigkeit (Sehne & Pfeilhöhe)', badge: 'Rechner', accent: 'bg-emerald-50 border-emerald-100', badgeColor: 'bg-emerald-100 text-emerald-700' },
     { id: 'monobild', label: 'Monobildverfahren', subtitle: 'Maschenmaße, Hochstativ & Drohne', badge: 'Vermessung', accent: 'bg-blue-50 border-blue-100', badgeColor: 'bg-blue-100 text-blue-700' },
     { id: 'pkw_person', label: 'PKW vs. Person', subtitle: 'Anstoßphasen, Wurfweite & Abwicklung', badge: 'Fußgänger-VU', accent: 'bg-orange-50 border-orange-100', badgeColor: 'bg-orange-100 text-orange-800' },
     { id: 'fotografie', label: 'Fotografie (Lumix)', subtitle: 'FZ 1000: ISO, Blende & Zeit', badge: 'Lumix FZ 1000', accent: 'bg-indigo-50 border-indigo-100', badgeColor: 'bg-indigo-100 text-indigo-700' }
@@ -9302,6 +9304,51 @@ const ESCOOTER_TUNING_MODELS = [
 
   const UnfallCategorySvg = ({ id, className = 'w-full h-16' }) => {
     switch (id) {
+      case 'bremsspur':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Fahrbahn */}
+            <line x1="8" y1="50" x2="132" y2="50" stroke="#475569" strokeWidth="1.8" />
+            {/* Schwellweg gestrichelt */}
+            <line x1="20" y1="48" x2="46" y2="48" stroke="#f59e0b" strokeWidth="2.8" strokeDasharray="3 2" />
+            {/* Bremsspur schwarz */}
+            <line x1="46" y1="48" x2="108" y2="48" stroke="#0f172a" strokeWidth="3.6" />
+            {/* Geisterfahrzeug links */}
+            <path d="M14 46 V39 L19 33 H32 L38 39 L43 41 V46 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="1.4" strokeLinejoin="round" />
+            <circle cx="20" cy="46" r="3" fill="#94a3b8" />
+            <circle cx="36" cy="46" r="3" fill="#94a3b8" />
+            {/* Fahrzeug im Stillstand rechts */}
+            <path d="M98 46 V39 L103 33 H116 L122 39 L127 41 V46 Z" fill="#ffffff" stroke="#0f172a" strokeWidth="1.6" strokeLinejoin="round" />
+            <circle cx="104" cy="46" r="3" fill="#0f172a" />
+            <circle cx="120" cy="46" r="3" fill="#0f172a" />
+            {/* Trennlinien */}
+            <line x1="46" y1="22" x2="46" y2="56" stroke="#dc2626" strokeWidth="1.3" strokeDasharray="2.5 2" />
+            <line x1="108" y1="22" x2="108" y2="56" stroke="#059669" strokeWidth="1.3" strokeDasharray="2.5 2" />
+            {/* Maßpfeil Bremsspur */}
+            <line x1="48" y1="60" x2="106" y2="60" stroke="#dc2626" strokeWidth="1.8" />
+            <text x="77" y="18" textAnchor="middle" fontSize="8" fontWeight="900" fill="#b91c1c">v = √(2·a·s)</text>
+          </svg>
+        );
+      case 'driftspur':
+        return (
+          <svg viewBox="0 0 140 72" className={className} fill="none">
+            {/* Bogenförmige Driftspur */}
+            <path d="M18 44 Q70 12 122 44" stroke="#0f172a" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+            <path d="M24 50 Q70 22 116 50" stroke="#64748b" strokeWidth="1.6" strokeDasharray="4 2.5" fill="none" />
+            {/* Sehne S */}
+            <line x1="24" y1="40" x2="116" y2="40" stroke="#2563eb" strokeWidth="2" />
+            <circle cx="24" cy="40" r="2.8" fill="#2563eb" />
+            <circle cx="116" cy="40" r="2.8" fill="#2563eb" />
+            {/* Pfeilhöhe h */}
+            <line x1="70" y1="28" x2="70" y2="40" stroke="#dc2626" strokeWidth="2" />
+            <circle cx="70" cy="28" r="2.5" fill="#dc2626" />
+            {/* Radius-Linien */}
+            <line x1="24" y1="40" x2="70" y2="64" stroke="#10b981" strokeWidth="1.3" strokeDasharray="3 2" />
+            <line x1="116" y1="40" x2="70" y2="64" stroke="#10b981" strokeWidth="1.3" strokeDasharray="3 2" />
+            <circle cx="70" cy="64" r="2.6" fill="#059669" />
+            <text x="70" y="15" textAnchor="middle" fontSize="8" fontWeight="900" fill="#047857">v = √(a_q · R)</text>
+          </svg>
+        );
       case 'monobild':
         return (
           <svg viewBox="0 0 140 72" className={className} fill="none">
@@ -9780,6 +9827,612 @@ const ESCOOTER_TUNING_MODELS = [
         return null;
     }
   };
+
+  // ============================================================================
+  // UNFALLRECHNER: BREMSSPUR & KONTROLLIERTE DRIFTSPUR (OHNE ZUSATZEINGABEN)
+  // ============================================================================
+  const BREMSSPUR_DECEL_OPTIONS = [
+    { id: 'asphalt_trocken_pkw', val: 7.5, label: 'Asphalt trocken – PKW (Standard) (7,5 m/s²)' },
+    { id: 'asphalt_trocken_pkw_mod', val: 8.0, label: 'Asphalt trocken – PKW modern / sportlich (8,0 m/s²)' },
+    { id: 'asphalt_trocken_lkw', val: 6.0, label: 'Asphalt trocken – LKW (6,0 m/s²)' },
+    { id: 'asphalt_trocken_krad', val: 6.5, label: 'Asphalt trocken – Kraftrad (6,5 m/s²)' },
+    { id: 'asphalt_nass_pkw', val: 5.5, label: 'Asphalt nass – PKW (5,5 m/s²)' },
+    { id: 'asphalt_nass_lkw', val: 4.5, label: 'Asphalt nass – LKW (4,5 m/s²)' },
+    { id: 'pflaster_trocken', val: 5.5, label: 'Kopfsteinpflaster trocken (5,5 m/s²)' },
+    { id: 'pflaster_nass', val: 3.5, label: 'Kopfsteinpflaster nass (3,5 m/s²)' },
+    { id: 'schotter', val: 4.5, label: 'Schotter / unbefestigt (4,5 m/s²)' },
+    { id: 'schnee', val: 2.5, label: 'Festgefahrener Schnee (2,5 m/s²)' },
+    { id: 'glatteis', val: 1.2, label: 'Glatteis (1,2 m/s²)' }
+  ];
+
+  const DRIFTSPUR_LAT_OPTIONS = [
+    { id: 'asphalt_trocken_pkw', val: 7.0, label: 'Asphalt trocken – PKW Normal (7,0 m/s²)' },
+    { id: 'asphalt_trocken_sport', val: 8.0, label: 'Asphalt trocken – PKW sportlich / Breitreifen (8,0 m/s²)' },
+    { id: 'asphalt_trocken_lkw', val: 5.0, label: 'Asphalt trocken – LKW / Transporter (5,0 m/s²)' },
+    { id: 'asphalt_nass_pkw', val: 5.0, label: 'Asphalt nass – PKW (5,0 m/s²)' },
+    { id: 'pflaster_trocken', val: 5.0, label: 'Kopfsteinpflaster trocken (5,0 m/s²)' },
+    { id: 'pflaster_nass', val: 3.2, label: 'Kopfsteinpflaster nass (3,2 m/s²)' },
+    { id: 'schotter', val: 4.0, label: 'Schotter / unbefestigt (4,0 m/s²)' },
+    { id: 'schnee', val: 2.2, label: 'Festgefahrener Schnee (2,2 m/s²)' },
+    { id: 'glatteis', val: 1.2, label: 'Glatteis (1,2 m/s²)' }
+  ];
+
+  function UnfallBremsspurCalculator() {
+    const dateTime = useDateTime();
+    const [distanceStr, setDistanceStr] = useState('');
+    const [selectedOptionId, setSelectedOptionId] = useState('asphalt_trocken_pkw');
+    const [customDecelStr, setCustomDecelStr] = useState('');
+
+    const selectedOption = BREMSSPUR_DECEL_OPTIONS.find(o => o.id === selectedOptionId) || null;
+    const decel = selectedOptionId === 'CUSTOM'
+      ? parseFloat(String(customDecelStr).replace(',', '.'))
+      : (selectedOption ? selectedOption.val : 7.5);
+    const distance = parseFloat(String(distanceStr).replace(',', '.'));
+
+    const isValid = !isNaN(distance) && distance > 0 && !isNaN(decel) && decel > 0;
+    const schwellzeit = 0.2; // Standard-Schwellzeit t_s = 0,2 s (ohne zusätzliches Eingabefeld)
+
+    const calc = React.useMemo(() => {
+      if (!isValid) return null;
+      const vSpurMs = Math.sqrt(2 * decel * distance);
+      const vSpurKmh = vSpurMs * 3.6;
+      const v0Ms = vSpurMs + (decel * schwellzeit) / 2;
+      const v0Kmh = v0Ms * 3.6;
+      const schwellwegM = v0Ms * schwellzeit - (decel * schwellzeit * schwellzeit) / 6;
+      const bremszeitS = vSpurMs / decel;
+      return {
+        vSpurMs,
+        vSpurKmh,
+        v0Ms,
+        v0Kmh,
+        schwellwegM,
+        bremszeitS
+      };
+    }, [isValid, decel, distance]);
+
+    const fmt = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
+    const decelLabel = selectedOptionId === 'CUSTOM'
+      ? `Eigener Wert (${!isNaN(decel) && decel > 0 ? fmt(decel, 1) : '-'} m/s²)`
+      : (selectedOption ? selectedOption.label : '-');
+
+    return (
+      <div className="space-y-3 animate-in fade-in">
+        {/* Versteckter PDF-Protokoll-Container */}
+        {calc && (
+          <div className="print-only print-container">
+            <h1 className="print-title">Unfallberechnung: Bremsspur → Ausgangsgeschwindigkeit</h1>
+            <div className="print-meta">Erstellt am: {dateTime}</div>
+
+            <h2 className="print-section">1. Eingabedaten</h2>
+            <table className="print-table">
+              <tbody>
+                <tr><th>Gemessene Bremsspurlänge (s)</th><td><strong>{fmt(distance, 2)} m</strong></td></tr>
+                <tr><th>Fahrbahnzustand / Verzögerung (a)</th><td><strong>{decelLabel}</strong></td></tr>
+                <tr><th>Angesetzte Standard-Schwellzeit (t_s)</th><td>0,2 s (v_Ende = 0 km/h, ohne Kollision)</td></tr>
+              </tbody>
+            </table>
+
+            <h2 className="print-section">2. Berechnungsergebnis</h2>
+            <div className="print-result-box">
+              <div className="print-result-header">Ermittelte Geschwindigkeit</div>
+              <table className="print-table">
+                <tbody>
+                  <tr><th>Ausgangsgeschwindigkeit v₀ (inkl. Schwellzeit 0,2 s)</th><td><strong>{fmt(calc.v0Kmh, 1)} km/h ({fmt(calc.v0Ms, 2)} m/s)</strong></td></tr>
+                  <tr><th>Geschwindigkeit bei Spurbeginn (v = √(2 · a · s))</th><td><strong>{fmt(calc.vSpurKmh, 1)} km/h ({fmt(calc.vSpurMs, 2)} m/s)</strong></td></tr>
+                  <tr><th>Rechnerischer Schwellweg / Bremszeit auf Spur</th><td>{fmt(calc.schwellwegM, 2)} m / {fmt(calc.bremszeitS, 2)} s</td></tr>
+                </tbody>
+              </table>
+              <div>Hinweis: Unverbindliche Orientierungsrechnung für ebene Fahrbahn bis zum Stillstand (v_Ende = 0).</div>
+            </div>
+          </div>
+        )}
+
+        {/* Hauptkarte exakt wie Screenshot */}
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+          {/* Header */}
+          <div className="flex items-start gap-2.5 pb-3 border-b border-slate-100">
+            <Gauge className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <h3 className="font-black uppercase tracking-wide text-xs sm:text-sm text-red-700 leading-tight">
+                Bremsspur → Ausgangsgeschwindigkeit
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Bremsung bis zum Stillstand (ohne Kollision am Ende)
+              </p>
+            </div>
+          </div>
+
+          {/* Schematische Darstellung */}
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3">
+            <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center mb-2 leading-snug">
+              Schematische Darstellung: Bremsspur ohne Kollision (v<sub>Ende</sub> = 0)
+            </div>
+            <svg viewBox="0 0 340 116" className="w-full h-auto block">
+              {/* Beschriftungen oben */}
+              <text x="52" y="15" textAnchor="middle" fontSize="9" fontWeight="900" fill="#b45309">v₀ (Ausgang)</text>
+              <text x="114" y="15" textAnchor="middle" fontSize="9" fontWeight="900" fill="#dc2626">Spurbeginn</text>
+              <text x="276" y="15" textAnchor="middle" fontSize="9" fontWeight="900" fill="#059669">Stillstand (v = 0)</text>
+
+              {/* Vertikale Referenzlinien */}
+              <line x1="52" y1="21" x2="52" y2="90" stroke="#d97706" strokeWidth="1.6" strokeDasharray="3.5 3" />
+              <line x1="114" y1="21" x2="114" y2="90" stroke="#dc2626" strokeWidth="1.6" strokeDasharray="3.5 3" />
+              <line x1="276" y1="21" x2="276" y2="90" stroke="#059669" strokeWidth="1.6" strokeDasharray="3.5 3" />
+
+              {/* Fahrzeug bei v0 (Start) */}
+              <g transform="translate(42, 46)">
+                <path d="M4,20 V11 L10,3 H28 L37,11 L46,14 V20 Z" fill="#fef3c7" stroke="#d97706" strokeWidth="1.6" strokeLinejoin="round" opacity="0.85" />
+                <circle cx="13" cy="20" r="4.2" fill="#94a3b8" />
+                <circle cx="37" cy="20" r="4.2" fill="#94a3b8" />
+              </g>
+
+              {/* Fahrzeug im Stillstand */}
+              <g transform="translate(266, 46)">
+                <path d="M4,20 V11 L10,3 H28 L37,11 L46,14 V20 Z" fill="#ffffff" stroke="#0f172a" strokeWidth="1.8" strokeLinejoin="round" />
+                <path d="M11,5 H20 V10 H7 Z M22,5 H28 L34,10 H22 Z" fill="#e2e8f0" stroke="#334155" strokeWidth="0.9" />
+                <circle cx="13" cy="20" r="4.5" fill="#0f172a" />
+                <circle cx="13" cy="20" r="1.8" fill="#cbd5e1" />
+                <circle cx="37" cy="20" r="4.5" fill="#0f172a" />
+                <circle cx="37" cy="20" r="1.8" fill="#cbd5e1" />
+              </g>
+
+              {/* Fahrbahnlinie */}
+              <line x1="34" y1="70" x2="326" y2="70" stroke="#334155" strokeWidth="1.8" />
+              {/* Schwellweg gestrichelt */}
+              <line x1="52" y1="67.5" x2="114" y2="67.5" stroke="#f59e0b" strokeWidth="3.2" strokeDasharray="5 4" />
+              {/* Bremsspur dick schwarz */}
+              <line x1="114" y1="67.5" x2="276" y2="67.5" stroke="#0f172a" strokeWidth="4.6" strokeLinecap="round" />
+
+              {/* Maßpfeil Schwellweg */}
+              <line x1="52" y1="86" x2="114" y2="86" stroke="#d97706" strokeWidth="1.8" />
+              <text x="83" y="102" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#b45309">Schwellweg (t_s)</text>
+
+              {/* Maßpfeil Bremsspur */}
+              <line x1="120" y1="86" x2="270" y2="86" stroke="#dc2626" strokeWidth="2" />
+              <polygon points="114,86 122,82.5 122,89.5" fill="#dc2626" />
+              <polygon points="276,86 268,82.5 268,89.5" fill="#dc2626" />
+              <text x="195" y="102" textAnchor="middle" fontSize="9" fontWeight="900" fill="#b91c1c">Bremsspur s (gemessen)</text>
+            </svg>
+          </div>
+
+          {/* Eingabe 1: Gemessene Bremsspurlänge s */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1.5 ml-1">
+              Gemessene Bremsspurlänge s (in Metern)
+            </label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Ruler className="w-4 h-4" />
+              </div>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                min="0"
+                value={distanceStr}
+                onChange={(e) => setDistanceStr(e.target.value)}
+                placeholder="z.B. 24.5"
+                className="w-full pl-10 pr-4 py-2.5 text-base font-medium bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 shadow-sm transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Eingabe 2: Fahrbahnzustand / Verzögerung a */}
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
+              <label className="block text-[11px] font-bold text-slate-500 uppercase">
+                Fahrbahnzustand / Verzögerung a
+              </label>
+              <span className="text-[11px] font-mono font-bold text-red-700 bg-red-50 border border-red-100 px-2 py-0.5 rounded-md shrink-0">
+                {!isNaN(decel) && decel > 0 ? `${fmt(decel, 1)} m/s²` : '— m/s²'}
+              </span>
+            </div>
+
+            {selectedOptionId === 'CUSTOM' ? (
+              <div className="flex gap-1.5">
+                <div className="relative flex-1">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    step="0.1"
+                    min="0"
+                    value={customDecelStr}
+                    onChange={(e) => setCustomDecelStr(e.target.value)}
+                    placeholder="z.B. 7.2"
+                    autoFocus
+                    className="w-full pl-3.5 pr-12 py-2.5 text-base font-semibold bg-white border-2 border-red-500 rounded-xl text-slate-800 focus:outline-none shadow-sm"
+                  />
+                  <span className="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400 pointer-events-none">m/s²</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedOptionId('asphalt_trocken_pkw'); setCustomDecelStr(''); }}
+                  className="px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"
+                  title="Zurück zur Auswahl"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <select
+                value={selectedOptionId}
+                onChange={(e) => setSelectedOptionId(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm font-semibold bg-white border-2 border-red-500 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500/20 shadow-sm cursor-pointer"
+              >
+                {BREMSSPUR_DECEL_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>{opt.label}</option>
+                ))}
+                <option disabled>────────────────────</option>
+                <option value="CUSTOM">Eigener Verzögerungswert (m/s²)...</option>
+              </select>
+            )}
+          </div>
+        </div>
+
+        {/* Ergebniskarte */}
+        {calc && (
+          <div className="space-y-3 animate-in slide-in-from-bottom-3 duration-300">
+            <div className="bg-gradient-to-br from-red-600 to-rose-700 rounded-2xl p-4 text-white shadow-xl">
+              <div className="text-center">
+                <p className="text-[11px] font-bold uppercase tracking-wider opacity-85 mb-1">
+                  Ausgangsgeschwindigkeit v₀ (inkl. t<sub>s</sub> = 0,2 s)
+                </p>
+                <div className="text-5xl font-black tracking-tighter">
+                  {fmt(calc.v0Kmh, 1)} <span className="text-xl font-bold opacity-80">km/h</span>
+                </div>
+                <div className="text-xs font-mono opacity-85 mt-0.5">
+                  ({fmt(calc.v0Ms, 2)} m/s)
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-white/20 grid grid-cols-2 gap-2 text-center">
+                <div className="bg-white/15 rounded-xl p-2">
+                  <div className="text-[10px] uppercase font-bold opacity-80">Ab Spurbeginn (v)</div>
+                  <div className="text-base font-black">{fmt(calc.vSpurKmh, 1)} km/h</div>
+                  <div className="text-[10px] font-mono opacity-80">{fmt(calc.vSpurMs, 2)} m/s</div>
+                </div>
+                <div className="bg-white/15 rounded-xl p-2">
+                  <div className="text-[10px] uppercase font-bold opacity-80">Schwellweg / Bremszeit</div>
+                  <div className="text-base font-black">{fmt(calc.schwellwegM, 1)} m</div>
+                  <div className="text-[10px] font-mono opacity-80">t<sub>B</sub> ≈ {fmt(calc.bremszeitS, 2)} s</div>
+                </div>
+              </div>
+            </div>
+
+            <CalculationToggle>
+              <div className="mt-3 p-3.5 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-2.5 shadow-sm">
+                <div className="flex items-center gap-1.5 font-bold text-slate-500 uppercase text-[10px]">
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>Berechnungsformel (Bremsspur)</span>
+                </div>
+                <div className="font-mono text-[11px] bg-slate-50 border border-slate-100 rounded-xl p-2.5 space-y-1.5">
+                  <div>
+                    <strong>1. Spurbeginn:</strong> v = √(2 · a · s) = √(2 · {fmt(decel, 1)} · {fmt(distance, 2)}) = <strong>{fmt(calc.vSpurMs, 2)} m/s</strong> ({fmt(calc.vSpurKmh, 1)} km/h)
+                  </div>
+                  <div>
+                    <strong>2. Mit Schwellzeit (t<sub>s</sub> = 0,2 s):</strong> v₀ = v + (a · t<sub>s</sub>) / 2 = {fmt(calc.vSpurMs, 2)} + {fmt((decel * schwellzeit) / 2, 2)} = <strong>{fmt(calc.v0Ms, 2)} m/s</strong> ({fmt(calc.v0Kmh, 1)} km/h)
+                  </div>
+                </div>
+                <div className="text-[10px] text-slate-500 flex items-start gap-1.5">
+                  <Info className="w-3.5 h-3.5 shrink-0 text-slate-400 mt-0.5" />
+                  <span>Orientierungswert für ebene Fahrbahn ohne Kollisionsrestgeschwindigkeit (v<sub>Ende</sub> = 0). Ersetzt kein Sachverständigengutachten.</span>
+                </div>
+              </div>
+            </CalculationToggle>
+
+            <PrintButton />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  function UnfallDriftspurCalculator() {
+    const dateTime = useDateTime();
+    const [chordStr, setChordStr] = useState('');
+    const [sagittaStr, setSagittaStr] = useState('');
+    const [sagittaUnit, setSagittaUnit] = useState('cm'); // 'cm' | 'm'
+    const [selectedOptionId, setSelectedOptionId] = useState('asphalt_trocken_pkw');
+    const [customLatStr, setCustomLatStr] = useState('');
+
+    const selectedOption = DRIFTSPUR_LAT_OPTIONS.find(o => o.id === selectedOptionId) || null;
+    const aq = selectedOptionId === 'CUSTOM'
+      ? parseFloat(String(customLatStr).replace(',', '.'))
+      : (selectedOption ? selectedOption.val : 7.0);
+    const chord = parseFloat(String(chordStr).replace(',', '.'));
+    const sagittaRaw = parseFloat(String(sagittaStr).replace(',', '.'));
+    const sagittaM = !isNaN(sagittaRaw) ? (sagittaUnit === 'cm' ? sagittaRaw / 100 : sagittaRaw) : NaN;
+
+    const isValid = !isNaN(chord) && chord > 0 && !isNaN(sagittaM) && sagittaM > 0 && !isNaN(aq) && aq > 0;
+
+    const calc = React.useMemo(() => {
+      if (!isValid) return null;
+      const radiusM = (chord * chord) / (8 * sagittaM) + sagittaM / 2;
+      const vMs = Math.sqrt(aq * radiusM);
+      const vKmh = vMs * 3.6;
+      const isSteepWarning = sagittaM > chord / 2;
+      return {
+        radiusM,
+        vMs,
+        vKmh,
+        isSteepWarning
+      };
+    }, [isValid, chord, sagittaM, aq]);
+
+    const fmt = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
+    const aqLabel = selectedOptionId === 'CUSTOM'
+      ? `Eigener Wert (${!isNaN(aq) && aq > 0 ? fmt(aq, 1) : '-'} m/s²)`
+      : (selectedOption ? selectedOption.label : '-');
+
+    return (
+      <div className="space-y-3 animate-in fade-in">
+        {/* Versteckter PDF-Protokoll-Container */}
+        {calc && (
+          <div className="print-only print-container">
+            <h1 className="print-title">Unfallberechnung: Kontrollierte Driftspur → Geschwindigkeit</h1>
+            <div className="print-meta">Erstellt am: {dateTime}</div>
+
+            <h2 className="print-section">1. Messwerte</h2>
+            <table className="print-table">
+              <tbody>
+                <tr><th>Sehnenlänge (S)</th><td><strong>{fmt(chord, 2)} m</strong></td></tr>
+                <tr><th>Pfeilhöhe / Bogenhöhe (h)</th><td><strong>{sagittaUnit === 'cm' ? `${fmt(sagittaRaw, 1)} cm (${fmt(sagittaM, 3)} m)` : `${fmt(sagittaM, 3)} m`}</strong></td></tr>
+                <tr><th>Fahrbahn / Querbeschleunigung (a_q)</th><td><strong>{aqLabel}</strong></td></tr>
+              </tbody>
+            </table>
+
+            <h2 className="print-section">2. Berechnungsergebnis</h2>
+            <div className="print-result-box">
+              <div className="print-result-header">Kurvenradius &amp; Geschwindigkeit</div>
+              <table className="print-table">
+                <tbody>
+                  <tr><th>Berechneter Radius R = S² / (8·h) + h / 2</th><td><strong>{fmt(calc.radiusM, 2)} m</strong></td></tr>
+                  <tr><th>Kurvengeschwindigkeit v = √(a_q · R)</th><td><strong>{fmt(calc.vKmh, 1)} km/h ({fmt(calc.vMs, 2)} m/s)</strong></td></tr>
+                </tbody>
+              </table>
+              <div>Hinweis: Unverbindliche Orientierungsrechnung für ebene Kurvenfahrt ohne Querneigung.</div>
+            </div>
+          </div>
+        )}
+
+        {/* Hauptkarte exakt wie Screenshots */}
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+          {/* Header */}
+          <div className="flex items-start gap-2.5 pb-3 border-b border-slate-100">
+            <RotateCw className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <h3 className="font-black uppercase tracking-wide text-xs sm:text-sm text-emerald-700 leading-tight">
+                Kontrollierte Driftspur → Geschwindigkeit
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Kurvengeschwindigkeit aus Sehne, Pfeilhöhe &amp; Querbeschleunigung
+              </p>
+            </div>
+          </div>
+
+          {/* Schematische Darstellung */}
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-3">
+            <div className="text-[10px] font-black uppercase tracking-wide text-slate-500 text-center mb-2 leading-snug">
+              Schematische Darstellung: Vermessung der Driftspur (Sehne S, Pfeilhöhe h, Radius R)
+            </div>
+            <svg viewBox="0 0 340 165" className="w-full h-auto block">
+              {/* Formelbox oben links */}
+              <rect x="14" y="8" width="96" height="28" rx="7" fill="#ffffff" stroke="#10b981" strokeWidth="1.8" />
+              <text x="62" y="26" textAnchor="middle" fontSize="10.5" fontWeight="900" fill="#047857">v = √(a_q · R)</text>
+
+              {/* Äußere & innere Driftspur */}
+              <path d="M40,94 Q170,12 298,94" stroke="#0f172a" strokeWidth="4.4" strokeLinecap="round" fill="none" />
+              <path d="M52,104 Q170,29 286,104" stroke="#64748b" strokeWidth="2.4" strokeDasharray="7 4" strokeLinecap="round" fill="none" />
+
+              {/* Radius-Linien zum Mittelpunkt M */}
+              <line x1="56" y1="84" x2="170" y2="152" stroke="#10b981" strokeWidth="1.6" strokeDasharray="5 4" />
+              <line x1="284" y1="84" x2="170" y2="152" stroke="#10b981" strokeWidth="1.6" strokeDasharray="5 4" />
+              <circle cx="170" cy="152" r="4" fill="#059669" />
+              <text x="180" y="156" fontSize="10" fontWeight="900" fill="#047857">M</text>
+              <text x="108" y="128" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#047857">Radius R</text>
+
+              {/* Sehne S (blau) */}
+              <line x1="56" y1="84" x2="284" y2="84" stroke="#2563eb" strokeWidth="2.8" />
+              <circle cx="56" cy="84" r="4.2" fill="#2563eb" />
+              <circle cx="284" cy="84" r="4.2" fill="#2563eb" />
+              <rect x="200" y="90" width="72" height="20" rx="5" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.2" />
+              <text x="236" y="103" textAnchor="middle" fontSize="9.5" fontWeight="900" fill="#1d4ed8">Sehne S</text>
+
+              {/* Pfeilhöhe h (rot) */}
+              <line x1="170" y1="53" x2="170" y2="84" stroke="#dc2626" strokeWidth="2.6" />
+              <circle cx="170" cy="53" r="3.6" fill="#dc2626" />
+              <rect x="170" y="75" width="9" height="9" fill="none" stroke="#dc2626" strokeWidth="1.3" />
+              <text x="182" y="68" fontSize="9.5" fontWeight="900" fill="#dc2626">Pfeilhöhe h</text>
+
+              {/* Schräg stehendes Fahrzeug im Drift rechts oben */}
+              <g transform="translate(248, 56) rotate(36)">
+                <rect x="-18" y="-11" width="36" height="22" rx="5" fill="#ffffff" stroke="#0f172a" strokeWidth="2.2" />
+                <rect x="-8" y="-7" width="16" height="14" rx="2.5" fill="#d1fae5" stroke="#059669" strokeWidth="1.4" />
+                {/* Gelber Querbeschleunigungs-/Driftpfeil nach innen */}
+                <line x1="0" y1="11" x2="0" y2="26" stroke="#f59e0b" strokeWidth="2.2" />
+                <polygon points="0,30 -3.5,23 3.5,23" fill="#f59e0b" />
+              </g>
+            </svg>
+          </div>
+
+          {/* Eingabe 1: Sehnenlänge S */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1.5 ml-1">
+              Sehnenlänge S (in Metern)
+            </label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Ruler className="w-4 h-4" />
+              </div>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.1"
+                min="0"
+                value={chordStr}
+                onChange={(e) => setChordStr(e.target.value)}
+                placeholder="z.B. 15"
+                className="w-full pl-10 pr-4 py-2.5 text-base font-medium bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-sm transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Eingabe 2: Pfeilhöhe / Bogenhöhe h mit cm / m Toggle */}
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
+              <label className="block text-[11px] font-bold text-slate-500 uppercase">
+                Pfeilhöhe / Bogenhöhe h
+              </label>
+              <div className="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSagittaUnit('cm')}
+                  className={`px-2.5 py-0.5 rounded-md text-[11px] font-black transition-all ${sagittaUnit === 'cm' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                >
+                  cm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSagittaUnit('m')}
+                  className={`px-2.5 py-0.5 rounded-md text-[11px] font-black transition-all ${sagittaUnit === 'm' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                >
+                  m
+                </button>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Ruler className="w-4 h-4" />
+              </div>
+              <input
+                type="number"
+                inputMode="decimal"
+                step={sagittaUnit === 'cm' ? '1' : '0.01'}
+                min="0"
+                value={sagittaStr}
+                onChange={(e) => setSagittaStr(e.target.value)}
+                placeholder={sagittaUnit === 'cm' ? 'z.B. 45' : 'z.B. 0.45'}
+                className="w-full pl-10 pr-12 py-2.5 text-base font-medium bg-white border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-sm transition-all"
+              />
+              <span className="absolute right-3.5 top-2.5 text-sm font-bold text-slate-400 pointer-events-none">
+                {sagittaUnit}
+              </span>
+            </div>
+          </div>
+
+          {/* Eingabe 3: Fahrbahn / Querbeschleunigung a_q */}
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5 px-1">
+              <label className="block text-[11px] font-bold text-slate-500 uppercase">
+                Fahrbahn / Querbeschleunigung a<sub>q</sub>
+              </label>
+              <span className="text-[11px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md shrink-0">
+                {!isNaN(aq) && aq > 0 ? `${fmt(aq, 1)} m/s²` : '— m/s²'}
+              </span>
+            </div>
+
+            {selectedOptionId === 'CUSTOM' ? (
+              <div className="flex gap-1.5">
+                <div className="relative flex-1">
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    step="0.1"
+                    min="0"
+                    value={customLatStr}
+                    onChange={(e) => setCustomLatStr(e.target.value)}
+                    placeholder="z.B. 6.5"
+                    autoFocus
+                    className="w-full pl-3.5 pr-12 py-2.5 text-base font-semibold bg-white border-2 border-emerald-600 rounded-xl text-slate-800 focus:outline-none shadow-sm"
+                  />
+                  <span className="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400 pointer-events-none">m/s²</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setSelectedOptionId('asphalt_trocken_pkw'); setCustomLatStr(''); }}
+                  className="px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors"
+                  title="Zurück zur Auswahl"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <select
+                value={selectedOptionId}
+                onChange={(e) => setSelectedOptionId(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm font-semibold bg-white border-2 border-emerald-600 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm cursor-pointer"
+              >
+                {DRIFTSPUR_LAT_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>{opt.label}</option>
+                ))}
+                <option disabled>────────────────────</option>
+                <option value="CUSTOM">Eigener Querbeschleunigungswert (m/s²)...</option>
+              </select>
+            )}
+          </div>
+        </div>
+
+        {/* Ergebniskarte */}
+        {calc && (
+          <div className="space-y-3 animate-in slide-in-from-bottom-3 duration-300">
+            {calc.isSteepWarning && (
+              <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-900 font-semibold flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>Hinweis: Die Pfeilhöhe h ist größer als die halbe Sehnenlänge (S/2). Bitte Einheit (cm / m) prüfen!</span>
+              </div>
+            )}
+
+            <div className="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-2xl p-4 text-white shadow-xl">
+              <div className="text-center">
+                <p className="text-[11px] font-bold uppercase tracking-wider opacity-85 mb-1">
+                  Kurvengeschwindigkeit (Driftspur)
+                </p>
+                <div className="text-5xl font-black tracking-tighter">
+                  {fmt(calc.vKmh, 1)} <span className="text-xl font-bold opacity-80">km/h</span>
+                </div>
+                <div className="text-xs font-mono opacity-85 mt-0.5">
+                  ({fmt(calc.vMs, 2)} m/s)
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-white/20 grid grid-cols-2 gap-2 text-center">
+                <div className="bg-white/15 rounded-xl p-2">
+                  <div className="text-[10px] uppercase font-bold opacity-80">Kurvenradius R</div>
+                  <div className="text-base font-black">{fmt(calc.radiusM, 1)} m</div>
+                </div>
+                <div className="bg-white/15 rounded-xl p-2">
+                  <div className="text-[10px] uppercase font-bold opacity-80">Querbeschl. a<sub>q</sub></div>
+                  <div className="text-base font-black">{fmt(aq, 1)} m/s²</div>
+                </div>
+              </div>
+            </div>
+
+            <CalculationToggle>
+              <div className="mt-3 p-3.5 bg-white rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-2.5 shadow-sm">
+                <div className="flex items-center gap-1.5 font-bold text-slate-500 uppercase text-[10px]">
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>Berechnungsformel (Driftspur)</span>
+                </div>
+                <div className="font-mono text-[11px] bg-slate-50 border border-slate-100 rounded-xl p-2.5 space-y-1.5">
+                  <div>
+                    <strong>1. Radius R:</strong> S² / (8 · h) + h / 2 = {fmt(chord, 2)}² / (8 · {fmt(sagittaM, 3)}) + {fmt(sagittaM / 2, 3)} = <strong>{fmt(calc.radiusM, 2)} m</strong>
+                  </div>
+                  <div>
+                    <strong>2. Geschwindigkeit v:</strong> √(a<sub>q</sub> · R) = √({fmt(aq, 1)} · {fmt(calc.radiusM, 2)}) = <strong>{fmt(calc.vMs, 2)} m/s</strong> ({fmt(calc.vKmh, 1)} km/h)
+                  </div>
+                </div>
+                <div className="text-[10px] text-slate-500 flex items-start gap-1.5">
+                  <Info className="w-3.5 h-3.5 shrink-0 text-slate-400 mt-0.5" />
+                  <span>Orientierungswert für ebene Kurvenfahrt ohne Fahrbahnquerneigung. Ersetzt kein Sachverständigengutachten.</span>
+                </div>
+              </div>
+            </CalculationToggle>
+
+            <PrintButton />
+          </div>
+        )}
+      </div>
+    );
+  }
 
   // ============================================================================
   // FAHREN UNTER ALKOHOL/DROGEN – ÜBERSICHTSKATEGORIEN & SVG-GRAFIKEN
@@ -10536,7 +11189,7 @@ const ESCOOTER_TUNING_MODELS = [
       { id: 'reifen', label: 'Reifen', icon: TireIcon, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
       { id: 'sozial', label: 'Sozialvorschriften', icon: SozialIcon, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
       { id: 'taxi', label: 'Taxi / Mietwagen', icon: TaxiIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
-      { id: 'unfall', label: 'Unfall', icon: AccidentIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme verkehrsunfall vu monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
+      { id: 'unfall', label: 'Unfall', icon: AccidentIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme unfallrechner verkehrsunfall vu bremsspur ausgangsgeschwindigkeit verzögerung schwellweg driftspur kurvengeschwindigkeit sehne pfeilhöhe bogenhöhe radius querbeschleunigung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
       { id: 'waffg', label: 'Waffengesetz', icon: WaffgIcon, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
   ];
   
@@ -14685,6 +15338,12 @@ const ESCOOTER_TUNING_MODELS = [
                             </div>
                         </div>
                     )}
+
+                    {/* 1. BREMSSPUR -> AUSGANGSGESCHWINDIGKEIT */}
+                    {unfallView === 'bremsspur' && <UnfallBremsspurCalculator />}
+
+                    {/* 2. KONTROLLIERTE DRIFTSPUR -> GESCHWINDIGKEIT */}
+                    {unfallView === 'driftspur' && <UnfallDriftspurCalculator />}
 
                     {/* 4. MONOBILDVERFAHREN */}
                     {unfallView === 'monobild' && (
