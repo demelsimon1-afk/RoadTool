@@ -12,8 +12,7 @@ import {
 // ============================================================================
 // SCHRITT FÜR VS CODE / VERCEL:
 // Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
-import tatbestaendeData from './Tatbestaende.json';
-//const tatbestaendeData = [];
+//import tatbestaendeData from './Tatbestaende.json';
 // ============================================================================
 
 // --- THEME & DATETIME CONTEXT ---
@@ -9858,7 +9857,6 @@ const ESCOOTER_TUNING_MODELS = [
   ];
 
   function UnfallBremsspurCalculator() {
-    const dateTime = useDateTime();
     const [distanceStr, setDistanceStr] = useState('');
     const [selectedOptionId, setSelectedOptionId] = useState('asphalt_trocken_pkw');
     const [customDecelStr, setCustomDecelStr] = useState('');
@@ -9891,42 +9889,9 @@ const ESCOOTER_TUNING_MODELS = [
     }, [isValid, decel, distance]);
 
     const fmt = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
-    const decelLabel = selectedOptionId === 'CUSTOM'
-      ? `Eigener Wert (${!isNaN(decel) && decel > 0 ? fmt(decel, 1) : '-'} m/s²)`
-      : (selectedOption ? selectedOption.label : '-');
 
     return (
       <div className="space-y-3 animate-in fade-in">
-        {/* Versteckter PDF-Protokoll-Container */}
-        {calc && (
-          <div className="print-only print-container">
-            <h1 className="print-title">Unfallberechnung: Bremsspur → Ausgangsgeschwindigkeit</h1>
-            <div className="print-meta">Erstellt am: {dateTime}</div>
-
-            <h2 className="print-section">1. Eingabedaten</h2>
-            <table className="print-table">
-              <tbody>
-                <tr><th>Gemessene Bremsspurlänge (s)</th><td><strong>{fmt(distance, 2)} m</strong></td></tr>
-                <tr><th>Fahrbahnzustand / Verzögerung (a)</th><td><strong>{decelLabel}</strong></td></tr>
-                <tr><th>Angesetzte Standard-Schwellzeit (t_s)</th><td>0,2 s (v_Ende = 0 km/h, ohne Kollision)</td></tr>
-              </tbody>
-            </table>
-
-            <h2 className="print-section">2. Berechnungsergebnis</h2>
-            <div className="print-result-box">
-              <div className="print-result-header">Ermittelte Geschwindigkeit</div>
-              <table className="print-table">
-                <tbody>
-                  <tr><th>Ausgangsgeschwindigkeit v₀ (inkl. Schwellzeit 0,2 s)</th><td><strong>{fmt(calc.v0Kmh, 1)} km/h ({fmt(calc.v0Ms, 2)} m/s)</strong></td></tr>
-                  <tr><th>Geschwindigkeit bei Spurbeginn (v = √(2 · a · s))</th><td><strong>{fmt(calc.vSpurKmh, 1)} km/h ({fmt(calc.vSpurMs, 2)} m/s)</strong></td></tr>
-                  <tr><th>Rechnerischer Schwellweg / Bremszeit auf Spur</th><td>{fmt(calc.schwellwegM, 2)} m / {fmt(calc.bremszeitS, 2)} s</td></tr>
-                </tbody>
-              </table>
-              <div>Hinweis: Unverbindliche Orientierungsrechnung für ebene Fahrbahn bis zum Stillstand (v_Ende = 0).</div>
-            </div>
-          </div>
-        )}
-
         {/* Hauptkarte exakt wie Screenshot */}
         <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
           {/* Header */}
@@ -10118,8 +10083,6 @@ const ESCOOTER_TUNING_MODELS = [
                 </div>
               </div>
             </CalculationToggle>
-
-            <PrintButton />
           </div>
         )}
       </div>
@@ -10127,7 +10090,6 @@ const ESCOOTER_TUNING_MODELS = [
   }
 
   function UnfallDriftspurCalculator() {
-    const dateTime = useDateTime();
     const [chordStr, setChordStr] = useState('');
     const [sagittaStr, setSagittaStr] = useState('');
     const [sagittaUnit, setSagittaUnit] = useState('cm'); // 'cm' | 'm'
@@ -10159,41 +10121,9 @@ const ESCOOTER_TUNING_MODELS = [
     }, [isValid, chord, sagittaM, aq]);
 
     const fmt = (n, digits = 1) => Number(n).toFixed(digits).replace('.', ',');
-    const aqLabel = selectedOptionId === 'CUSTOM'
-      ? `Eigener Wert (${!isNaN(aq) && aq > 0 ? fmt(aq, 1) : '-'} m/s²)`
-      : (selectedOption ? selectedOption.label : '-');
 
     return (
       <div className="space-y-3 animate-in fade-in">
-        {/* Versteckter PDF-Protokoll-Container */}
-        {calc && (
-          <div className="print-only print-container">
-            <h1 className="print-title">Unfallberechnung: Kontrollierte Driftspur → Geschwindigkeit</h1>
-            <div className="print-meta">Erstellt am: {dateTime}</div>
-
-            <h2 className="print-section">1. Messwerte</h2>
-            <table className="print-table">
-              <tbody>
-                <tr><th>Sehnenlänge (S)</th><td><strong>{fmt(chord, 2)} m</strong></td></tr>
-                <tr><th>Pfeilhöhe / Bogenhöhe (h)</th><td><strong>{sagittaUnit === 'cm' ? `${fmt(sagittaRaw, 1)} cm (${fmt(sagittaM, 3)} m)` : `${fmt(sagittaM, 3)} m`}</strong></td></tr>
-                <tr><th>Fahrbahn / Querbeschleunigung (a_q)</th><td><strong>{aqLabel}</strong></td></tr>
-              </tbody>
-            </table>
-
-            <h2 className="print-section">2. Berechnungsergebnis</h2>
-            <div className="print-result-box">
-              <div className="print-result-header">Kurvenradius &amp; Geschwindigkeit</div>
-              <table className="print-table">
-                <tbody>
-                  <tr><th>Berechneter Radius R = S² / (8·h) + h / 2</th><td><strong>{fmt(calc.radiusM, 2)} m</strong></td></tr>
-                  <tr><th>Kurvengeschwindigkeit v = √(a_q · R)</th><td><strong>{fmt(calc.vKmh, 1)} km/h ({fmt(calc.vMs, 2)} m/s)</strong></td></tr>
-                </tbody>
-              </table>
-              <div>Hinweis: Unverbindliche Orientierungsrechnung für ebene Kurvenfahrt ohne Querneigung.</div>
-            </div>
-          </div>
-        )}
-
         {/* Hauptkarte exakt wie Screenshots */}
         <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
           {/* Header */}
@@ -10426,8 +10356,6 @@ const ESCOOTER_TUNING_MODELS = [
                 </div>
               </div>
             </CalculationToggle>
-
-            <PrintButton />
           </div>
         )}
       </div>
