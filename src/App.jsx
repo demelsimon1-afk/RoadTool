@@ -12,7 +12,7 @@ import {
 // ============================================================================
 // SCHRITT FÜR VS CODE / VERCEL:
 // Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
-//import tatbestaendeData from './Tatbestaende.json';
+import tatbestaendeData from './Tatbestaende.json';
 // ============================================================================
 
 // --- THEME & DATETIME CONTEXT ---
