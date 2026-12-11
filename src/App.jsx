@@ -3981,9 +3981,231 @@ function WoodCalculator({ onSwitch, onBack }) {
 }
 
 // --- OVERLOAD CALCULATOR ---
-const getOverloadFineData = (percentage, allowed, isTrailer, isCombination, role) => {
+let cachedTatbestaendeMap = null;
+
+/**
+ * Erstellt einmalig eine schnelle Lookup-Map (TBNR -> Eintrag) aus der ausgelagerten Tatbestaende.json,
+ * sofern diese importiert ist.
+ */
+const getTatbestaendeMap = () => {
+    if (cachedTatbestaendeMap) return cachedTatbestaendeMap;
+    const map = new Map();
+    if (typeof tatbestaendeData !== 'undefined') {
+        const rawList = Array.isArray(tatbestaendeData)
+            ? tatbestaendeData
+            : (tatbestaendeData && Array.isArray(tatbestaendeData.default)
+                ? tatbestaendeData.default
+                : (tatbestaendeData && typeof tatbestaendeData === 'object'
+                    ? Object.values(tatbestaendeData).flat()
+                    : []));
+
+        rawList.forEach((item) => {
+            if (!item || typeof item !== 'object') return;
+            const rawTbnr = item.tbnr ?? item.TBNR ?? item.Tbnr ?? item.tatbestandsnummer ?? item.id ?? item.nummer ?? item.code ?? '';
+            const cleanTbnr = String(rawTbnr).replace(/[\s\u200B-\u200D\uFEFF]+/g, '').replace(/^[^0-9a-zA-Z]+/, '').trim();
+            if (cleanTbnr) {
+                map.set(cleanTbnr, item);
+            }
+        });
+    }
+    cachedTatbestaendeMap = map;
+    return map;
+};
+
+/**
+ * Liest Bußgeld, Punkte und ggf. Fahrverbot zu einer TBNR dynamisch aus Tatbestaende.json aus.
+ * Ist die JSON-Datei (z. B. in der Vorschau) nicht eingebunden, wird auf den optionalen Fallback zurückgegriffen.
+ */
+const resolveOverloadFineByTbnr = (tbnr, fallback = null) => {
+    const cleanTbnr = String(tbnr).trim();
+    const entry = getTatbestaendeMap().get(cleanTbnr);
+
+    if (entry) {
+        const rawCost = entry.bussgeld ?? entry.betrag ?? entry.cost ?? entry.Bussgeld ?? entry.geld;
+        const costStr = rawCost !== undefined && rawCost !== null && String(rawCost).trim() !== ''
+            ? (String(rawCost).includes('€') ? String(rawCost).trim() : `${String(rawCost).trim()} €`)
+            : (fallback?.cost ?? '—');
+
+        const rawPoints = entry.punkte ?? entry.points ?? entry.pkt ?? entry.punkt ?? entry.Punkte ?? entry.Pkt;
+        const pointsClean = rawPoints !== undefined && rawPoints !== null ? String(rawPoints).trim() : '';
+        const pointsStr = (pointsClean === '' || pointsClean === '-' || pointsClean === '0' || pointsClean === '0 Pkt' || pointsClean === '0 Pkt.')
+            ? '0'
+            : pointsClean;
+
+        const rawFv = entry.fv ?? entry.fahrverbot ?? entry.ban ?? entry.FV ?? entry.Fahrverbot;
+        const fvClean = rawFv !== undefined && rawFv !== null ? String(rawFv).trim() : '';
+        const banStr = (fvClean === '' || fvClean === '-' || fvClean === '0' || fvClean.toLowerCase() === 'kein')
+            ? ''
+            : fvClean;
+
+        return { cost: costStr, points: pointsStr, ban: banStr, tbnr: cleanTbnr, fromJson: true };
+    }
+
+    if (fallback) {
+        return { cost: fallback.cost, points: fallback.points, ban: fallback.ban || '', tbnr: cleanTbnr, fromJson: false };
+    }
+
+    return { cost: '—', points: '—', ban: '', tbnr: cleanTbnr, fromJson: false, missingFromJson: true };
+};
+
+const getOverloadFineData = (percentage, allowed, isTrailer, isCombination, role, isHazmat = false) => {
     if (percentage < 2) return null; // Toleranzbereich
     const p = percentage;
+
+    // Gefahrgut-Tatbestände: Bußgelder & Punkte werden dynamisch aus Tatbestaende.json gelesen.
+    // Für niedrigere Überladungen ohne eigenen Gefahrgut-Tatbestand gelten die Standard-TBNRs äquivalent.
+    if (isHazmat) {
+        if (role === 'driver') {
+            // Überladung der gesamten Kombination
+            if (isCombination) {
+                if (allowed > 7500) {
+                    if (p > 30) return resolveOverloadFineByTbnr('334725', { cost: '380 €', points: '1' });
+                    if (p > 25) return resolveOverloadFineByTbnr('334724', { cost: '285 €', points: '1' });
+                    if (p > 20) return resolveOverloadFineByTbnr('334723', { cost: '190 €', points: '1' });
+                    if (p > 15) return resolveOverloadFineByTbnr('334722', { cost: '140 €', points: '1' });
+                    if (p > 10) return resolveOverloadFineByTbnr('334721', { cost: '110 €', points: '1' });
+                    if (p > 5)  return resolveOverloadFineByTbnr('334720', { cost: '80 €', points: '1' });
+                    if (p >= 2) return resolveOverloadFineByTbnr('334220', { cost: '30 €', points: '0' });
+                    return null;
+                } else {
+                    if (p > 30) return resolveOverloadFineByTbnr('334752');
+                    if (p > 25) return resolveOverloadFineByTbnr('334751');
+                    if (p > 20) return resolveOverloadFineByTbnr('334750');
+                    // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                    if (p > 15) return resolveOverloadFineByTbnr('334246', { cost: '35 €', points: '0' });
+                    if (p > 10) return resolveOverloadFineByTbnr('334245', { cost: '30 €', points: '0' });
+                    if (p > 5)  return resolveOverloadFineByTbnr('334244', { cost: '10 €', points: '0' });
+                    return null;
+                }
+            }
+
+            // Anhänger bis 2 t zGM
+            if (isTrailer && allowed <= 2000) {
+                if (p > 30) return resolveOverloadFineByTbnr('334704');
+                if (p > 25) return resolveOverloadFineByTbnr('334703');
+                if (p > 20) return resolveOverloadFineByTbnr('334702');
+                // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                if (p > 15) return resolveOverloadFineByTbnr('334198', { cost: '35 €', points: '0' });
+                if (p > 10) return resolveOverloadFineByTbnr('334197', { cost: '30 €', points: '0' });
+                if (p > 5)  return resolveOverloadFineByTbnr('334196', { cost: '10 €', points: '0' });
+                return null;
+            }
+
+            // Anhänger über 2 t zGM
+            if (isTrailer && allowed > 2000) {
+                if (p > 30) return resolveOverloadFineByTbnr('334647');
+                if (p > 25) return resolveOverloadFineByTbnr('334646');
+                if (p > 20) return resolveOverloadFineByTbnr('334645');
+                if (p > 15) return resolveOverloadFineByTbnr('334644');
+                if (p > 10) return resolveOverloadFineByTbnr('334643');
+                if (p > 5)  return resolveOverloadFineByTbnr('334642');
+                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
+                if (p >= 2) return resolveOverloadFineByTbnr('334136', { cost: '30 €', points: '0' });
+                return null;
+            }
+
+            // KFZ bis 7,5 t zGM
+            if (!isTrailer && allowed <= 7500) {
+                if (p > 30) return resolveOverloadFineByTbnr('334668');
+                if (p > 25) return resolveOverloadFineByTbnr('334667');
+                if (p > 20) return resolveOverloadFineByTbnr('334666');
+                // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                if (p > 15) return resolveOverloadFineByTbnr('334162', { cost: '35 €', points: '0' });
+                if (p > 10) return resolveOverloadFineByTbnr('334161', { cost: '30 €', points: '0' });
+                if (p > 5)  return resolveOverloadFineByTbnr('334160', { cost: '10 €', points: '0' });
+                return null;
+            }
+
+            // KFZ über 7,5 t zGM
+            if (!isTrailer && allowed > 7500) {
+                if (p > 30) return resolveOverloadFineByTbnr('334611');
+                if (p > 25) return resolveOverloadFineByTbnr('334610');
+                if (p > 20) return resolveOverloadFineByTbnr('334609');
+                if (p > 15) return resolveOverloadFineByTbnr('334608');
+                if (p > 10) return resolveOverloadFineByTbnr('334607');
+                if (p > 5)  return resolveOverloadFineByTbnr('334606');
+                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
+                if (p >= 2) return resolveOverloadFineByTbnr('334100', { cost: '30 €', points: '0' });
+                return null;
+            }
+        }
+
+        if (role === 'owner') {
+            // Überladung der gesamten Kombination (Halter)
+            if (isCombination) {
+                if (allowed > 7500) {
+                    if (p > 25) return resolveOverloadFineByTbnr('331902');
+                    if (p > 20) return resolveOverloadFineByTbnr('331901');
+                    if (p > 15) return resolveOverloadFineByTbnr('331900');
+                    if (p > 10) return resolveOverloadFineByTbnr('331899');
+                    if (p > 5)  return resolveOverloadFineByTbnr('331898');
+                    // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
+                    if (p >= 2) return resolveOverloadFineByTbnr('331248', { cost: '35 €', points: '0' });
+                    return null;
+                } else {
+                    if (p > 30) return resolveOverloadFineByTbnr('331924');
+                    if (p > 25) return resolveOverloadFineByTbnr('331923');
+                    if (p > 20) return resolveOverloadFineByTbnr('331922');
+                    // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                    if (p > 15) return resolveOverloadFineByTbnr('331274', { cost: '35 €', points: '0' });
+                    if (p > 10) return resolveOverloadFineByTbnr('331273', { cost: '30 €', points: '0' });
+                    if (p > 5)  return resolveOverloadFineByTbnr('331272', { cost: '10 €', points: '0' });
+                    return null;
+                }
+            }
+
+            // Anhänger bis 2 t zGM (Halter)
+            if (isTrailer && allowed <= 2000) {
+                if (p > 30) return resolveOverloadFineByTbnr('331876');
+                if (p > 25) return resolveOverloadFineByTbnr('331875');
+                if (p > 20) return resolveOverloadFineByTbnr('331874');
+                // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                if (p > 15) return resolveOverloadFineByTbnr('331228', { cost: '35 €', points: '0' });
+                if (p > 10) return resolveOverloadFineByTbnr('331227', { cost: '30 €', points: '0' });
+                if (p > 5)  return resolveOverloadFineByTbnr('331226', { cost: '10 €', points: '0' });
+                return null;
+            }
+
+            // Anhänger über 2 t zGM (Halter)
+            if (isTrailer && allowed > 2000) {
+                if (p > 25) return resolveOverloadFineByTbnr('334830');
+                if (p > 20) return resolveOverloadFineByTbnr('334829');
+                if (p > 15) return resolveOverloadFineByTbnr('334828');
+                if (p > 10) return resolveOverloadFineByTbnr('331827');
+                if (p > 5)  return resolveOverloadFineByTbnr('331826');
+                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
+                if (p >= 2) return resolveOverloadFineByTbnr('331166', { cost: '35 €', points: '0' });
+                return null;
+            }
+
+            // KFZ bis 7,5 t zGM (Halter)
+            if (!isTrailer && allowed <= 7500) {
+                if (p > 30) return resolveOverloadFineByTbnr('331850');
+                if (p > 25) return resolveOverloadFineByTbnr('331849');
+                if (p > 20) return resolveOverloadFineByTbnr('331848');
+                // Niedrigere Überladungen äquivalent ohne Gefahrgut
+                if (p > 15) return resolveOverloadFineByTbnr('331192', { cost: '35 €', points: '0' });
+                if (p > 10) return resolveOverloadFineByTbnr('331191', { cost: '30 €', points: '0' });
+                if (p > 5)  return resolveOverloadFineByTbnr('331190', { cost: '10 €', points: '0' });
+                return null;
+            }
+
+            // KFZ über 7,5 t zGM (Halter)
+            if (!isTrailer && allowed > 7500) {
+                if (p > 25) return resolveOverloadFineByTbnr('331794');
+                if (p > 20) return resolveOverloadFineByTbnr('331793');
+                if (p > 15) return resolveOverloadFineByTbnr('331792');
+                if (p > 10) return resolveOverloadFineByTbnr('331791');
+                if (p > 5)  return resolveOverloadFineByTbnr('331790');
+                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
+                if (p >= 2) return resolveOverloadFineByTbnr('331130', { cost: '35 €', points: '0' });
+                return null;
+            }
+        }
+
+        return null;
+    }
+
     if (isCombination) {
         if (role === 'driver') {
             if (allowed > 7500) {
@@ -4168,63 +4390,91 @@ const PrintFormulaDisplay = ({ result }) => {
 };
 
 // Simple display component for print (non-interactive)
-const PrintFineDisplay = ({ result, isTrailer, isCombination }) => {
+const PrintFineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
     if (!result || !result.isOverloaded || result.percentage < 2) return null;
-    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver');
-    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner');
+    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver', isHazmat);
+    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner', isHazmat);
  
     return (
         <div style={{ marginTop: '10px' }}>
             {driverFine && (
                <div style={{ marginBottom: '5px' }}>
-                   <strong>Fahrer:</strong> {driverFine.cost}, {driverFine.points} Pkt (TBNR: {driverFine.tbnr})
+                   <strong>Fahrer{isHazmat ? ' (Gefahrgut)' : ''}:</strong> {driverFine.cost}, {driverFine.points} Pkt (TBNR: {driverFine.tbnr})
                </div>
             )}
             {ownerFine && (
                 <div>
-                   <strong>Halter:</strong> {ownerFine.cost}, {ownerFine.points} Pkt (TBNR: {ownerFine.tbnr})
+                   <strong>Halter{isHazmat ? ' (Gefahrgut)' : ''}:</strong> {ownerFine.cost}, {ownerFine.points} Pkt (TBNR: {ownerFine.tbnr})
                </div>
             )}
         </div>
     );
 };
  
-const FineDisplay = ({ result, isTrailer, isCombination }) => {
+const FineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
     const [showDriver, setShowDriver] = useState(false);
     const [showOwner, setShowOwner] = useState(false);
  
     if (!result || !result.isOverloaded || result.percentage < 2) return null;
  
-    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver');
-    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner');
+    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver', isHazmat);
+    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner', isHazmat);
  
     return (
         <div className="mt-4 space-y-2 no-print">
             <button onClick={() => setShowDriver(!showDriver)} className="w-full flex justify-between items-center px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-bold uppercase transition-colors">
-               <span>Tatbestand Fahrer</span>
+               <span>Tatbestand Fahrer{isHazmat ? ' (Gefahrgut)' : ''}</span>
                {showDriver ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
            </button>
-           {showDriver && driverFine && (
-               <div className="bg-slate-800 text-white p-3 rounded-lg text-xs">
-                    <div className="grid grid-cols-2 gap-2">
-                       <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Fahrer)</div><div className="text-xl font-black text-amber-400">{driverFine.cost}</div></div>
-                       <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{driverFine.points}</div></div>
-                       <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-700 px-1 py-0.5 rounded inline-block">{driverFine.tbnr}</div></div>
-                    </div>
-               </div>
+           {showDriver && (
+               driverFine ? (
+                   <div className="bg-slate-800 text-white p-3 rounded-lg text-xs">
+                        <div className="grid grid-cols-2 gap-2">
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Fahrer)</div><div className="text-xl font-black text-amber-400">{driverFine.cost}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{driverFine.points}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-700 px-1 py-0.5 rounded inline-block">{driverFine.tbnr}</div></div>
+                           {driverFine.ban && (
+                               <div><div className="text-[10px] text-slate-400 uppercase font-bold">Fahrverbot</div><div className="text-sm font-bold text-red-400">{driverFine.ban}</div></div>
+                           )}
+                        </div>
+                        {driverFine.missingFromJson && (
+                            <div className="mt-2 pt-2 border-t border-slate-700 text-[10px] text-slate-300">
+                                Bußgeld &amp; Punkte werden automatisch aus <span className="font-mono">Tatbestaende.json</span> geladen.
+                            </div>
+                        )}
+                   </div>
+               ) : (
+                   <div className="bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-lg text-[11px] font-medium">
+                       Kein Tatbestand in diesem Überladungsbereich.
+                   </div>
+               )
             )}
             <button onClick={() => setShowOwner(!showOwner)} className="w-full flex justify-between items-center px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold uppercase transition-colors">
-               <span>Tatbestand Halter</span>
+               <span>Tatbestand Halter{isHazmat ? ' (Gefahrgut)' : ''}</span>
                 {showOwner ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
            </button>
-            {showOwner && ownerFine && (
-               <div className="bg-slate-700 text-white p-3 rounded-lg text-xs">
-                    <div className="grid grid-cols-2 gap-2">
-                       <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Halter)</div><div className="text-xl font-black text-amber-400">{ownerFine.cost}</div></div>
-                       <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{ownerFine.points}</div></div>
-                        <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-600 px-1 py-0.5 rounded inline-block">{ownerFine.tbnr}</div></div>
+            {showOwner && (
+               ownerFine ? (
+                   <div className="bg-slate-700 text-white p-3 rounded-lg text-xs">
+                        <div className="grid grid-cols-2 gap-2">
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Halter)</div><div className="text-xl font-black text-amber-400">{ownerFine.cost}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{ownerFine.points}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-600 px-1 py-0.5 rounded inline-block">{ownerFine.tbnr}</div></div>
+                           {ownerFine.ban && (
+                               <div><div className="text-[10px] text-slate-400 uppercase font-bold">Fahrverbot</div><div className="text-sm font-bold text-red-400">{ownerFine.ban}</div></div>
+                           )}
+                        </div>
+                        {ownerFine.missingFromJson && (
+                            <div className="mt-2 pt-2 border-t border-slate-600 text-[10px] text-slate-300">
+                                Bußgeld &amp; Punkte werden automatisch aus <span className="font-mono">Tatbestaende.json</span> geladen.
+                            </div>
+                        )}
                     </div>
-                </div>
+               ) : (
+                   <div className="bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-lg text-[11px] font-medium">
+                       Kein Tatbestand in diesem Überladungsbereich.
+                   </div>
+               )
             )}
         </div>
     );
@@ -4233,6 +4483,7 @@ const FineDisplay = ({ result, isTrailer, isCombination }) => {
 function OverloadCalculator({ onSwitch, onBack }) {
   const [mode, setMode] = useState('single'); 
   const [isCommercial, setIsCommercial] = useState(false);
+  const [isHazmat, setIsHazmat] = useState(false);
   const [useCustomTolerance, setUseCustomTolerance] = useState(false); 
   
   const [allowedWeight1, setAllowedWeight1] = useState('');
@@ -4409,7 +4660,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                <PrintFormulaDisplay result={result.vehicle1} />
  
                {checkConfiscation(result.vehicle1) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
-               <PrintFineDisplay result={result.vehicle1} isTrailer={false} isCombination={false} />
+               <PrintFineDisplay result={result.vehicle1} isTrailer={false} isCombination={false} isHazmat={isHazmat} />
            </div>
  
             {/* RESULTS VEHICLE 2 */}
@@ -4421,7 +4672,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                <PrintFormulaDisplay result={result.vehicle2} />
  
                {checkConfiscation(result.vehicle2) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
-               <PrintFineDisplay result={result.vehicle2} isTrailer={true} isCombination={false} />
+               <PrintFineDisplay result={result.vehicle2} isTrailer={true} isCombination={false} isHazmat={isHazmat} />
            </div>
             )}
  
@@ -4440,7 +4691,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                <PrintFormulaDisplay result={result.total} />
  
                {checkConfiscation(result.total) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
-               <PrintFineDisplay result={result.total} isTrailer={false} isCombination={true} />
+               <PrintFineDisplay result={result.total} isTrailer={false} isCombination={true} isHazmat={isHazmat} />
            </div>
             )}
         </>
@@ -4459,29 +4710,29 @@ function OverloadCalculator({ onSwitch, onBack }) {
       </div>
       
       <div className="p-2 space-y-2 no-print">
-        
-        {/* Haupt-Reiter Toggle (Gewicht) */}
-        {onSwitch && (
-            <div className="bg-white p-1 rounded-xl flex shadow-sm border border-slate-100 mb-2">
-               <button className="flex-1 py-2 bg-blue-50 text-blue-800 shadow-sm ring-1 ring-blue-200 rounded-lg flex flex-col items-center gap-1 cursor-default">
-                   <Scale className="w-5 h-5" /> <span className="text-[10px] font-bold uppercase">Überladung</span>
-               </button>
-               <button onClick={onSwitch} className="flex-1 py-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all rounded-lg flex flex-col items-center gap-1">
-                   <Trees className="w-5 h-5" /> <span className="text-[10px] font-bold uppercase">Holzgewicht</span>
-               </button>
-           </div>
-        )}
- 
-        <label className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-slate-100 mb-2 cursor-pointer group">
-            <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${isCommercial ? 'bg-blue-600 border-blue-600' : 'border-slate-300 bg-slate-50'}`}>
-               {isCommercial && <CheckSquare className="w-4 h-4 text-white" />}
-           </div>
-            <input type="checkbox" checked={isCommercial} onChange={(e) => setIsCommercial(e.target.checked)} className="hidden" />
-            <div className="flex flex-col">
-               <span className={`text-sm font-bold uppercase tracking-wide transition-colors ${isCommercial ? 'text-blue-800' : 'text-slate-600'}`}>Gewerblicher Transport</span>
-               <span className="text-[10px] text-slate-400">Prüfung auf Einziehung der Taterträge</span>
-           </div>
-        </label>
+        <div className="grid grid-cols-2 gap-2 mb-2">
+            <label className={`flex items-start gap-2.5 bg-white p-3 rounded-xl shadow-sm border transition-colors cursor-pointer group ${isCommercial ? 'border-blue-300 bg-blue-50/30' : 'border-slate-100'}`}>
+                <div className={`w-5 h-5 mt-0.5 rounded border-2 flex items-center justify-center shrink-0 transition-colors ${isCommercial ? 'bg-blue-600 border-blue-600' : 'border-slate-300 bg-slate-50'}`}>
+                   {isCommercial && <CheckSquare className="w-4 h-4 text-white" />}
+               </div>
+                <input type="checkbox" checked={isCommercial} onChange={(e) => setIsCommercial(e.target.checked)} className="hidden" />
+                <div className="flex flex-col min-w-0">
+                   <span className={`text-xs font-bold uppercase tracking-wide leading-tight transition-colors ${isCommercial ? 'text-blue-800' : 'text-slate-600'}`}>Gewerblicher Transport</span>
+                   <span className="text-[10px] text-slate-400 leading-tight mt-0.5">Prüfung auf Einziehung</span>
+               </div>
+            </label>
+
+            <label className={`flex items-start gap-2.5 bg-white p-3 rounded-xl shadow-sm border transition-colors cursor-pointer group ${isHazmat ? 'border-orange-300 bg-orange-50/40' : 'border-slate-100'}`}>
+                <div className={`w-5 h-5 mt-0.5 rounded border-2 flex items-center justify-center shrink-0 transition-colors ${isHazmat ? 'bg-orange-600 border-orange-600' : 'border-slate-300 bg-slate-50'}`}>
+                   {isHazmat && <CheckSquare className="w-4 h-4 text-white" />}
+               </div>
+                <input type="checkbox" checked={isHazmat} onChange={(e) => setIsHazmat(e.target.checked)} className="hidden" />
+                <div className="flex flex-col min-w-0">
+                   <span className={`text-xs font-bold uppercase tracking-wide leading-tight transition-colors ${isHazmat ? 'text-orange-800' : 'text-slate-600'}`}>Gefahrgut geladen</span>
+                   <span className="text-[10px] text-slate-400 leading-tight mt-0.5">Abweichende Tatbestände</span>
+               </div>
+            </label>
+        </div>
  
         {/* Dezente Checkbox für manuelle Toleranz */}
         <div className="px-2 mb-3 flex items-center justify-end">
@@ -4618,7 +4869,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                         )}
  
                         {typeof OverloadFormulaDisplay !== 'undefined' && <OverloadFormulaDisplay values={{ actual: result.vehicle1.actual, tolerance: result.vehicle1.tolerance, net: result.vehicle1.netWeight, allowed: result.vehicle1.allowed, diff: result.vehicle1.difference, percent: result.vehicle1.percentage }} />}
-                        <FineDisplay result={result.vehicle1} isTrailer={false} isCombination={false} />
+                        <FineDisplay result={result.vehicle1} isTrailer={false} isCombination={false} isHazmat={isHazmat} />
                     </div>
                 </div>
              )}
@@ -4650,7 +4901,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                         )}
  
                         {typeof OverloadFormulaDisplay !== 'undefined' && <OverloadFormulaDisplay values={{ actual: result.vehicle2.actual, tolerance: result.vehicle2.tolerance, net: result.vehicle2.netWeight, allowed: result.vehicle2.allowed, diff: result.vehicle2.difference, percent: result.vehicle2.percentage }} />}
-                        <FineDisplay result={result.vehicle2} isTrailer={true} isCombination={false} />
+                        <FineDisplay result={result.vehicle2} isTrailer={true} isCombination={false} isHazmat={isHazmat} />
                     </div>
                  </div>
              )}
@@ -4698,7 +4949,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
                     )}
  
                    {typeof OverloadFormulaDisplay !== 'undefined' && <OverloadFormulaDisplay values={{ actual: result.total.actual, tolerance: result.total.tolerance, net: result.total.netWeight, allowed: result.total.allowed, diff: result.total.difference, percent: result.total.percentage }} isTotal={true} />}
-                   <FineDisplay result={result.total} isTrailer={false} isCombination={true} />
+                   <FineDisplay result={result.total} isTrailer={false} isCombination={true} isHazmat={isHazmat} />
                </div>
             )}
           <button onClick={resetForm} className="mt-6 w-full py-2.5 text-slate-400 text-sm hover:text-slate-600 font-bold tracking-wide uppercase transition-colors">Alle Eingaben löschen</button>
