@@ -10838,7 +10838,7 @@
     {
       "tbnr": "141668",
       "text": "Sie überschritten die zulässige Höchstgeschwindigkeit innerhalb geschlossener Ortschaften um ... (von 31 - 40) km/h. Zulässige Geschwindigkeit: *)... km/h. Festgestellte Geschwindigkeit (nach Toleranzabzug): **)... km/h.",
-      "bussgeld": null,
+      "bussgeld": "340,00€",
       "punkte": "2",
       "paragraf": "§ 41 Abs. 1 iVm Anlage 2, § 49 StVO; § 24 Abs. 1, 3 Nr. 5, § 25 StVG; 11.1.7 BKat; § 4 Abs. 1 BKatV (Lkw usw.) Tab.: 741003 Bundeseinheitlicher Tatbestandskatalog - Tatbestände"
     },
@@ -18005,17 +18005,17 @@
     },
     {
       "tbnr": "424676",
-      "text": "Sie führten das Kraftfahrzeug mit 3,5 ng/ml oder mehr Tetrahydrocannabinol im Blutserum und haben unter der Wirkung eines alkoholischen Getränks die Fahrt angetreten. - bei Eintragung von bereits mehreren Entscheidungen nach",
-      "bussgeld": null,
+      "text": "Sie führten das Kraftfahrzeug mit 3,5 ng/ml oder mehr Tetrahydrocannabinol im Blutserum und haben unter der Wirkung eines alkoholischen Getränks die Fahrt angetreten. - bei Eintragung von bereits mehreren Entscheidungen nach § 24a StVG, §§ 316 oder 315c Abs. 1 Nr. 1 Bstb. a StGB im FAER.",
+      "bussgeld": "2000,00€",
       "punkte": "2",
-      "paragraf": "§ 24a StVG, §§ 316 oder 315c Abs. 1 Nr. 1 Bstb. a StGB im FAER. § 24a Abs. 2a Nr. 2, § 25 StVG; 243a. 2 BKat; § 4 Abs. 3 BKatV Bundeseinheitlicher Tatbestandskatalog - Tatbestände Substanzen Morphin Morphin (freie Form) Cocain Benzoylecgonin Amfetamin Methylendioxyamfetamin (MDA) Methylendioxyethylamfetamin (MDE) Methylendioxymetamfetamin (MDMA) Metamfetamin"
+      "paragraf": "§ 24a Abs. 2a Nr. 2, § 25 StVG; 243a. 2 BKat; § 4 Abs. 3 BKatV Bundeseinheitlicher Tatbestandskatalog - Tatbestände Substanzen Morphin Morphin (freie Form) Cocain Benzoylecgonin Amfetamin Methylendioxyamfetamin (MDA) Methylendioxyethylamfetamin (MDE) Methylendioxymetamfetamin (MDMA) Metamfetamin"
     },
     {
       "tbnr": "424654",
-      "text": "Sie haben in der Probezeit nach",
+      "text": "Sie haben in der Probezeit nach § 2a StVG als Führer eines Kraftfahrzeuges ein alkoholisches Getränk zu sich genommen.",
       "bussgeld": "250,00 €",
       "punkte": "1",
-      "paragraf": "§ 2a StVG als Führer eines Kraftfahrzeuges ein alkoholisches Getränk zu sich genommen. § 24c Abs. 1 Nr. 1 StVG; 243b BKat"
+      "paragraf": " § 24c Abs. 1 Nr. 1 StVG; 243b BKat"
     },
     {
       "tbnr": "424660",
@@ -18040,17 +18040,17 @@
     },
     {
       "tbnr": "424655",
-      "text": "Sie haben in der Probezeit nach",
+      "text": "Sie haben in der Probezeit nach § 2a StVG als Führer eines Kraftfahrzeuges die Substanz Tetrahydrocannabinol zu sich genommen.",
       "bussgeld": "250,00 €",
       "punkte": "1",
-      "paragraf": "§ 2a StVG als Führer eines Kraftfahrzeuges die Substanz Tetrahydrocannabinol zu sich genommen. § 24c Abs. 1 Nr. 1 StVG; 243b BKat"
+      "paragraf": " § 24c Abs. 1 Nr. 1 StVG; 243b BKat"
     },
     {
       "tbnr": "424661",
-      "text": "Sie haben in der Probezeit nach",
+      "text": "Sie haben in der Probezeit nach § 2a StVG als Führer eines Kraftfahrzeuges die Fahrt unter der Wirkung der Substanz Tetrahydrocannabinol angetreten.",
       "bussgeld": "250,00 €",
       "punkte": "1",
-      "paragraf": "§ 2a StVG als Führer eines Kraftfahrzeuges die Fahrt unter der Wirkung der Substanz Tetrahydrocannabinol angetreten. § 24c Abs. 1 Nr. 2 StVG; 243b BKat"
+      "paragraf": "§ 24c Abs. 1 Nr. 2 StVG; 243b BKat"
     },
     {
       "tbnr": "424667",
