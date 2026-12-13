@@ -10,10 +10,214 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// SCHRITT FÜR VS CODE / VERCEL:
-// Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile:
-import tatbestaendeData from './Tatbestaende.json';
+// SCHRITT FÜR VS CODE / VERCEL (LAZY LOADING – LÄDT ERST BEI BEDARF!):
+// Variante A (Datei liegt in src/Tatbestaende.json):
+//   Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile.
+//   Vite/Webpack lagert die JSON dann automatisch als eigenen Chunk aus, der
+//   erst geladen wird, wenn BKat-Daten wirklich benötigt werden:
+const importTatbestaendeChunk = () => import('./Tatbestaende.json');
+//
+// Variante B (Datei liegt in public/Tatbestaende.json):
+//   Funktioniert automatisch per fetch() erst bei Bedarf – keine Änderung nötig!
 // ============================================================================
+
+// --- ZENTRALER BKAT-LAZY-LOADER & CACHE (SPART DATENVOLUMEN BEIM APP-START) ---
+let tatbestaendeListCache = [];
+let tatbestaendeMapCache = new Map();
+let tatbestaendeLoadStatus = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
+let tatbestaendeLoadPromise = null;
+let tatbestaendeVersion = 0;
+const tatbestaendeListeners = new Set();
+
+const notifyTatbestaendeListeners = () => {
+  tatbestaendeListeners.forEach((listener) => listener());
+};
+
+/**
+ * Normalisiert beliebige JSON-Exportformen (Array, { default: [...] }, Objekt)
+ * in eine einheitliche Liste mit bereinigter TBNR.
+ */
+const normalizeTatbestaendeList = (source) => {
+  if (!source) return [];
+  const rawList = Array.isArray(source)
+    ? source
+    : (source && Array.isArray(source.default)
+        ? source.default
+        : (source && typeof source === 'object' ? Object.values(source).flat() : []));
+
+  return rawList
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const rawTbnr = item.tbnr ?? item.TBNR ?? item.Tbnr ?? item.tatbestandsnummer ?? item.id ?? item.nummer ?? item.code ?? '';
+      const cleanTbnr = String(rawTbnr).replace(/[\s\u200B-\u200D\uFEFF]+/g, '').replace(/^[^0-9a-zA-Z]+/, '').trim();
+      if (!cleanTbnr) return null;
+      return { ...item, tbnr: cleanTbnr };
+    })
+    .filter(Boolean);
+};
+
+const isTatbestaendeLoaded = () => tatbestaendeLoadStatus === 'loaded';
+const getTatbestaendeMap = () => tatbestaendeMapCache;
+
+/**
+ * Lädt Tatbestaende.json genau einmal bei echtem Bedarf und speichert sie im RAM-Cache.
+ */
+const loadTatbestaende = () => {
+  if (tatbestaendeLoadStatus === 'loaded') {
+    return Promise.resolve(tatbestaendeListCache);
+  }
+  if (tatbestaendeLoadPromise) {
+    return tatbestaendeLoadPromise;
+  }
+
+  tatbestaendeLoadStatus = 'loading';
+  notifyTatbestaendeListeners();
+
+  tatbestaendeLoadPromise = (async () => {
+    try {
+      let rawSource = null;
+
+      // 1. Dynamischer Chunk-Import (Variante A: src/Tatbestaende.json)
+      if (typeof importTatbestaendeChunk === 'function') {
+        rawSource = await importTatbestaendeChunk();
+      } else if (typeof tatbestaendeData !== 'undefined') {
+        // Fallback, falls ein statischer Import vorhanden ist
+        rawSource = tatbestaendeData;
+      } else if (typeof fetch === 'function') {
+        // 2. On-Demand-Fetch aus public/Tatbestaende.json (Variante B)
+        for (const url of ['./Tatbestaende.json', '/Tatbestaende.json']) {
+          try {
+            const response = await fetch(url);
+            if (!response.ok) continue;
+            const contentType = response.headers.get('content-type') || '';
+            // Ignoriert HTML-Fallback-Antworten von SPA-Servern
+            if (contentType.includes('text/html')) continue;
+            rawSource = await response.json();
+            break;
+          } catch (e) {
+            // Nächsten Pfad prüfen
+          }
+        }
+      }
+
+      const normalized = normalizeTatbestaendeList(rawSource);
+      const map = new Map();
+      normalized.forEach((item) => {
+        map.set(item.tbnr, item);
+      });
+
+      tatbestaendeListCache = normalized;
+      tatbestaendeMapCache = map;
+      tatbestaendeLoadStatus = 'loaded';
+      tatbestaendeVersion += 1;
+      notifyTatbestaendeListeners();
+      return normalized;
+    } catch (err) {
+      console.error('Tatbestaende.json konnte nicht nachgeladen werden:', err);
+      tatbestaendeLoadStatus = 'error';
+      tatbestaendeLoadPromise = null;
+      notifyTatbestaendeListeners();
+      return [];
+    }
+  })();
+
+  return tatbestaendeLoadPromise;
+};
+
+/**
+ * React-Hook für On-Demand-Laden der Tatbestaende.json.
+ * Stößt den Download nur an, wenn `shouldLoad === true` ist, und aktualisiert
+ * die Komponente automatisch, sobald die Daten im Cache vorliegen.
+ */
+const useTatbestaende = (shouldLoad = false) => {
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const handleUpdate = () => setTick((t) => t + 1);
+    tatbestaendeListeners.add(handleUpdate);
+    return () => {
+      tatbestaendeListeners.delete(handleUpdate);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (shouldLoad && (tatbestaendeLoadStatus === 'idle' || tatbestaendeLoadStatus === 'error')) {
+      loadTatbestaende();
+    }
+  }, [shouldLoad]);
+
+  return {
+    list: tatbestaendeListCache,
+    isLoading: tatbestaendeLoadStatus === 'loading',
+    isLoaded: tatbestaendeLoadStatus === 'loaded',
+    version: tatbestaendeVersion
+  };
+};
+
+/**
+ * Liest Bußgeld und Punkte zu einer 6-stelligen BKat-TBNR dynamisch aus Tatbestaende.json aus.
+ * Nicht-BKat-Einträge (z. B. Sozialvorschriften, Straftaten, Anzeige-Codes) behalten ihre Fallback-Werte.
+ */
+const lookupTbnr = (tbnr, options = {}) => {
+  const {
+    fallbackCost = '—',
+    fallbackPoints = '',
+    zeroPointsLabel = '',
+    pointsSuffix = ''
+  } = options;
+
+  const cleanTbnr = String(tbnr ?? '').trim();
+  const isStandardBkat = /^\d{6}$/.test(cleanTbnr) && cleanTbnr !== '000000';
+  const map = getTatbestaendeMap();
+  const entry = isStandardBkat ? map.get(cleanTbnr) : null;
+
+  if (entry) {
+    const rawCost = entry.bussgeld ?? entry.betrag ?? entry.cost ?? entry.Bussgeld ?? entry.geld;
+    let costStr = fallbackCost;
+    if (rawCost !== undefined && rawCost !== null && String(rawCost).trim() !== '') {
+      const trimmed = String(rawCost).trim();
+      const withEuro = trimmed.includes('€') ? trimmed : `${trimmed} €`;
+      // Wandelt z. B. "35,00 €" kompakt in "35 €" um, erhält aber Cent-Beträge wie "37,50 €"
+      costStr = withEuro.replace(/,00(\s*€)/, '$1');
+    }
+
+    const rawPoints = entry.punkte ?? entry.points ?? entry.pkt ?? entry.punkt ?? entry.Punkte ?? entry.Pkt;
+    const pointsRawStr = rawPoints !== undefined && rawPoints !== null ? String(rawPoints).trim() : '';
+    const isZeroPoints =
+      pointsRawStr === '' ||
+      pointsRawStr === '-' ||
+      pointsRawStr === '0' ||
+      pointsRawStr.toLowerCase() === '0 pkt' ||
+      pointsRawStr.toLowerCase() === '0 pkt.';
+
+    let pointsStr = zeroPointsLabel;
+    if (!isZeroPoints) {
+      pointsStr = pointsSuffix && !pointsRawStr.toLowerCase().includes('pkt')
+        ? `${pointsRawStr} ${pointsSuffix}`
+        : pointsRawStr;
+    }
+
+    return {
+      tbnr: cleanTbnr,
+      cost: costStr,
+      points: pointsStr,
+      text: entry.text ?? entry.tatbestand ?? entry.wortlaut ?? '',
+      paragraf: entry.paragraf ?? entry.paragraph ?? '',
+      fromJson: true,
+      missingFromJson: false
+    };
+  }
+
+  return {
+    tbnr: cleanTbnr,
+    cost: fallbackCost,
+    points: fallbackPoints,
+    text: '',
+    paragraf: '',
+    fromJson: false,
+    missingFromJson: isStandardBkat
+  };
+};
 
 // --- THEME & DATETIME CONTEXT ---
 const ThemeContext = React.createContext({ isDarkMode: false, toggleDarkMode: () => {} });
@@ -92,8 +296,8 @@ const getLoadedJsPdf = () => {
   return null;
 };
 
-// Lädt jsPDF einmalig im Hintergrund vor, damit der Download-Klick auf iOS sofort synchron ausgelöst wird
-const preloadJsPdf = () => {
+// Lädt jsPDF erst bei tatsächlichem Bedarf (Klick auf PDF-Export), um beim App-Start Datenvolumen zu sparen
+const loadJsPdf = () => {
   const existing = getLoadedJsPdf();
   if (existing) return Promise.resolve(existing);
   if (jsPdfLoadPromise) return jsPdfLoadPromise;
@@ -2252,12 +2456,13 @@ const AppVersionFooter = () => (
     </div>
 );
 
-const PrintButton = () => {
+const PrintButton = ({ needsBkat = false }) => {
     const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'done' | 'error'
     const [errorText, setErrorText] = useState('');
 
     const handleDownload = async (e) => {
-        const containerEl = findProtocolContainer(e.currentTarget);
+        const triggerEl = e.currentTarget;
+        const containerEl = findProtocolContainer(triggerEl);
         if (!containerEl) {
             setStatus('error');
             setErrorText('Protokolldaten konnten nicht gefunden werden.');
@@ -2267,19 +2472,33 @@ const PrintButton = () => {
         setErrorText('');
 
         try {
-            // Synchroner Schnellpfad: Wenn jsPDF bereits vorgeladen ist, bleibt auf iOS Safari der User-Click erhalten
             const syncJsPdf = getLoadedJsPdf();
-            if (syncJsPdf) {
+            const bkatReady = !needsBkat || isTatbestaendeLoaded();
+
+            // Synchroner Schnellpfad, sobald jsPDF (und ggf. BKat) bereits im Cache liegen
+            if (syncJsPdf && bkatReady) {
                 generateProtocolPdf(syncJsPdf, containerEl);
                 setStatus('done');
                 setTimeout(() => setStatus('idle'), 2500);
                 return;
             }
 
-            // Fallback: Falls jsPDF noch lädt, kurz warten und danach herunterladen
+            // On-Demand-Laden: Lädt jsPDF (und bei Bedarf Tatbestaende.json) erst beim Klick parallel nach
             setStatus('loading');
-            const loadedJsPdf = await preloadJsPdf();
-            generateProtocolPdf(loadedJsPdf, containerEl);
+            const [loadedJsPdf] = await Promise.all([
+                loadJsPdf(),
+                !bkatReady ? loadTatbestaende() : Promise.resolve()
+            ]);
+
+            // Falls Tatbestaende.json gerade erst nachgeladen wurde, kurz auf das DOM-Update warten
+            if (!bkatReady) {
+                await new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve))
+                );
+            }
+
+            const freshContainer = findProtocolContainer(triggerEl) || containerEl;
+            generateProtocolPdf(loadedJsPdf, freshContainer);
             setStatus('done');
             setTimeout(() => setStatus('idle'), 2500);
         } catch (err) {
@@ -2304,7 +2523,7 @@ const PrintButton = () => {
                 {status === 'loading' ? (
                     <>
                         <RotateCw className="w-5 h-5 animate-spin" />
-                        PDF wird erstellt...
+                        PDF wird geladen...
                     </>
                 ) : status === 'done' ? (
                     <>
@@ -2441,59 +2660,153 @@ const WoodFormulaDisplay = ({ values }) => {
 const OverloadFormulaDisplay = ({ values, isTotal = false }) => {
     if (!values) return null;
     const { actual, tolerance, net, allowed, diff, percent } = values;
+    const isOver = allowed > 0 && diff > 0;
     return (
-    <CalculationToggle>
-        <div className="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
-            <div className="flex items-center gap-2 mb-2 font-bold text-slate-500 uppercase text-[10px]"><Calculator className="w-3 h-3" /><span>Berechnungsformel ({isTotal ? 'Gesamtzug' : 'Fahrzeug'})</span></div>
-            <div className="space-y-3 font-mono text-[11px]">
-                {isTotal ? (
-                    <div><div className="text-[10px] text-slate-400 font-bold uppercase mb-0.5">1. Nettogewicht (Summe der Einzel-Nettos)</div><div className="pl-2 border-l-2 border-blue-200">Netto1 + Netto2 = {net.toLocaleString()} kg</div></div>
-                ) : (
-                    <div><div className="text-[10px] text-slate-400 font-bold uppercase mb-0.5">1. Nettogewicht (Vorwerfbar)</div><div className="pl-2 border-l-2 border-blue-200">{actual.toLocaleString()} - {tolerance} = {net.toLocaleString()} kg</div></div>
+        <CalculationToggle>
+            <div className="mt-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
+                <div className="flex items-center gap-2 mb-2 font-bold text-slate-500 uppercase text-[10px]">
+                    <Calculator className="w-3 h-3" />
+                    <span>Rechenweg {isTotal ? '(Gesamtzug)' : ''}</span>
+                </div>
+                <div className="space-y-1 font-mono bg-white border border-slate-100 p-2 rounded">
+                    <div className="flex justify-between">
+                        <span>Gewogen (Ist):</span>
+                        <span>{Number(actual || 0).toLocaleString()} kg</span>
+                    </div>
+                    <div className="flex justify-between border-b border-slate-200 pb-1">
+                        <span>- Toleranz:</span>
+                        <span>{Number(tolerance || 0).toLocaleString()} kg</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-slate-800">
+                        <span>= Vorwerfbar (Netto):</span>
+                        <span>{Number(net || 0).toLocaleString()} kg</span>
+                    </div>
+                    {allowed > 0 && (
+                        <>
+                            <div className="flex justify-between border-b border-slate-200 pb-1">
+                                <span>- Zul. Gesamt (zGM):</span>
+                                <span>{Number(allowed || 0).toLocaleString()} kg</span>
+                            </div>
+                            <div className={`flex justify-between font-bold ${isOver ? 'text-red-600' : 'text-emerald-600'}`}>
+                                <span>= {isOver ? 'Überladung:' : 'Differenz:'}</span>
+                                <span>{diff > 0 ? '+' : ''}{Number(diff || 0).toLocaleString()} kg</span>
+                            </div>
+                        </>
+                    )}
+                </div>
+                {isOver && allowed > 0 && (
+                    <div className="mt-2 pt-2 border-t border-slate-200">
+                        <FormulaFraction
+                            label="%"
+                            equals="="
+                            numerator={`${Number(diff || 0).toLocaleString()} kg · 100`}
+                            denominator={`${Number(allowed || 0).toLocaleString()} kg`}
+                        />
+                        <div className="text-center font-mono font-bold text-red-600 mt-1">
+                            = {Number(percent || 0).toFixed(2).replace('.', ',')} %
+                        </div>
+                    </div>
                 )}
-                <div><div className="text-[10px] text-slate-400 font-bold uppercase mb-0.5">2. Differenz zum zGM</div><div className="pl-2 border-l-2 border-blue-200">{net.toLocaleString()} - {allowed.toLocaleString()} = {diff.toLocaleString()} kg</div></div>
-                <div><div className="text-[10px] text-slate-400 font-bold uppercase mb-0.5">3. Prozentuale Überladung</div><div className="pl-2 border-l-2 border-blue-200">({diff.toLocaleString()} / {allowed.toLocaleString()}) · 100 = {percent.toFixed(2)} %</div></div>
             </div>
-        </div>
-    </CalculationToggle>
+        </CalculationToggle>
     );
 };
 
-const InputWithIcon = ({ icon: Icon, label, value, onChange, placeholder, type="number", disabled=false, onBlur }) => (
-  <div className="relative group">
-    <label className="block text-xs font-bold text-slate-400 uppercase mb-1 ml-1 transition-colors group-focus-within:text-indigo-500">{label}</label>
-    <div className="relative">
-      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-indigo-500 transition-colors"><Icon className="h-5 w-5" /></div>
-      <input type={type} inputMode={type === 'number' ? 'decimal' : 'text'} className={`block w-full pl-10 pr-3 py-2.5 text-base border rounded-xl transition-all shadow-sm ${disabled ? 'bg-slate-100 border-slate-200 text-slate-400' : 'bg-white border-slate-200 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-slate-700 font-medium'}`} placeholder={placeholder} value={value} onChange={onChange} onBlur={onBlur} disabled={disabled} />
-    </div>
-  </div>
-);
-
-// Einheitliches Design für BKat-Einträge & Tatbestände
-const BkatRow = ({ title, fines }) => (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 border-b border-slate-200/60 last:border-0 gap-2">
-        <span className="text-xs font-bold text-slate-700 leading-tight flex-1">{title}</span>
-        <div className="flex flex-row flex-wrap gap-1.5 shrink-0">
-            {fines.map((fine, idx) => (
-                <div key={idx} className="flex flex-col bg-white border border-slate-200 text-slate-600 rounded shadow-sm overflow-hidden">
-                    <div className="flex items-center gap-1.5 text-[10px] font-mono px-2 py-1">
-                        {fine.role && <span className="font-bold text-slate-400 uppercase">{fine.role}</span>}
-                        <span>{fine.tbnr}</span>
-                        <span>- <strong className={`${fine.cost === 'Straftat' ? 'text-purple-600' : 'text-red-600'}`}>{fine.cost}</strong></span>
-                        {fine.points && fine.points !== '' && fine.points !== '-' && (
-                            <span className="text-[9px] font-bold text-amber-500 uppercase ml-0.5">{fine.points}</span>
-                        )}
-                    </div>
-                    {fine.note && (
-                        <div className="bg-slate-50 px-2 py-1 text-[9px] text-slate-500 border-t border-slate-100 leading-tight max-w-[200px] whitespace-normal">
-                            {fine.note}
-                        </div>
-                    )}
+const InputWithIcon = ({ icon: Icon, label, value, onChange, placeholder = '0', type = 'number' }) => (
+    <div>
+        {label && (
+            <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1 ml-1 truncate">
+                {label}
+            </label>
+        )}
+        <div className="relative">
+            {Icon && (
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <Icon className="w-4 h-4" />
                 </div>
-            ))}
+            )}
+            <input
+                type={type}
+                inputMode={type === 'number' ? 'decimal' : undefined}
+                step={type === 'number' ? 'any' : undefined}
+                value={value}
+                onChange={onChange}
+                placeholder={placeholder}
+                className={`w-full ${Icon ? 'pl-9' : 'pl-3'} pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all`}
+            />
         </div>
     </div>
 );
+
+// Einheitliches Design für BKat-Einträge & Tatbestände (lädt Bußgeld & Punkte automatisch aus Tatbestaende.json)
+const BkatRow = ({ title, fines }) => {
+    // Nur wenn mindestens eine echte 6-stellige BKat-TBNR angezeigt wird, Tatbestaende.json bei Bedarf nachladen
+    const hasStandardBkat = fines.some((fine) => {
+        if (fine.overrideCost) return false;
+        const clean = String(fine.tbnr ?? '').trim();
+        return /^\d{6}$/.test(clean) && clean !== '000000';
+    });
+    const { isLoading } = useTatbestaende(hasStandardBkat);
+
+    return (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between py-2.5 border-b border-slate-200/60 last:border-0 gap-2">
+            <span className="text-xs font-bold text-slate-700 leading-tight flex-1">{title}</span>
+            <div className="flex flex-row flex-wrap gap-1.5 shrink-0">
+                {fines.map((fine, idx) => {
+                    const resolved = !fine.overrideCost
+                        ? lookupTbnr(fine.tbnr, {
+                            fallbackCost: isLoading ? 'lädt...' : (fine.cost ?? '—'),
+                            fallbackPoints: fine.points ?? '',
+                            zeroPointsLabel: '',
+                            pointsSuffix: 'Pkt.'
+                        })
+                        : { cost: fine.cost ?? '—', points: fine.points ?? '' };
+
+                    const displayCost = resolved.cost;
+                    const displayPoints = resolved.points;
+
+                    return (
+                        <div key={idx} className="flex flex-col bg-white border border-slate-200 text-slate-600 rounded shadow-sm overflow-hidden">
+                            <div className="flex items-center gap-1.5 text-[10px] font-mono px-2 py-1">
+                                {fine.role && <span className="font-bold text-slate-400 uppercase">{fine.role}</span>}
+                                <span>{fine.tbnr}</span>
+                                <span>- <strong className={`${displayCost === 'Straftat' ? 'text-purple-600' : 'text-red-600'}`}>{displayCost}</strong></span>
+                                {displayPoints && displayPoints !== '' && displayPoints !== '-' && displayPoints !== '0' && (
+                                    <span className="text-[9px] font-bold text-amber-500 uppercase ml-0.5">{displayPoints}</span>
+                                )}
+                            </div>
+                            {fine.note && (
+                                <div className="bg-slate-50 px-2 py-1 text-[9px] text-slate-500 border-t border-slate-100 leading-tight max-w-[200px] whitespace-normal">
+                                    {fine.note}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+};
+
+// Kompakte Inline-Box für einzelne BKat-Hinweise in der Wissensdatenbank
+const BkatInlineBox = ({ tbnr, title, className = '' }) => {
+    const cleanTbnr = String(tbnr ?? '').trim();
+    const isStandardBkat = /^\d{6}$/.test(cleanTbnr) && cleanTbnr !== '000000';
+    const { isLoading } = useTatbestaende(isStandardBkat);
+
+    const resolved = lookupTbnr(tbnr, {
+        fallbackCost: isLoading ? 'lädt...' : '—',
+        fallbackPoints: '',
+        zeroPointsLabel: '',
+        pointsSuffix: 'Pkt.'
+    });
+    const details = [resolved.cost, resolved.points].filter(Boolean).join(', ');
+    return (
+        <div className={`bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800 ${className}`}>
+            <span className="font-bold">TBNR {tbnr}:</span> {title} ({details})
+        </div>
+    );
+};
 
 const useDateTime = () => React.useContext(DateTimeContext);
 
@@ -3180,6 +3493,7 @@ function SpeedCalculator({ onBack }) {
     });
     const [result, setResult] = useState(null);
     const dateTime = useDateTime();
+    const { version: bkatVersion } = useTatbestaende(false);
 
     const NIGHT_CHECK_ITEMS = [
         {
@@ -3226,82 +3540,65 @@ function SpeedCalculator({ onBack }) {
         nightChecks.orientationPoints &&
         nightChecks.contoursVisible;
 
+    // Zuordnung: [maxÜberschreitung, TBNR, Fahrverbot] – Bußgeld & Punkte kommen aus Tatbestaende.json
+    const resolveSpeedRule = (exceedance, rules) => {
+        const match = rules.find(([max]) => exceedance <= max);
+        if (!match) return null;
+        const [, id, ban = '-'] = match;
+        const resolved = lookupTbnr(id, { fallbackCost: '—', fallbackPoints: '—', zeroPointsLabel: '-', pointsSuffix: '' });
+        return { id, cost: resolved.cost, points: resolved.points, ban, missingFromJson: resolved.missingFromJson };
+    };
+
     const getViolation = (exceedance, type, loc, allowedSpeedVal) => {
         if (exceedance <= 0) return null;
 
         if (loc === 'igo') {
             if (type === 'pkw_trailer') {
-                if (exceedance <= 10) return { cost: '40 €', points: '-', ban: '-', id: '141224' };
-                if (exceedance <= 15) return { cost: '60 €', points: '-', ban: '-', id: '141664' };
-                if (exceedance <= 20) return { cost: '160 €', points: '1', ban: '-', id: '141665' };
-                if (exceedance <= 25) return { cost: '175 €', points: '1', ban: '-', id: '141666' };
-                if (exceedance <= 30) return { cost: '235 €', points: '2', ban: '1 M', id: '141667' };
-                if (exceedance <= 40) return { cost: '340 €', points: '2', ban: '1 M', id: '141668' };
-                if (exceedance <= 50) return { cost: '560 €', points: '2', ban: '2 M', id: '141669' };
-                if (exceedance <= 60) return { cost: '700 €', points: '2', ban: '3 M', id: '141670' };
-                return { cost: '800 €', points: '2', ban: '3 M', id: '141671' };
+                return resolveSpeedRule(exceedance, [
+                    [10, '141224'], [15, '141664'], [20, '141665'], [25, '141666'],
+                    [30, '141667', '1 M'], [40, '141668', '1 M'], [50, '141669', '2 M'],
+                    [60, '141670', '3 M'], [Infinity, '141671', '3 M']
+                ]);
             }
             if (allowedSpeedVal === '10') { // Verkehrsberuhigter Bereich
-                if (exceedance <= 10) return { cost: '30 €', points: '-', ban: '-', id: '142130' };
-                if (exceedance <= 15) return { cost: '50 €', points: '-', ban: '-', id: '142131' };
-                if (exceedance <= 20) return { cost: '70 €', points: '-', ban: '-', id: '142629' };
-                if (exceedance <= 25) return { cost: '115 €', points: '1', ban: '-', id: '142630'};
-                if (exceedance <= 30) return { cost: '180 €', points: '1', ban: '-', id: '142631'};
-                if (exceedance <= 40) return { cost: '260 €', points: '2', ban: '1 M', id: '142632'};
-                if (exceedance <= 50) return { cost: '400 €', points: '2', ban: '1 M', id: '142633'};
-                if (exceedance <= 60) return { cost: '560 €', points: '2', ban: '2 M', id: '142634'};
-                if (exceedance <= 70) return { cost: '700 €', points: '2', ban: '3 M', id: '142635'};
-                return { cost: '800 €', points: '2', ban: '3 M', id: '142636', };
+                return resolveSpeedRule(exceedance, [
+                    [10, '142130'], [15, '142131'], [20, '142629'], [25, '142630'], [30, '142631'],
+                    [40, '142632', '1 M'], [50, '142633', '1 M'], [60, '142634', '2 M'],
+                    [70, '142635', '3 M'], [Infinity, '142636', '3 M']
+                ]);
             }
-            
             // Normal innerorts
-            if (exceedance <= 10) return { cost: '30 €', points: '-', ban: '-', id: '141236' };
-            if (exceedance <= 15) return { cost: '50 €', points: '-', ban: '-', id: '141237' };
-            if (exceedance <= 20) return { cost: '70 €', points: '-', ban: '-', id: '141711' };
-            if (exceedance <= 25) return { cost: '115 €', points: '1', ban: '-', id: '141712'};
-            if (exceedance <= 30) return { cost: '180 €', points: '1', ban: '-', id: '141713'};
-            if (exceedance <= 40) return { cost: '260 €', points: '2', ban: '1 M', id: '141714'};
-            if (exceedance <= 50) return { cost: '400 €', points: '2', ban: '1 M', id: '141715'};
-            if (exceedance <= 60) return { cost: '560 €', points: '2', ban: '2 M', id: '141716'};
-            if (exceedance <= 70) return { cost: '700 €', points: '2', ban: '3 M', id: '141717'};
-            return { cost: '800 €', points: '2', ban: '3 M', id: '141718'};
+            return resolveSpeedRule(exceedance, [
+                [10, '141236'], [15, '141237'], [20, '141711'], [25, '141712'], [30, '141713'],
+                [40, '141714', '1 M'], [50, '141715', '1 M'], [60, '141716', '2 M'],
+                [70, '141717', '3 M'], [Infinity, '141718', '3 M']
+            ]);
         }
 
         if (type === 'pkw_trailer') {
             if (loc === 'ago') {
-                if (exceedance <= 10) return { cost: '30 €', points: '-', ban: '-', id: '141227' };
-                if (exceedance <= 15) return { cost: '50 €', points: '-', ban: '-', id: '141228' };
-                if (exceedance <= 20) return { cost: '140 €', points: '1', ban: '-', id: '141677' };
-                if (exceedance <= 25) return { cost: '150 €', points: '1', ban: '-', id: '141678' };
-                if (exceedance <= 30) return { cost: '175 €', points: '1', ban: '-', id: '141679' };
-                if (exceedance <= 40) return { cost: '255 €', points: '2', ban: '1 M', id: '141680' };
-                if (exceedance <= 50) return { cost: '480 €', points: '2', ban: '1 M', id: '141681' };
-                if (exceedance <= 60) return { cost: '600 €', points: '2', ban: '2 M', id: '141682' };
-                return { cost: '700 €', points: '2', ban: '3 M', id: '141683' };
+                return resolveSpeedRule(exceedance, [
+                    [10, '141227'], [15, '141228'], [20, '141677'], [25, '141678'], [30, '141679'],
+                    [40, '141680', '1 M'], [50, '141681', '1 M'], [60, '141682', '2 M'],
+                    [Infinity, '141683', '3 M']
+                ]);
             }
             if (loc === 'autobahn') {
-                if (exceedance <= 10) return { cost: '30 €', points: '-', ban: '-', id: '118160' };
-                if (exceedance <= 15) return { cost: '50 €', points: '-', ban: '-', id: '118161' };
-                if (exceedance <= 20) return { cost: '140 €', points: '1', ban: '-', id: '118632'};
-                if (exceedance <= 25) return { cost: '150 €', points: '1', ban: '-', id: '118633'};
-                if (exceedance <= 30) return { cost: '175 €', points: '1', ban: '-', id: '118634'};
-                if (exceedance <= 40) return { cost: '255 €', points: '2', ban: '1 M', id: '118635'};
-                if (exceedance <= 50) return { cost: '480 €', points: '2', ban: '1 M', id: '118636'};
-                if (exceedance <= 60) return { cost: '600 €', points: '2', ban: '2 M', id: '118637'}; 
-                return { cost: '700 €', points: '2', ban: '3 M', id: '118638'}; 
+                return resolveSpeedRule(exceedance, [
+                    [10, '118160'], [15, '118161'], [20, '118632'], [25, '118633'], [30, '118634'],
+                    [40, '118635', '1 M'], [50, '118636', '1 M'], [60, '118637', '2 M'],
+                    [Infinity, '118638', '3 M']
+                ]);
             }
         }
-        
+
         // Für PKW (loc ist hier 'ago' oder 'autobahn')
         if (exceedance < 16) return null;
-        if (exceedance <= 20) return { cost: '60 €', points: '-', ban: '-', id: '141720' };
-        if (exceedance <= 25) return { cost: '100 €', points: '1', ban: '-', id: '141721'};
-        if (exceedance <= 30) return { cost: '150 €', points: '1', ban: '-', id: '141722'};
-        if (exceedance <= 40) return { cost: '200 €', points: '1', ban: '-', id: '141723'};
-        if (exceedance <= 50) return { cost: '320 €', points: '2', ban: '1 M', id: '141724'};
-        if (exceedance <= 60) return { cost: '480 €', points: '2', ban: '1 M', id: '141725'};
-        if (exceedance <= 70) return { cost: '600 €', points: '2', ban: '2 M', id: '141726'};
-        return { cost: '700 €', points: '2', ban: '3 M', id: '141727'};
+        return resolveSpeedRule(exceedance, [
+            [20, '141720'], [25, '141721'], [30, '141722'], [40, '141723'],
+            [50, '141724', '1 M'], [60, '141725', '1 M'], [70, '141726', '2 M'],
+            [Infinity, '141727', '3 M']
+        ]);
     };
 
     useEffect(() => {
@@ -3340,6 +3637,10 @@ function SpeedCalculator({ onBack }) {
             formula = `${measured} - 20% = ${netRaw.toFixed(2).replace('.', ',')} -> ${netSpeed} km/h`;
         }
         const exceedance = Math.max(0, netSpeed - allowed);
+        // Tatbestaende.json erst nachladen, wenn tatsächlich eine Geschwindigkeitsüberschreitung vorliegt
+        if (exceedance > 0 && !isTatbestaendeLoaded()) {
+            loadTatbestaende();
+        }
         const violation = getViolation(exceedance, vehicleType, location, allowedSpeed);
         
         // Gauge Logik (Für den visuellen Tacho)
@@ -3348,7 +3649,7 @@ function SpeedCalculator({ onBack }) {
         const gaugePercentAllowed = Math.max(0, Math.min(100, (allowed / gaugeMax) * 100));
         
         setResult({ netSpeed: Math.round(netSpeed), tolerance: tolerance, exceedance: Math.round(exceedance), violation: violation, formula: formula, gaugePercentNet, gaugePercentAllowed, calcDetails });
-    }, [mode, location, allowedSpeed, measuredSpeedRaw, vehicleType]);
+    }, [mode, location, allowedSpeed, measuredSpeedRaw, vehicleType, bkatVersion]);
 
     const locationLabel = location === 'igo' ? 'Innerorts' : location === 'ago' ? 'Außerorts' : 'Autobahn';
     const vehicleLabel = vehicleType === 'pkw' ? 'PKW' : 'LKW / PKW mit Anhänger';
@@ -3641,9 +3942,14 @@ function SpeedCalculator({ onBack }) {
                                     <div><div className="text-[10px] text-slate-400 uppercase font-bold">Fahrverbot</div><div className="text-xl font-bold">{result.violation.ban}</div></div>
                                     <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-sm font-mono bg-slate-700 px-2 py-0.5 rounded inline-block mt-0.5">{result.violation.id}</div></div>
                                 </div>
+                                {result.violation.missingFromJson && (
+                                    <div className="mt-3 pt-2 border-t border-slate-700 text-[10px] text-slate-300">
+                                        Bußgeld &amp; Punkte werden automatisch aus <span className="font-mono">Tatbestaende.json</span> geladen.
+                                    </div>
+                                )}
                             </div>
                         ) : (<div className="bg-green-50 text-green-700 p-3 rounded-xl text-center text-xs font-bold border border-green-200">{location === 'igo' ? 'Keine Maßnahmen im hinterlegten Bereich' : 'Keine Maßnahmen im hinterlegten Bereich (< 16 km/h)'}</div>)}
-                        {mode === 'follow' && <PrintButton />}
+                        {mode === 'follow' && <PrintButton needsBkat={true} />}
                     </div>
                 )}
             </div>
@@ -3981,359 +4287,80 @@ function WoodCalculator({ onSwitch, onBack }) {
 }
 
 // --- OVERLOAD CALCULATOR ---
-let cachedTatbestaendeMap = null;
-
-/**
- * Erstellt einmalig eine schnelle Lookup-Map (TBNR -> Eintrag) aus der ausgelagerten Tatbestaende.json,
- * sofern diese importiert ist.
- */
-const getTatbestaendeMap = () => {
-    if (cachedTatbestaendeMap) return cachedTatbestaendeMap;
-    const map = new Map();
-    if (typeof tatbestaendeData !== 'undefined') {
-        const rawList = Array.isArray(tatbestaendeData)
-            ? tatbestaendeData
-            : (tatbestaendeData && Array.isArray(tatbestaendeData.default)
-                ? tatbestaendeData.default
-                : (tatbestaendeData && typeof tatbestaendeData === 'object'
-                    ? Object.values(tatbestaendeData).flat()
-                    : []));
-
-        rawList.forEach((item) => {
-            if (!item || typeof item !== 'object') return;
-            const rawTbnr = item.tbnr ?? item.TBNR ?? item.Tbnr ?? item.tatbestandsnummer ?? item.id ?? item.nummer ?? item.code ?? '';
-            const cleanTbnr = String(rawTbnr).replace(/[\s\u200B-\u200D\uFEFF]+/g, '').replace(/^[^0-9a-zA-Z]+/, '').trim();
-            if (cleanTbnr) {
-                map.set(cleanTbnr, item);
-            }
-        });
+// Kompakte TBNR-Stufen für Überladung ([Schwellenwert %, TBNR]) – Bußgeld & Punkte kommen dynamisch aus Tatbestaende.json
+const OVERLOAD_TBNR_TABLES = {
+    standard: {
+        driver: {
+            comb_gt7500:    [[30, '334725'], [25, '334724'], [20, '334723'], [15, '334722'], [10, '334721'], [5, '334720'], [2, '334220']],
+            comb_le7500:    [[30, '334746'], [25, '334745'], [20, '334744'], [15, '334246'], [10, '334245'], [5, '334244']],
+            trailer_le2000: [[30, '334698'], [25, '334697'], [20, '334696'], [15, '334198'], [10, '334197'], [5, '334196']],
+            trailer_gt2000: [[30, '334641'], [25, '334640'], [20, '334639'], [15, '334638'], [10, '334637'], [5, '334636'], [2, '334136']],
+            kfz_le7500:     [[30, '334662'], [25, '334661'], [20, '334660'], [15, '334162'], [10, '334161'], [5, '334160']],
+            kfz_gt7500:     [[30, '334605'], [25, '334604'], [20, '334603'], [15, '334602'], [10, '334601'], [5, '334600'], [2, '334100']]
+        },
+        owner: {
+            comb_gt7500:    [[25, '331896'], [20, '331895'], [15, '331894'], [10, '331893'], [5, '331892'], [2, '331248']],
+            comb_le7500:    [[30, '331918'], [25, '331917'], [20, '331916'], [15, '331274'], [10, '331273'], [5, '331272']],
+            trailer_le2000: [[30, '331870'], [25, '331869'], [20, '331868'], [15, '331228'], [10, '331227'], [5, '331226']],
+            trailer_gt2000: [[25, '331824'], [20, '331823'], [15, '331822'], [10, '331821'], [5, '331820'], [2, '331166']],
+            kfz_le7500:     [[30, '331846'], [25, '331845'], [20, '331844'], [15, '331192'], [10, '331191'], [5, '331190']],
+            kfz_gt7500:     [[25, '331788'], [20, '331787'], [15, '331786'], [10, '331785'], [5, '331784'], [2, '331130']]
+        }
+    },
+    hazmat: {
+        driver: {
+            comb_gt7500:    [[30, '334725'], [25, '334724'], [20, '334723'], [15, '334722'], [10, '334721'], [5, '334720'], [2, '334220']],
+            comb_le7500:    [[30, '334752'], [25, '334751'], [20, '334750'], [15, '334246'], [10, '334245'], [5, '334244']],
+            trailer_le2000: [[30, '334704'], [25, '334703'], [20, '334702'], [15, '334198'], [10, '334197'], [5, '334196']],
+            trailer_gt2000: [[30, '334647'], [25, '334646'], [20, '334645'], [15, '334644'], [10, '334643'], [5, '334642'], [2, '334136']],
+            kfz_le7500:     [[30, '334668'], [25, '334667'], [20, '334666'], [15, '334162'], [10, '334161'], [5, '334160']],
+            kfz_gt7500:     [[30, '334611'], [25, '334610'], [20, '334609'], [15, '334608'], [10, '334607'], [5, '334606'], [2, '334100']]
+        },
+        owner: {
+            comb_gt7500:    [[25, '331902'], [20, '331901'], [15, '331900'], [10, '331899'], [5, '331898'], [2, '331248']],
+            comb_le7500:    [[30, '331924'], [25, '331923'], [20, '331922'], [15, '331274'], [10, '331273'], [5, '331272']],
+            trailer_le2000: [[30, '331876'], [25, '331875'], [20, '331874'], [15, '331228'], [10, '331227'], [5, '331226']],
+            trailer_gt2000: [[25, '334830'], [20, '334829'], [15, '334828'], [10, '331827'], [5, '331826'], [2, '331166']],
+            kfz_le7500:     [[30, '331850'], [25, '331849'], [20, '331848'], [15, '331192'], [10, '331191'], [5, '331190']],
+            kfz_gt7500:     [[25, '331794'], [20, '331793'], [15, '331792'], [10, '331791'], [5, '331790'], [2, '331130']]
+        }
     }
-    cachedTatbestaendeMap = map;
-    return map;
-};
-
-/**
- * Liest Bußgeld, Punkte und ggf. Fahrverbot zu einer TBNR dynamisch aus Tatbestaende.json aus.
- * Ist die JSON-Datei (z. B. in der Vorschau) nicht eingebunden, wird auf den optionalen Fallback zurückgegriffen.
- */
-const resolveOverloadFineByTbnr = (tbnr, fallback = null) => {
-    const cleanTbnr = String(tbnr).trim();
-    const entry = getTatbestaendeMap().get(cleanTbnr);
-
-    if (entry) {
-        const rawCost = entry.bussgeld ?? entry.betrag ?? entry.cost ?? entry.Bussgeld ?? entry.geld;
-        const costStr = rawCost !== undefined && rawCost !== null && String(rawCost).trim() !== ''
-            ? (String(rawCost).includes('€') ? String(rawCost).trim() : `${String(rawCost).trim()} €`)
-            : (fallback?.cost ?? '—');
-
-        const rawPoints = entry.punkte ?? entry.points ?? entry.pkt ?? entry.punkt ?? entry.Punkte ?? entry.Pkt;
-        const pointsClean = rawPoints !== undefined && rawPoints !== null ? String(rawPoints).trim() : '';
-        const pointsStr = (pointsClean === '' || pointsClean === '-' || pointsClean === '0' || pointsClean === '0 Pkt' || pointsClean === '0 Pkt.')
-            ? '0'
-            : pointsClean;
-
-        const rawFv = entry.fv ?? entry.fahrverbot ?? entry.ban ?? entry.FV ?? entry.Fahrverbot;
-        const fvClean = rawFv !== undefined && rawFv !== null ? String(rawFv).trim() : '';
-        const banStr = (fvClean === '' || fvClean === '-' || fvClean === '0' || fvClean.toLowerCase() === 'kein')
-            ? ''
-            : fvClean;
-
-        return { cost: costStr, points: pointsStr, ban: banStr, tbnr: cleanTbnr, fromJson: true };
-    }
-
-    if (fallback) {
-        return { cost: fallback.cost, points: fallback.points, ban: fallback.ban || '', tbnr: cleanTbnr, fromJson: false };
-    }
-
-    return { cost: '—', points: '—', ban: '', tbnr: cleanTbnr, fromJson: false, missingFromJson: true };
 };
 
 const getOverloadFineData = (percentage, allowed, isTrailer, isCombination, role, isHazmat = false) => {
     if (percentage < 2) return null; // Toleranzbereich
-    const p = percentage;
 
-    // Gefahrgut-Tatbestände: Bußgelder & Punkte werden dynamisch aus Tatbestaende.json gelesen.
-    // Für niedrigere Überladungen ohne eigenen Gefahrgut-Tatbestand gelten die Standard-TBNRs äquivalent.
-    if (isHazmat) {
-        if (role === 'driver') {
-            // Überladung der gesamten Kombination
-            if (isCombination) {
-                if (allowed > 7500) {
-                    if (p > 30) return resolveOverloadFineByTbnr('334725', { cost: '380 €', points: '1' });
-                    if (p > 25) return resolveOverloadFineByTbnr('334724', { cost: '285 €', points: '1' });
-                    if (p > 20) return resolveOverloadFineByTbnr('334723', { cost: '190 €', points: '1' });
-                    if (p > 15) return resolveOverloadFineByTbnr('334722', { cost: '140 €', points: '1' });
-                    if (p > 10) return resolveOverloadFineByTbnr('334721', { cost: '110 €', points: '1' });
-                    if (p > 5)  return resolveOverloadFineByTbnr('334720', { cost: '80 €', points: '1' });
-                    if (p >= 2) return resolveOverloadFineByTbnr('334220', { cost: '30 €', points: '0' });
-                    return null;
-                } else {
-                    if (p > 30) return resolveOverloadFineByTbnr('334752');
-                    if (p > 25) return resolveOverloadFineByTbnr('334751');
-                    if (p > 20) return resolveOverloadFineByTbnr('334750');
-                    // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                    if (p > 15) return resolveOverloadFineByTbnr('334246', { cost: '35 €', points: '0' });
-                    if (p > 10) return resolveOverloadFineByTbnr('334245', { cost: '30 €', points: '0' });
-                    if (p > 5)  return resolveOverloadFineByTbnr('334244', { cost: '10 €', points: '0' });
-                    return null;
-                }
-            }
+    const group = isHazmat ? OVERLOAD_TBNR_TABLES.hazmat : OVERLOAD_TBNR_TABLES.standard;
+    const roleTables = group[role];
+    if (!roleTables) return null;
 
-            // Anhänger bis 2 t zGM
-            if (isTrailer && allowed <= 2000) {
-                if (p > 30) return resolveOverloadFineByTbnr('334704');
-                if (p > 25) return resolveOverloadFineByTbnr('334703');
-                if (p > 20) return resolveOverloadFineByTbnr('334702');
-                // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                if (p > 15) return resolveOverloadFineByTbnr('334198', { cost: '35 €', points: '0' });
-                if (p > 10) return resolveOverloadFineByTbnr('334197', { cost: '30 €', points: '0' });
-                if (p > 5)  return resolveOverloadFineByTbnr('334196', { cost: '10 €', points: '0' });
-                return null;
-            }
+    const key = isCombination
+        ? (allowed > 7500 ? 'comb_gt7500' : 'comb_le7500')
+        : isTrailer
+            ? (allowed > 2000 ? 'trailer_gt2000' : 'trailer_le2000')
+            : (allowed > 7500 ? 'kfz_gt7500' : 'kfz_le7500');
 
-            // Anhänger über 2 t zGM
-            if (isTrailer && allowed > 2000) {
-                if (p > 30) return resolveOverloadFineByTbnr('334647');
-                if (p > 25) return resolveOverloadFineByTbnr('334646');
-                if (p > 20) return resolveOverloadFineByTbnr('334645');
-                if (p > 15) return resolveOverloadFineByTbnr('334644');
-                if (p > 10) return resolveOverloadFineByTbnr('334643');
-                if (p > 5)  return resolveOverloadFineByTbnr('334642');
-                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
-                if (p >= 2) return resolveOverloadFineByTbnr('334136', { cost: '30 €', points: '0' });
-                return null;
-            }
+    const tiers = roleTables[key];
+    if (!tiers) return null;
 
-            // KFZ bis 7,5 t zGM
-            if (!isTrailer && allowed <= 7500) {
-                if (p > 30) return resolveOverloadFineByTbnr('334668');
-                if (p > 25) return resolveOverloadFineByTbnr('334667');
-                if (p > 20) return resolveOverloadFineByTbnr('334666');
-                // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                if (p > 15) return resolveOverloadFineByTbnr('334162', { cost: '35 €', points: '0' });
-                if (p > 10) return resolveOverloadFineByTbnr('334161', { cost: '30 €', points: '0' });
-                if (p > 5)  return resolveOverloadFineByTbnr('334160', { cost: '10 €', points: '0' });
-                return null;
-            }
+    const match = tiers.find(([threshold]) => (threshold === 2 ? percentage >= 2 : percentage > threshold));
+    if (!match) return null;
 
-            // KFZ über 7,5 t zGM
-            if (!isTrailer && allowed > 7500) {
-                if (p > 30) return resolveOverloadFineByTbnr('334611');
-                if (p > 25) return resolveOverloadFineByTbnr('334610');
-                if (p > 20) return resolveOverloadFineByTbnr('334609');
-                if (p > 15) return resolveOverloadFineByTbnr('334608');
-                if (p > 10) return resolveOverloadFineByTbnr('334607');
-                if (p > 5)  return resolveOverloadFineByTbnr('334606');
-                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
-                if (p >= 2) return resolveOverloadFineByTbnr('334100', { cost: '30 €', points: '0' });
-                return null;
-            }
-        }
+    const resolved = lookupTbnr(match[1], {
+        fallbackCost: '—',
+        fallbackPoints: '—',
+        zeroPointsLabel: '0',
+        pointsSuffix: ''
+    });
 
-        if (role === 'owner') {
-            // Überladung der gesamten Kombination (Halter)
-            if (isCombination) {
-                if (allowed > 7500) {
-                    if (p > 25) return resolveOverloadFineByTbnr('331902');
-                    if (p > 20) return resolveOverloadFineByTbnr('331901');
-                    if (p > 15) return resolveOverloadFineByTbnr('331900');
-                    if (p > 10) return resolveOverloadFineByTbnr('331899');
-                    if (p > 5)  return resolveOverloadFineByTbnr('331898');
-                    // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
-                    if (p >= 2) return resolveOverloadFineByTbnr('331248', { cost: '35 €', points: '0' });
-                    return null;
-                } else {
-                    if (p > 30) return resolveOverloadFineByTbnr('331924');
-                    if (p > 25) return resolveOverloadFineByTbnr('331923');
-                    if (p > 20) return resolveOverloadFineByTbnr('331922');
-                    // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                    if (p > 15) return resolveOverloadFineByTbnr('331274', { cost: '35 €', points: '0' });
-                    if (p > 10) return resolveOverloadFineByTbnr('331273', { cost: '30 €', points: '0' });
-                    if (p > 5)  return resolveOverloadFineByTbnr('331272', { cost: '10 €', points: '0' });
-                    return null;
-                }
-            }
-
-            // Anhänger bis 2 t zGM (Halter)
-            if (isTrailer && allowed <= 2000) {
-                if (p > 30) return resolveOverloadFineByTbnr('331876');
-                if (p > 25) return resolveOverloadFineByTbnr('331875');
-                if (p > 20) return resolveOverloadFineByTbnr('331874');
-                // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                if (p > 15) return resolveOverloadFineByTbnr('331228', { cost: '35 €', points: '0' });
-                if (p > 10) return resolveOverloadFineByTbnr('331227', { cost: '30 €', points: '0' });
-                if (p > 5)  return resolveOverloadFineByTbnr('331226', { cost: '10 €', points: '0' });
-                return null;
-            }
-
-            // Anhänger über 2 t zGM (Halter)
-            if (isTrailer && allowed > 2000) {
-                if (p > 25) return resolveOverloadFineByTbnr('334830');
-                if (p > 20) return resolveOverloadFineByTbnr('334829');
-                if (p > 15) return resolveOverloadFineByTbnr('334828');
-                if (p > 10) return resolveOverloadFineByTbnr('331827');
-                if (p > 5)  return resolveOverloadFineByTbnr('331826');
-                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
-                if (p >= 2) return resolveOverloadFineByTbnr('331166', { cost: '35 €', points: '0' });
-                return null;
-            }
-
-            // KFZ bis 7,5 t zGM (Halter)
-            if (!isTrailer && allowed <= 7500) {
-                if (p > 30) return resolveOverloadFineByTbnr('331850');
-                if (p > 25) return resolveOverloadFineByTbnr('331849');
-                if (p > 20) return resolveOverloadFineByTbnr('331848');
-                // Niedrigere Überladungen äquivalent ohne Gefahrgut
-                if (p > 15) return resolveOverloadFineByTbnr('331192', { cost: '35 €', points: '0' });
-                if (p > 10) return resolveOverloadFineByTbnr('331191', { cost: '30 €', points: '0' });
-                if (p > 5)  return resolveOverloadFineByTbnr('331190', { cost: '10 €', points: '0' });
-                return null;
-            }
-
-            // KFZ über 7,5 t zGM (Halter)
-            if (!isTrailer && allowed > 7500) {
-                if (p > 25) return resolveOverloadFineByTbnr('331794');
-                if (p > 20) return resolveOverloadFineByTbnr('331793');
-                if (p > 15) return resolveOverloadFineByTbnr('331792');
-                if (p > 10) return resolveOverloadFineByTbnr('331791');
-                if (p > 5)  return resolveOverloadFineByTbnr('331790');
-                // Niedrigere Überladung (2–5 %) äquivalent ohne Gefahrgut
-                if (p >= 2) return resolveOverloadFineByTbnr('331130', { cost: '35 €', points: '0' });
-                return null;
-            }
-        }
-
-        return null;
-    }
-
-    if (isCombination) {
-        if (role === 'driver') {
-            if (allowed > 7500) {
-                 if (p > 30) return { cost: '380 €', points: '1', ban: '', tbnr: '334725' };
-                 if (p > 25) return { cost: '285 €', points: '1', ban: '', tbnr: '334724' };
-                 if (p > 20) return { cost: '190 €', points: '1', ban: '', tbnr: '334723' };
-                 if (p > 15) return { cost: '140 €', points: '1', ban: '', tbnr: '334722' };
-                 if (p > 10) return { cost: '110 €', points: '1', ban: '', tbnr: '334721' };
-                 if (p > 5)  return { cost: '80 €', points: '1', ban: '', tbnr: '334720' };
-                 if (p >= 2) return { cost: '30 €', points: '0', ban: '', tbnr: '334220' };
-                 return null;
-            } else {
-                 if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '334746' };
-                 if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '334745' };
-                 if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '334744' };
-                 if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '334246' };
-                 if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '334245' };
-                 if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '334244' };
-                 return null;
-            }
-        } 
-        else if (role === 'owner') {
-             if (allowed > 7500) {
-                 if (p > 30) return { cost: '425 €', points: '1', ban: '', tbnr: '331896' };
-                 if (p > 25) return { cost: '425 €', points: '1', ban: '', tbnr: '331896' };
-                 if (p > 20) return { cost: '380 €', points: '1', ban: '', tbnr: '331895' };
-                 if (p > 15) return { cost: '285 €', points: '1', ban: '', tbnr: '331894' };
-                 if (p > 10) return { cost: '235 €', points: '1', ban: '', tbnr: '331893' };
-                 if (p > 5)  return { cost: '140 €', points: '1', ban: '', tbnr: '331892' };
-                 if (p >= 2) return { cost: '35 €', points: '0', ban: '', tbnr: '331248' };
-                 return null;
-             } else {
-                 if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '331918' };
-                 if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '331917' };
-                 if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '331916' };
-                 if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '331274' };
-                 if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '331273' };
-                 if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '331272' };
-                 return null;
-             }
-        }
-        return null;
-    }
-    if (role === 'driver') {
-        if (isTrailer && allowed <= 2000) {
-            if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '334698' };
-            if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '334697' };
-            if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '334696' };
-            if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '334198' };
-            if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '334197' };
-            if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '334196' };
-            return null;
-        }
-        if (isTrailer && allowed > 2000)  {
-            if (p > 30) return { cost: '380 €', points: '1', ban: '', tbnr: '334641' }; 
-            if (p > 25) return { cost: '285 €', points: '1', ban: '', tbnr: '334640' };
-            if (p > 20) return { cost: '190 €', points: '1', ban: '', tbnr: '334639' };
-            if (p > 15) return { cost: '140 €', points: '1', ban: '', tbnr: '334638' };
-            if (p > 10) return { cost: '110 €', points: '1', ban: '', tbnr: '334637' };
-            if (p > 5)  return { cost: '80 €', points: '1', ban: '', tbnr: '334636' };
-            if (p >= 2) return { cost: '30 €', points: '0', ban: '', tbnr: '334136' };
-            return null;
-        }
-        if ((!isTrailer && allowed <= 7500)) {
-            if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '334662' };
-            if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '334661' };
-            if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '334660' };
-            if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '334162' };
-            if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '334161' };
-            if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '334160' };
-            return null;
-        }
-        if ((!isTrailer && allowed > 7500)) {
-            if (p > 30) return { cost: '380 €', points: '1', ban: '', tbnr: '334605' };
-            if (p > 25) return { cost: '285 €', points: '1', ban: '', tbnr: '334604' };
-            if (p > 20) return { cost: '190 €', points: '1', ban: '', tbnr: '334603' };
-            if (p > 15) return { cost: '140 €', points: '1', ban: '', tbnr: '334602' };
-            if (p > 10) return { cost: '110 €', points: '1', ban: '', tbnr: '334601' };
-            if (p > 5)  return { cost: '80 €', points: '1', ban: '', tbnr: '334600' };
-            if (p >= 2) return { cost: '30 €', points: '0', ban: '', tbnr: '334100' };
-            return null;
-        }
-    }
-    
-    if (role === 'owner') {
-        if (isTrailer) {
-            if (allowed > 2000) {
-                 if (p > 30) return { cost: '425 €', points: '1', ban: '', tbnr: '331824' }; 
-                 if (p > 25) return { cost: '425 €', points: '1', ban: '', tbnr: '331824' };
-                 if (p > 20) return { cost: '380 €', points: '1', ban: '', tbnr: '331823' };
-                 if (p > 15) return { cost: '285 €', points: '1', ban: '', tbnr: '331822' };
-                 if (p > 10) return { cost: '235 €', points: '1', ban: '', tbnr: '331821' };
-                 if (p > 5)  return { cost: '140 €', points: '1', ban: '', tbnr: '331820' };
-                 if (p >= 2) return { cost: '35 €', points: '0', ban: '', tbnr: '331166' };
-                 return null;
-            } else {
-                 if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '331870' };
-                 if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '331869' };
-                 if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '331868' };
-                 if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '331228' };
-                 if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '331227' };
-                 if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '331226' };
-                 return null;
-            }
-        } 
-        else {
-             if (allowed > 7500) {
-                 if (p > 30) return { cost: '425 €', points: '1', ban: '', tbnr: '331788' };
-                 if (p > 25) return { cost: '425 €', points: '1', ban: '', tbnr: '331788' };
-                 if (p > 20) return { cost: '380 €', points: '1', ban: '', tbnr: '331787' };
-                 if (p > 15) return { cost: '285 €', points: '1', ban: '', tbnr: '331786' };
-                 if (p > 10) return { cost: '235 €', points: '1', ban: '', tbnr: '331785' };
-                 if (p > 5)  return { cost: '140 €', points: '1', ban: '', tbnr: '331784' };
-                 if (p >= 2) return { cost: '35 €', points: '0', ban: '', tbnr: '331130' };
-                 return null;
-             } else {
-                 if (p > 30) return { cost: '235 €', points: '1', ban: '', tbnr: '331846' };
-                 if (p > 25) return { cost: '140 €', points: '1', ban: '', tbnr: '331845' };
-                 if (p > 20) return { cost: '95 €', points: '1', ban: '', tbnr: '331844' };
-                 if (p > 15) return { cost: '35 €', points: '0', ban: '', tbnr: '331192' };
-                 if (p > 10) return { cost: '30 €', points: '0', ban: '', tbnr: '331191' };
-                 if (p > 5)  return { cost: '10 €', points: '0', ban: '', tbnr: '331190' };
-                 return null;
-             }
-        }
-    }
-    
-    return null;
+    return {
+        cost: resolved.cost,
+        points: resolved.points,
+        ban: '',
+        tbnr: resolved.tbnr,
+        fromJson: resolved.fromJson,
+        missingFromJson: resolved.missingFromJson
+    };
 };
 
 // Komponente für den Ausdruck des Rechenwegs (robust gegen fehlende Daten)
@@ -4391,6 +4418,8 @@ const PrintFormulaDisplay = ({ result }) => {
 
 // Simple display component for print (non-interactive)
 const PrintFineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
+    // Abonniert Cache-Updates, löst aber selbst keinen Download aus (erst beim PDF-Klick)
+    useTatbestaende(false);
     if (!result || !result.isOverloaded || result.percentage < 2) return null;
     const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver', isHazmat);
     const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner', isHazmat);
@@ -4414,6 +4443,8 @@ const PrintFineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }
 const FineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
     const [showDriver, setShowDriver] = useState(false);
     const [showOwner, setShowOwner] = useState(false);
+    // Tatbestaende.json erst nachladen, wenn Fahrer- oder Halter-Tatbestand tatsächlich aufgeklappt wird
+    const { isLoading: isBkatLoading } = useTatbestaende(showDriver || showOwner);
  
     if (!result || !result.isOverloaded || result.percentage < 2) return null;
  
@@ -4427,7 +4458,12 @@ const FineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => 
                {showDriver ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
            </button>
            {showDriver && (
-               driverFine ? (
+               isBkatLoading ? (
+                   <div className="bg-slate-800 text-slate-200 p-3 rounded-lg text-xs flex items-center gap-2">
+                       <RotateCw className="w-4 h-4 animate-spin text-amber-400" />
+                       <span>Tatbestandsdaten werden geladen...</span>
+                   </div>
+               ) : driverFine ? (
                    <div className="bg-slate-800 text-white p-3 rounded-lg text-xs">
                         <div className="grid grid-cols-2 gap-2">
                            <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Fahrer)</div><div className="text-xl font-black text-amber-400">{driverFine.cost}</div></div>
@@ -4454,7 +4490,12 @@ const FineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => 
                 {showOwner ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
            </button>
             {showOwner && (
-               ownerFine ? (
+               isBkatLoading ? (
+                   <div className="bg-slate-700 text-slate-200 p-3 rounded-lg text-xs flex items-center gap-2">
+                       <RotateCw className="w-4 h-4 animate-spin text-amber-400" />
+                       <span>Tatbestandsdaten werden geladen...</span>
+                   </div>
+               ) : ownerFine ? (
                    <div className="bg-slate-700 text-white p-3 rounded-lg text-xs">
                         <div className="grid grid-cols-2 gap-2">
                            <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Halter)</div><div className="text-xl font-black text-amber-400">{ownerFine.cost}</div></div>
@@ -4954,7 +4995,7 @@ function OverloadCalculator({ onSwitch, onBack }) {
             )}
           <button onClick={resetForm} className="mt-6 w-full py-2.5 text-slate-400 text-sm hover:text-slate-600 font-bold tracking-wide uppercase transition-colors">Alle Eingaben löschen</button>
           
-         {typeof PrintButton !== 'undefined' && <PrintButton />}
+         {typeof PrintButton !== 'undefined' && <PrintButton needsBkat={true} />}
         </div>
       )}
      {typeof AppVersionFooter !== 'undefined' && <AppVersionFooter />}
@@ -5068,6 +5109,11 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
   
   const [showFines, setShowFines] = useState(true);
   const dateTime = useDateTime();
+  // Tatbestaende.json erst nachladen, wenn tatsächlich eine Ladung oder ein PKW erfasst wurde
+  const shouldLoadLasiBkat =
+    (lashingType !== 'pkw' && parseFloat(loadWeight) > 0) ||
+    (lashingType === 'pkw' && (carsTop.length > 0 || carsBottom.length > 0));
+  const { version: bkatVersion } = useTatbestaende(shouldLoadLasiBkat);
   
   const handleBlur = (type, val, setter) => {
     let num = parseFloat(val);
@@ -5148,15 +5194,20 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
     if (isNaN(m) || m <= 0) {
       setLashingResult(null); return;
     }
+
+    const buildLasiFineItem = (role, code, note) => {
+      const resolved = lookupTbnr(code, { fallbackCost: '—', fallbackPoints: '', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
+      return { role, code, cost: resolved.cost, points: resolved.points, ...(note ? { note } : {}) };
+    };
     
     let groups = [];
     if (maxWeight > 3500) {
-        groups.push({ title: 'LKW bzw. dessen Anhänger (> 3,5t)', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+        groups.push({ title: 'LKW bzw. dessen Anhänger (> 3,5t)', items: [buildLasiFineItem('Fahrer', '122600'), buildLasiFineItem('Halter', '331618', 'Nur wenn nicht genug Zurrmittel bereitgestellt')] });
     } else if (lashingType === 'nieder' && (bodyCert === 'L' || bodyCert === 'XL')) {
-        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [buildLasiFineItem('Fahrer', '122600'), buildLasiFineItem('Halter', '331618', 'Nur wenn nicht genug Zurrmittel bereitgestellt')] });
     } else {
-        groups.push({ title: 'PKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122100', cost: '35 €', points: '' }, { role: 'Halter', code: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
-        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [{ role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' }, { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }] });
+        groups.push({ title: 'PKW bzw. dessen Anhänger', items: [buildLasiFineItem('Fahrer', '122100'), buildLasiFineItem('Halter', '331630', 'Nur wenn nicht genug Zurrmittel bereitgestellt')] });
+        groups.push({ title: 'LKW bzw. dessen Anhänger', items: [buildLasiFineItem('Fahrer', '122600'), buildLasiFineItem('Halter', '331618', 'Nur wenn nicht genug Zurrmittel bereitgestellt')] });
     }
     setFineGroups(groups);
   
@@ -5270,7 +5321,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
         { label: 'Hinten', mu: mu, c: accRear, angle: angle, hasFit: fitRear, force: fitRear ? wallRear : 0, safetyFactor: isSpecialFormula ? 1.0 : 1.1, result: nRear },
       ]
     });
-  }, [loadWeight, friction, stf, angle, angleBeta, allowedWeight, emptyWeight, fitFront, fitSide, fitRear, wallFront, wallSide, wallRear, bodyCert, isTippingHazard, lashingType]);
+  }, [loadWeight, friction, stf, angle, angleBeta, allowedWeight, emptyWeight, fitFront, fitSide, fitRear, wallFront, wallSide, wallRear, bodyCert, isTippingHazard, lashingType, bkatVersion]);
   
   const renderUnsecured = (directionLabel, numN, strapForceN, c, muVal, loadWeightStr) => {
       if (numN <= 0) return null; 
@@ -6633,15 +6684,15 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
                       {
                         title: 'LKW bzw. dessen Anhänger (> 3,5t)',
                         items: [
-                          { role: 'Fahrer', code: '122600', cost: '60 €', points: '1 Pkt' },
-                          { role: 'Halter', code: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                          { role: 'Fahrer', code: '122600' },
+                          { role: 'Halter', code: '331618', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
                         ]
                       },
                       {
                         title: 'PKW bzw. dessen Anhänger (≤ 3,5t)',
                         items: [
-                          { role: 'Fahrer', code: '122100', cost: '35 €', points: '' },
-                          { role: 'Halter', code: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                          { role: 'Fahrer', code: '122100' },
+                          { role: 'Halter', code: '331630', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
                         ]
                       }
                     ]
@@ -6683,7 +6734,7 @@ function LashingCalculator({ onOpenKnowledge, onBack }) {
         
         {/* Print-Button für alle Reiter */}
         {((lashingType === 'nieder' && lashingResult !== null) || (lashingType === 'diagonal' && lashingResult !== null) || (lashingType === 'pkw' && (carsTop.length > 0 || carsBottom.length > 0))) && (
-            <PrintButton />
+            <PrintButton needsBkat={true} />
         )}
   
       </div>
@@ -12220,9 +12271,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Radwegebenutzung</h4>
                                                 <p className="text-xs text-slate-600">Gekennzeichnete Radwege <strong>müssen</strong> genutzt werden (wie beim Fahrrad).</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 102100:</span> Gehweg vorschriftswidrig benutzt (55 €)
-                                                </div>
+                                                <BkatInlineBox tbnr="102100" title="Gehweg vorschriftswidrig benutzt" className="mt-2" />
                                             </div>
                                         </div>
                                     </div>
@@ -12260,9 +12309,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Zulassung & Versicherung</h4>
                                                 <p className="text-xs text-slate-600"><strong>Versicherungskennzeichen</strong> und eine <strong>Betriebserlaubnis</strong> sind zwingend erforderlich! (Ansonsten Straftat § 6 PflVG / § 21 StVG iVm § 4 FZV).</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 804600:</span> Ohne Betriebserlaubnis gefahren (70 €, 1 Pkt.)
-                                                </div>
+                                                <BkatInlineBox tbnr="804600" title="Ohne Betriebserlaubnis gefahren" className="mt-2" />
                                             </div>
                                         </div>
                                         <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-3">
@@ -12277,9 +12324,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Helmpflicht</h4>
                                                 <p className="text-xs text-slate-600"><strong>Es besteht Helmpflicht</strong> (§ 21a StVO). Es muss ein "geeigneter Kraftradschutzhelm" (ECE-Norm) getragen werden. Normale Fahrradhelme genügen in der Regel rechtlich nicht.</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 121178:</span> Während der Fahrt keinen Helm getragen (15 €)
-                                                </div>
+                                                <BkatInlineBox tbnr="121178" title="Während der Fahrt keinen Helm getragen" className="mt-2" />
                                             </div>
                                         </div>
                                         <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-3">
@@ -12288,9 +12333,7 @@ const ESCOOTER_TUNING_MODELS = [
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Radwegebenutzung</h4>
                                                 <p className="text-xs text-slate-600 text-red-600 font-bold">Verboten!</p>
                                                 <p className="text-xs text-slate-600">Radwege dürfen <strong>nicht</strong> befahren werden, auch nicht außerorts und auch nicht, wenn sie für "Mofas frei" gekennzeichnet sind. Sie müssen die Fahrbahn nutzen.</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 102100:</span> Gehweg/Radweg vorschriftswidrig benutzt (55 €)
-                                                </div>
+                                                <BkatInlineBox tbnr="102100" title="Gehweg/Radweg vorschriftswidrig benutzt" className="mt-2" />
                                             </div>
                                         </div>
                                     </div>
@@ -12328,9 +12371,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Zulassung & Versicherung</h4>
                                                 <p className="text-xs text-slate-600"><strong>Versicherungskennzeichen</strong> und eine <strong>Betriebserlaubnis</strong> sind zwingend erforderlich! (Ansonsten Straftat § 6 PflVG).</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 804600:</span> Ohne Betriebserlaubnis gefahren (70 €, 1 Pkt.)
-                                                </div>
+                                                <BkatInlineBox tbnr="804600" title="Ohne Betriebserlaubnis gefahren" className="mt-2" />
                                             </div>
                                         </div>
                                         
@@ -12339,10 +12380,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Fahrerlaubnis</h4>
                                                 <p className="text-xs text-slate-600">Mindestens <strong>Mofaprüfbescheinigung</strong> erforderlich (kein Führerschein im rechtl. Sinne). Fahren ohne Mofaprüfbescheinigung ist eine Owi (§ 5 FeV), keine Straftat.<br/><br/><span className="italic">Ausnahme: Vor 01.04.1965 Geborene benötigen nur einen Ausweis.</span></p>
-                                                {/* Hier ist der reparierte Block für die TBNR 205000 */}
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 205000:</span> Fahren ohne Mofaprüfbescheinigung (20 €)
-                                                </div>
+                                                <BkatInlineBox tbnr="205000" title="Fahren ohne Mofaprüfbescheinigung" className="mt-2" />
                                             </div>
                                         </div>
                                         
@@ -12351,9 +12389,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             <div className="flex-1">
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Helmpflicht</h4>
                                                 <p className="text-xs text-slate-600"><strong>Es besteht Helmpflicht</strong> (§ 21a StVO). Geeigneter Kraftradschutzhelm erforderlich (ein reiner Fahrradhelm reicht i.d.R. nicht).</p>
-                                                <div className="mt-2 bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                    <span className="font-bold">TBNR 121178:</span> Während der Fahrt keinen Helm getragen (15 €)
-                                                </div>
+                                                <BkatInlineBox tbnr="121178" title="Während der Fahrt keinen Helm getragen" className="mt-2" />
                                             </div>
                                         </div>
                                         
@@ -12363,12 +12399,8 @@ const ESCOOTER_TUNING_MODELS = [
                                                 <h4 className="font-bold text-slate-700 text-xs uppercase mb-1">Radwegebenutzung</h4>
                                                 <p className="text-xs text-slate-600"><strong>Innerorts:</strong> Radwege dürfen nur benutzt werden, wenn diese durch Zusatzschild "Mofas frei" oder "E-Bikes frei" freigegeben sind.<br/><strong>Außerorts:</strong> Radwege dürfen/sollten benutzt werden.</p>
                                                 <div className="mt-2 space-y-1">
-                                                    <div className="bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                        <span className="font-bold">TBNR 102018:</span> Radweg i.g.O. unzulässig befahren (20 €)
-                                                    </div>
-                                                    <div className="bg-red-50 border border-red-100 p-2 rounded text-xs text-red-800">
-                                                        <span className="font-bold">TBNR 102100:</span> Gehweg vorschriftswidrig benutzt (55 €)
-                                                    </div>
+                                                    <BkatInlineBox tbnr="102018" title="Radweg i.g.O. unzulässig befahren" />
+                                                    <BkatInlineBox tbnr="102100" title="Gehweg vorschriftswidrig benutzt" />
                                                 </div>
                                             </div>
                                         </div>
@@ -12663,18 +12695,18 @@ const ESCOOTER_TUNING_MODELS = [
 
                                     <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Wichtige Tatbestände (bis 22 km/h)</h4>
                                     <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100', cost: '20 €' }]} />
-                                        <BkatRow title="E-Scooter mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '602018', cost: '25 €' }, { role: 'Halter', tbnr: '602024', cost: '25 €' }]} />
-                                        <BkatRow title="E-Scooter ohne gültige Versicherungsplakette" fines={[{ role: 'Fahrer', tbnr: '602118', cost: '40 €' }, { role: 'Halter', tbnr: '602124', cost: '40 €' }]} />
-                                        <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130', cost: '20 €' }, { role: 'Halter', tbnr: '602030', cost: '20 €' }]} />
-                                        <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136', cost: '15 €' }, { role: 'Halter', tbnr: '602036', cost: '15 €' }]} />
-                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606', cost: '70 €' }, { role: 'Halter', tbnr: '602612', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
-                                        <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O. (z.B. Gehweg oder Fahrradverkehr frei)" fines={[{ role: 'Fahrer', tbnr: '610100', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA (Rotlicht länger als 1 Sekunde)" fines={[{ role: 'Fahrer', tbnr: '137624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Anordnen der Inbetriebnahme eines E-Scooters wenn Fahrer unter 14 J. alt ist" fines={[{ role: 'Halter', tbnr: '331612', cost: '90 €', points: '1' }]} />
+                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100' }]} />
+                                        <BkatRow title="E-Scooter mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '602018' }, { role: 'Halter', tbnr: '602024' }]} />
+                                        <BkatRow title="E-Scooter ohne gültige Versicherungsplakette" fines={[{ role: 'Fahrer', tbnr: '602118' }, { role: 'Halter', tbnr: '602124' }]} />
+                                        <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130' }, { role: 'Halter', tbnr: '602030' }]} />
+                                        <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136' }, { role: 'Halter', tbnr: '602036' }]} />
+                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606' }, { role: 'Halter', tbnr: '602612' }]} />
+                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000' }]} />
+                                        <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O. (z.B. Gehweg oder Fahrradverkehr frei)" fines={[{ role: 'Fahrer', tbnr: '610100' }]} />
+                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA (Rotlicht länger als 1 Sekunde)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
+                                        <BkatRow title="Anordnen der Inbetriebnahme eines E-Scooters wenn Fahrer unter 14 J. alt ist" fines={[{ role: 'Halter', tbnr: '331612' }]} />
                                     </div>
                                     <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold shadow-sm space-y-3">
                                         <div>
@@ -12741,18 +12773,18 @@ const ESCOOTER_TUNING_MODELS = [
 
                                     <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Ordnungswidrigkeiten (BKat)</h4>
                                     <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100', cost: '20 €' }]} />
-                                        <BkatRow title="E-Scooter mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '602018', cost: '25 €' }, { role: 'Halter', tbnr: '602024', cost: '25 €' }]} />
-                                        <BkatRow title="E-Scooter ohne gültige Versicherungsplakette" fines={[{ role: 'Fahrer', tbnr: '602118', cost: '40 €' }, { role: 'Halter', tbnr: '602124', cost: '40 €' }]} />
-                                        <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130', cost: '20 €' }, { role: 'Halter', tbnr: '602030', cost: '20 €' }]} />
-                                        <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136', cost: '15 €' }, { role: 'Halter', tbnr: '602036', cost: '15 €' }]} />
-                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606', cost: '70 €' }, { role: 'Halter', tbnr: '602612', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000', cost: '10 €' }]} />
-                                        <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O." fines={[{ role: 'Fahrer', tbnr: '610100', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Anordnen der Inbetriebnahme (Fahrer < 14 J.)" fines={[{ role: 'Halter', tbnr: '331612', cost: '90 €', points: '1' }]} />
+                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100' }]} />
+                                        <BkatRow title="E-Scooter mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '602018' }, { role: 'Halter', tbnr: '602024' }]} />
+                                        <BkatRow title="E-Scooter ohne gültige Versicherungsplakette" fines={[{ role: 'Fahrer', tbnr: '602118' }, { role: 'Halter', tbnr: '602124' }]} />
+                                        <BkatRow title="E-Scooter mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '602130' }, { role: 'Halter', tbnr: '602030' }]} />
+                                        <BkatRow title="E-Scooter mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '602136' }, { role: 'Halter', tbnr: '602036' }]} />
+                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '602606' }, { role: 'Halter', tbnr: '602612' }]} />
+                                        <BkatRow title="Auf dem E-Scooter eine zweite Person befördern / Mitfahrer auf einem E-Scooter nach 14 (1) OwiG" fines={[{ role: 'Fahrer', tbnr: '608000' }]} />
+                                        <BkatRow title="Befahren einer nicht zulässigen Verkehrsfläche i.g.O." fines={[{ role: 'Fahrer', tbnr: '610100' }]} />
+                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
+                                        <BkatRow title="Anordnen der Inbetriebnahme (Fahrer < 14 J.)" fines={[{ role: 'Halter', tbnr: '331612' }]} />
                                         <div className="h-px bg-slate-200 w-full my-1.5"></div>
                                         <p className="text-[10px] text-slate-600 leading-relaxed mt-2.5 px-1 pb-1">
                                             <strong>Hinweis zur Ahndung (Ausstattung/Versicherung):</strong> Auch wenn die Ahndung bei Ausländern fraglich erscheint, begründet die fehlende Kennzeichnung/Versicherung nach eKFV die <strong>Untersagung der Weiterfahrt</strong>, da in diesem Zustand oft keine Ermittlung des Halters möglich ist oder Versicherungsschutz unklar ist. <strong>Beachte allerdings die Verhältnismäßigkeit!</strong>
@@ -12805,9 +12837,15 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                        <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                            <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>70 €</strong>, <strong>1 Pkt.</strong>) <span className="text-red-700/80">| Halter: TBNr. 804512 (70 €)</span>
-                                        </div>
+                                        {(() => {
+                                            const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
+                                            const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
+                                            return (
+                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
+                                                    <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>{fDriver.cost}</strong>{fDriver.points ? <>, <strong>{fDriver.points}</strong></> : null}) <span className="text-red-700/80">| Halter: TBNr. 804512 ({fOwner.cost}{fOwner.points ? `, ${fOwner.points}` : ''})</span>
+                                                </div>
+                                            );
+                                        })()}
                                     </div>
 
                                     <div className="bg-white border border-slate-200 p-3.5 rounded-xl shadow-sm">
@@ -12827,22 +12865,22 @@ const ESCOOTER_TUNING_MODELS = [
 
                                     <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Wichtige Tatbestände (über 22 km/h Inland)</h4>
                                     <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
-                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100', cost: '20 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '341000', cost: '25 €' }, { role: 'Halter', tbnr: '331024', cost: '35 €' }]} />
-                                        <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118', cost: '40 €' }, { role: 'Halter', tbnr: '804006', cost: '40 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '349130', cost: '5 €' }, { role: 'Halter', tbnr: '331054', cost: '15 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '355000', cost: '15 €' }, { role: 'Halter', tbnr: '331006', cost: '25 €' }]} />
-                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100', cost: '5 €' }]} />
-                                        <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100', cost: '55 €' }]} />
-                                        <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126', cost: '55 €' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Anordnen der Inbetriebnahme eines Kleinkraftrads wenn Fahrer keine FE hat" fines={[{ role: 'Halter', tbnr: '331612', cost: '90 €', points: '1' }]} />
-                                        <BkatRow title="Führerscheinmitführpflicht" fines={[{ role: 'Fahrer', tbnr: '204100', cost: '10 €' }]} />
-                                        <BkatRow title="Helmpflicht" fines={[{ role: 'Fahrer', tbnr: '121178', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
+                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '341000' }, { role: 'Halter', tbnr: '331024' }]} />
+                                        <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118' }, { role: 'Halter', tbnr: '804006' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '349130' }, { role: 'Halter', tbnr: '331054' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '355000' }, { role: 'Halter', tbnr: '331006' }]} />
+                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
+                                        <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
+                                        <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
+                                        <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
+                                        <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
+                                        <BkatRow title="Anordnen der Inbetriebnahme eines Kleinkraftrads wenn Fahrer keine FE hat" fines={[{ role: 'Halter', tbnr: '331612' }]} />
+                                        <BkatRow title="Führerscheinmitführpflicht" fines={[{ role: 'Fahrer', tbnr: '204100' }]} />
+                                        <BkatRow title="Helmpflicht" fines={[{ role: 'Fahrer', tbnr: '121178' }]} />
+                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624' }]} />
                                     </div>
                                     <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold shadow-sm space-y-3">
                                         <div>
@@ -12890,9 +12928,15 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                        <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                            <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>70 €</strong>, <strong>1 Pkt.</strong>) <span className="text-red-700/80">| Halter: TBNr. 804512 (70 €)</span>
-                                        </div>
+                                        {(() => {
+                                            const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
+                                            const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
+                                            return (
+                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
+                                                    <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>{fDriver.cost}</strong>{fDriver.points ? <>, <strong>{fDriver.points}</strong></> : null}) <span className="text-red-700/80">| Halter: TBNr. 804512 ({fOwner.cost}{fOwner.points ? `, ${fOwner.points}` : ''})</span>
+                                                </div>
+                                            );
+                                        })()}
                                     </div>
 
                                     <div className="bg-white border border-slate-200 p-3.5 rounded-xl shadow-sm">
@@ -12915,22 +12959,22 @@ const ESCOOTER_TUNING_MODELS = [
                                         <div className="mb-2 p-2 bg-yellow-50 border border-yellow-200 rounded-lg text-[10px] text-yellow-800 leading-snug">
                                             <strong>Ahndung von Ausstattungsverstößen:</strong> Die StVZO ist in der Regel auf ausländische Fahrzeuge nicht anwendbar. Es muss auf die StVO ausgewichen werden (Auffangtatbestand TBNr. 123112). Bußgeld manuell anpassen!
                                         </div>
-                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100', cost: '20 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defekter Bremse (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '25 €' }, { role: 'Halter', tbnr: '331006', cost: '25 €' }]} />
-                                        <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118', cost: '40 €' }, { role: 'Halter', tbnr: '804006', cost: '40 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defektem Licht (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '5 €' }, { role: 'Halter', tbnr: '331006', cost: '15 €' }]} />
-                                        <BkatRow title="Kleinkraftrad mit defekter Klingel (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '15 €' }, { role: 'Halter', tbnr: '331006', cost: '25 €' }]} />
-                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '804512', cost: '70 €' }]} />
-                                        <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100', cost: '5 €' }]} />
-                                        <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100', cost: '55 €' }]} />
-                                        <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126', cost: '55 €' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612', cost: '60 €', points: '1' }]} />
-                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624', cost: '100 €', points: '1' }]} />
-                                        <BkatRow title="Anordnen der Inbetriebnahme eines Kleinkraftrads wenn Fahrer keine FE hat" fines={[{ role: 'Halter', tbnr: '331612', cost: '90 €', points: '1' }]} />
-                                        <BkatRow title="Führerscheinmitführpflicht" fines={[{ role: 'Fahrer', tbnr: '204100', cost: '10 €' }]} />
-                                        <BkatRow title="Helmpflicht" fines={[{ role: 'Fahrer', tbnr: '121178', cost: '15 €' }]} />
-                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624', cost: '100 €', points: '1' }]} />
+                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Bremse (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '25 €', overrideCost: true }, { role: 'Halter', tbnr: '331006', cost: '25 €', overrideCost: true }]} />
+                                        <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118' }, { role: 'Halter', tbnr: '804006' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defektem Licht (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '5 €', overrideCost: true }, { role: 'Halter', tbnr: '331006', cost: '15 €', overrideCost: true }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Klingel (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '15 €', overrideCost: true }, { role: 'Halter', tbnr: '331006', cost: '25 €', overrideCost: true }]} />
+                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
+                                        <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
+                                        <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
+                                        <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
+                                        <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
+                                        <BkatRow title="Anordnen der Inbetriebnahme eines Kleinkraftrads wenn Fahrer keine FE hat" fines={[{ role: 'Halter', tbnr: '331612' }]} />
+                                        <BkatRow title="Führerscheinmitführpflicht" fines={[{ role: 'Fahrer', tbnr: '204100' }]} />
+                                        <BkatRow title="Helmpflicht" fines={[{ role: 'Fahrer', tbnr: '121178' }]} />
+                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624' }]} />
                                     </div>
                                     <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold shadow-sm space-y-3">
                                         <div>
@@ -13210,9 +13254,9 @@ const ESCOOTER_TUNING_MODELS = [
 
                         <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Tatbestände (HU-Fristüberschreitung)</h4>
                         <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                            <BkatRow title="mehr als 2 Monate bis zu 4 Monate" fines={[{ tbnr: '329113', cost: '15 €' }]} />
-                            <BkatRow title="mehr als 4 Monate bis zu 8 Monate" fines={[{ tbnr: '329119', cost: '25 €' }]} />
-                            <BkatRow title="mehr als 8 Monate" fines={[{ tbnr: '329610', cost: '60 €', points: '1 Pkt.' }]} />
+                            <BkatRow title="mehr als 2 Monate bis zu 4 Monate" fines={[{ tbnr: '329113' }]} />
+                            <BkatRow title="mehr als 4 Monate bis zu 8 Monate" fines={[{ tbnr: '329119' }]} />
+                            <BkatRow title="mehr als 8 Monate" fines={[{ tbnr: '329610' }]} />
                         </div>
                     </div>
                 </div>
@@ -13623,21 +13667,21 @@ const ESCOOTER_TUNING_MODELS = [
 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Gurt- & Kindersitzpflicht</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 mb-5 space-y-1">
-                                    <BkatRow title="Sicherheitsgurt nicht angelegt" fines={[{ tbnr: '121172', cost: '30 €' }]} />
+                                    <BkatRow title="Sicherheitsgurt nicht angelegt" fines={[{ tbnr: '121172' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
-                                    <BkatRow title="1 Kind angeschnallt, aber ohne Kindersitz" fines={[{ tbnr: '121118', cost: '30 €' }]} />
-                                    <BkatRow title="Mehrere Kinder angeschnallt, ohne Kindersitz" fines={[{ tbnr: '121124', cost: '35 €' }]} />
+                                    <BkatRow title="1 Kind angeschnallt, aber ohne Kindersitz" fines={[{ tbnr: '121118' }]} />
+                                    <BkatRow title="Mehrere Kinder angeschnallt, ohne Kindersitz" fines={[{ tbnr: '121124' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
-                                    <BkatRow title="1 Kind ohne jegliche Sicherung befördert" fines={[{ tbnr: '121600', cost: '60 €', points: '1 Pkt.' }]} />
-                                    <BkatRow title="Mehrere Kinder ohne jegliche Sicherung" fines={[{ tbnr: '121606', cost: '70 €', points: '1 Pkt.' }]} />
+                                    <BkatRow title="1 Kind ohne jegliche Sicherung befördert" fines={[{ tbnr: '121600' }]} />
+                                    <BkatRow title="Mehrere Kinder ohne jegliche Sicherung" fines={[{ tbnr: '121606' }]} />
                                 </div>
 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Helmpflicht (Motorrad etc.)</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
-                                    <BkatRow title="Fahren ohne Schutzhelm" fines={[{ tbnr: '121178', cost: '15 €' }]} />
+                                    <BkatRow title="Fahren ohne Schutzhelm" fines={[{ tbnr: '121178' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
-                                    <BkatRow title="1 Kind befördert ohne Schutzhelm" fines={[{ tbnr: '121612', cost: '60 €', points: '1 Pkt.' }]} />
-                                    <BkatRow title="Mehrere Kinder befördert ohne Schutzhelm" fines={[{ tbnr: '121618', cost: '70 €', points: '1 Pkt.' }]} />
+                                    <BkatRow title="1 Kind befördert ohne Schutzhelm" fines={[{ tbnr: '121612' }]} />
+                                    <BkatRow title="Mehrere Kinder befördert ohne Schutzhelm" fines={[{ tbnr: '121618' }]} />
                                 </div>
                             </div>
                         )}
@@ -13740,12 +13784,12 @@ const ESCOOTER_TUNING_MODELS = [
                                 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Häufige Tatbestände (BKat)</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '842100', cost: '10 €' }, { role: 'Halter', tbnr: '842000', cost: '10 €' }]} />
-                                    <BkatRow title="Fahrzeugschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '842124', cost: '20 €' }]} />
-                                    <BkatRow title="Fahren ohne Fahrtzweck" fines={[{ role: 'Fahrer', tbnr: '842106', cost: '50 €' }]} />
-                                    <BkatRow title="Kennzeichen an anderem Fahrzeug" fines={[{ role: 'Fahrer', tbnr: '842112', cost: '50 €' }]} />
-                                    <BkatRow title="Datum abgelaufen" fines={[{ role: 'Fahrer', tbnr: '842118', cost: '50 €' }]} />
-                                    <BkatRow title="Ohne Kennzeichen gefahren" fines={[{ role: 'Fahrer', tbnr: '842506', cost: '60 €' }, { role: 'Halter', tbnr: '842500', cost: '60 €' }]} />
+                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '842100' }, { role: 'Halter', tbnr: '842000' }]} />
+                                    <BkatRow title="Fahrzeugschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '842124' }]} />
+                                    <BkatRow title="Fahren ohne Fahrtzweck" fines={[{ role: 'Fahrer', tbnr: '842106' }]} />
+                                    <BkatRow title="Kennzeichen an anderem Fahrzeug" fines={[{ role: 'Fahrer', tbnr: '842112' }]} />
+                                    <BkatRow title="Datum abgelaufen" fines={[{ role: 'Fahrer', tbnr: '842118' }]} />
+                                    <BkatRow title="Ohne Kennzeichen gefahren" fines={[{ role: 'Fahrer', tbnr: '842506' }, { role: 'Halter', tbnr: '842500' }]} />
                                 </div>
                             </div>
                         )}
@@ -13776,8 +13820,8 @@ const ESCOOTER_TUNING_MODELS = [
                                 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Häufige Tatbestände (BKat)</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '845100', cost: '10 €' }]} />
-                                    <BkatRow title="Gültigkeit abgelaufen (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600', cost: '70 €' }, { role: 'Halter', tbnr: '803500', cost: '70 €' }]} />
+                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '845100' }]} />
+                                    <BkatRow title="Gültigkeit abgelaufen (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600' }, { role: 'Halter', tbnr: '803500' }]} />
                                 </div>
                             </div>
                         )}
@@ -13814,11 +13858,11 @@ const ESCOOTER_TUNING_MODELS = [
                                 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Häufige Tatbestände (BKat)</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '841124', cost: '10 €' }, { role: 'Halter', tbnr: '841006', cost: '10 €' }]} />
-                                    <BkatRow title="Mitführpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Fahrer', tbnr: '841118', cost: '10 €' }]} />
-                                    <BkatRow title="Ausfüllpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Halter', tbnr: '841106', cost: '10 €' }]} />
-                                    <BkatRow title="Aufzeichnung im Betrieb fehlt" fines={[{ role: 'Halter', tbnr: '841112', cost: '25 €' }]} />
-                                    <BkatRow title="Kein Fahrtzweck (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600', cost: '70 €' }, { role: 'Halter', tbnr: '803500', cost: '70 €' }]} />
+                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '841124' }, { role: 'Halter', tbnr: '841006' }]} />
+                                    <BkatRow title="Mitführpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Fahrer', tbnr: '841118' }]} />
+                                    <BkatRow title="Ausfüllpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Halter', tbnr: '841106' }]} />
+                                    <BkatRow title="Aufzeichnung im Betrieb fehlt" fines={[{ role: 'Halter', tbnr: '841112' }]} />
+                                    <BkatRow title="Kein Fahrtzweck (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600' }, { role: 'Halter', tbnr: '803500' }]} />
                                 </div>
                             </div>
                         )}
@@ -13854,10 +13898,10 @@ const ESCOOTER_TUNING_MODELS = [
                                 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2">Häufige Tatbestände (BKat)</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
-                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '843100', cost: '10 €' }, { role: 'Halter', tbnr: '843000', cost: '10 €' }]} />
-                                    <BkatRow title="Mitführpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Fahrer', tbnr: '843112', cost: '10 €' }]} />
-                                    <BkatRow title="Ausfüllpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Halter', tbnr: '843112', cost: '10 €' }]} />
-                                    <BkatRow title="Kein Fahrtzweck (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600', cost: '70 €' }, { role: 'Halter', tbnr: '803500', cost: '70 €' }]} />
+                                    <BkatRow title="Kennzeichen falsch angebracht" fines={[{ role: 'Fahrer', tbnr: '843100' }, { role: 'Halter', tbnr: '843000' }]} />
+                                    <BkatRow title="Mitführpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Fahrer', tbnr: '843112' }]} />
+                                    <BkatRow title="Ausfüllpflicht (Fahrzeugscheinheft)" fines={[{ role: 'Halter', tbnr: '843112' }]} />
+                                    <BkatRow title="Kein Fahrtzweck (Keine Zulassung)" fines={[{ role: 'Fahrer', tbnr: '803600' }, { role: 'Halter', tbnr: '803500' }]} />
                                 </div>
                             </div>
                         )}
@@ -13920,8 +13964,8 @@ const ESCOOTER_TUNING_MODELS = [
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Tatbestände & Rechtsfolgen</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200">
                                     <BkatRow title="Ohne Versicherungsschutz gefahren" fines={[{ role: 'Fahrer', tbnr: '§ 6 (1) PflVG', cost: 'Straftat' }, { role: 'Halter', tbnr: '§ 6 (4) PflVG', cost: 'Straftat' }]} />
-                                    <BkatRow title="Bescheinigung nicht mitgeführt" fines={[{ tbnr: '852100', cost: '10 €' }]} />
-                                    <BkatRow title="Kennzeichen nicht richtig angebracht" fines={[{ tbnr: '853100', cost: '10 €' }]} />
+                                    <BkatRow title="Bescheinigung nicht mitgeführt" fines={[{ tbnr: '852100' }]} />
+                                    <BkatRow title="Kennzeichen nicht richtig angebracht" fines={[{ tbnr: '853100' }]} />
                                 </div>
                             </div>
                         )}
@@ -14264,15 +14308,15 @@ const ESCOOTER_TUNING_MODELS = [
                                     <BkatRow
                                         title="PKW bzw. dessen Anhänger (≤ 3,5 t ohne Code L/XL)"
                                         fines={[
-                                            { role: 'Fahrer', tbnr: '122100', cost: '35 €' },
-                                            { role: 'Halter', tbnr: '331630', cost: '135 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                                            { role: 'Fahrer', tbnr: '122100' },
+                                            { role: 'Halter', tbnr: '331630', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
                                         ]}
                                     />
                                     <BkatRow
                                         title="LKW bzw. dessen Anhänger (> 3,5 t oder Code L/XL)"
                                         fines={[
-                                            { role: 'Fahrer', tbnr: '122600', cost: '60 €', points: '1 Pkt' },
-                                            { role: 'Halter', tbnr: '331618', cost: '270 €', points: '1 Pkt', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
+                                            { role: 'Fahrer', tbnr: '122600' },
+                                            { role: 'Halter', tbnr: '331618', note: 'Nur wenn nicht genug Zurrmittel bereitgestellt' }
                                         ]}
                                     />
                                 </div>
@@ -14879,7 +14923,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         Gemessen wird in den <strong>Hauptrillen</strong> im mittleren Bereich der Lauffläche (etwa <strong>3/4 der Laufflächenbreite</strong>).
                                     </p>
                                     <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                                        <BkatRow title="Unzureichendes Reifenprofil (PKW/LKW)" fines={[{ role: 'Fahrer', tbnr: '336606', cost: '60 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '331660', cost: '75 €', points: '1 Pkt.' }]} />
+                                        <BkatRow title="Unzureichendes Reifenprofil (PKW/LKW)" fines={[{ role: 'Fahrer', tbnr: '336606' }, { role: 'Halter', tbnr: '331660' }]} />
                                     </div>
                                 </div>
                             )}
@@ -14904,7 +14948,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <strong>Wichtig:</strong> Reine <strong>M+S-Reifen</strong> ohne Alpine-Symbol sind seit dem <strong>01.10.2024</strong> nicht mehr als Winterreifen anerkannt!
                                     </div>
                                     <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                                        <BkatRow title="Fahren ohne Winterreifen bei Glätte" fines={[{ role: 'Fahrer', tbnr: '102618', cost: '60 €', points: '1 Pkt.' }, { role: 'Halter', tbnr: '102624', cost: '75 €', points: '1 Pkt.' }]} />
+                                        <BkatRow title="Fahren ohne Winterreifen bei Glätte" fines={[{ role: 'Fahrer', tbnr: '102618' }, { role: 'Halter', tbnr: '102624' }]} />
                                     </div>
                                 </div>
                             )}
@@ -15381,13 +15425,13 @@ const ESCOOTER_TUNING_MODELS = [
 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-6">Dokumente & Fahrerlaubnis</h4>
                                 <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
-                                    <BkatRow title="Führerschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '204100', cost: '10 €' }]} />
-                                    <BkatRow title="Führerschein zur Fahrgastbeförderung nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '248100', cost: '10 €' }]} />
-                                    <BkatRow title="Fahrzeugschein (ZB I) nicht mitgeführt (§ 13 Abs. 6 FZV)" fines={[{ role: 'Fahrer', tbnr: '813124', cost: '10 €', note: 'Im Inland erfüllt auch der digitale Fahrzeugschein (i-Kfz-App) die Mitführpflicht (seit 11/2025; seit 03/2026 auch für Unternehmen).' }]} />
+                                    <BkatRow title="Führerschein nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '204100' }]} />
+                                    <BkatRow title="Führerschein zur Fahrgastbeförderung nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '248100' }]} />
+                                    <BkatRow title="Fahrzeugschein (ZB I) nicht mitgeführt (§ 13 Abs. 6 FZV)" fines={[{ role: 'Fahrer', tbnr: '813124', note: 'Im Inland erfüllt auch der digitale Fahrzeugschein (i-Kfz-App) die Mitführpflicht (seit 11/2025; seit 03/2026 auch für Unternehmen).' }]} />
                                     <BkatRow title="Genehmigungsurkunde (Gelb) nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: 'P21800', cost: 'Anzeige' }]} />
                                     <BkatRow title="Genehmigungsurkunde (Gelb) abgelaufen / nicht vorhanden" fines={[{ role: 'Fahrer', tbnr: 'P20600', cost: 'Anzeige' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
-                                    <BkatRow title="Fahren ohne Führerschein zur Fahrgastbeförderung (Weiterfahrt untersagen!)" fines={[{ role: 'Fahrer', tbnr: '248600', cost: '75 €' }, { role: 'Halter', tbnr: '248606', cost: '75 €' }]} />
+                                    <BkatRow title="Fahren ohne Führerschein zur Fahrgastbeförderung (Weiterfahrt untersagen!)" fines={[{ role: 'Fahrer', tbnr: '248600' }, { role: 'Halter', tbnr: '248606' }]} />
                                 </div>
 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Verhalten & Beförderung</h4>
@@ -15399,7 +15443,7 @@ const ESCOOTER_TUNING_MODELS = [
                                     <BkatRow title="Taxiverordnung (z.B. Lörrach) nicht mitgeführt" fines={[{ role: 'Fahrer', tbnr: '000000', cost: 'Anzeige' }]} />
                                     <div className="h-px bg-slate-200 w-full my-1.5"></div>
                                     <BkatRow title="Alkoholeinwirkung bis 0,249 mg/l (0,5 Promille)" fines={[{ role: 'Fahrer', tbnr: '000000', cost: 'Anzeige' }]} />
-                                    <BkatRow title="Alkoholeinwirkung ab 0,25 mg/l" fines={[{ role: 'Fahrer', tbnr: '424612', cost: '500 €', points: '2 Pkt.' }]} />
+                                    <BkatRow title="Alkoholeinwirkung ab 0,25 mg/l" fines={[{ role: 'Fahrer', tbnr: '424612' }]} />
                                 </div>
 
                                 <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Fahrzeug & Ausrüstung</h4>
@@ -16229,7 +16273,7 @@ function InfoView({ onBack }) {
                         </div>
                         <div>
                             <p className="font-bold text-slate-800 mb-1">3. Externe Bibliotheken / PDF-Export (CDN)</p>
-                            <p>Für die lokale Erstellung von PDF-Protokollen lädt diese Anwendung die JavaScript-Bibliothek <strong>jsPDF</strong> über externe Content Delivery Networks (CDN): vorrangig über <em>cdnjs.cloudflare.com</em> (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA) sowie im Ausfallfall über <em>cdn.jsdelivr.net</em> (ProspectOne, Królewska 65A/1, 30-081 Krakau, Polen). Beim Abruf dieser Bibliothek werden technisch bedingt Verbindungsdaten (insbesondere Ihre IP-Adresse sowie Browser-Informationen) an den jeweiligen CDN-Anbieter übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen und zuverlässigen Bereitstellung der PDF-Exportfunktion). Die eigentlichen Protokollinhalte werden ausschließlich lokal in Ihrem Browser verarbeitet und nicht an die CDN-Anbieter übertragen.</p>
+                            <p>Für die lokale Erstellung von PDF-Protokollen lädt diese Anwendung die JavaScript-Bibliothek <strong>jsPDF</strong> erst <strong>bei Bedarf nach Ihrem Klick auf den PDF-Export</strong> über externe Content Delivery Networks (CDN) nach: vorrangig über <em>cdnjs.cloudflare.com</em> (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA) sowie im Ausfallfall über <em>cdn.jsdelivr.net</em> (ProspectOne, Królewska 65A/1, 30-081 Krakau, Polen). Beim regulären Besuch der Anwendung ohne PDF-Export erfolgt kein Verbindungsaufbau zu diesen CDN-Anbietern. Erst beim Auslösen des PDF-Exports werden technisch bedingt Verbindungsdaten (insbesondere Ihre IP-Adresse sowie Browser-Informationen) an den jeweiligen CDN-Anbieter übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen und datensparsamen Bereitstellung der PDF-Exportfunktion). Die eigentlichen Protokollinhalte werden ausschließlich lokal in Ihrem Browser verarbeitet und nicht an die CDN-Anbieter übertragen.</p>
                         </div>
                         <div>
                             <p className="font-bold text-slate-800 mb-1">4. Gerätesensoren (Winkelmessung)</p>
@@ -17983,15 +18027,16 @@ const HomeView = ({ onSelect, onQuickJump }) => {
     );
 };
 
-
-
-function BkatModule({ onBack, deepLink }) {
+function BkatModule({ onBack, deepLink, isActive = true }) {
   const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterUnfall, setFilterUnfall] = useState(false);
   const [copiedTbnr, setCopiedTbnr] = useState(null);
   const [expandedLaw, setExpandedLaw] = useState(null);
   const [expandedPara, setExpandedPara] = useState(null);
+
+  // Lädt Tatbestaende.json erst dann nach, wenn der BKat-Tab tatsächlich geöffnet wird
+  const { list: loadedTatbestaende, isLoading: isBkatLoading } = useTatbestaende(isActive);
 
   // Reagiert auf Direktsprünge aus der globalen Startseiten-Suche
   useEffect(() => {
@@ -18001,24 +18046,7 @@ function BkatModule({ onBack, deepLink }) {
   }, [deepLink]);
 
   const data = React.useMemo(() => {
-    const source = typeof tatbestaendeData !== 'undefined' ? tatbestaendeData : [];
-    const rawList = Array.isArray(source)
-      ? source
-      : (source && Array.isArray(source.default)
-          ? source.default
-          : (source && typeof source === 'object' ? Object.values(source).flat() : []));
-
-    const normalized = rawList.map(item => {
-      if (!item || typeof item !== 'object') return null;
-      // Findet das TBNR-Feld unabhängig von Groß-/Kleinschreibung oder alternativen Bezeichnungen
-      const rawTbnr = item.tbnr ?? item.TBNR ?? item.Tbnr ?? item.tatbestandsnummer ?? item.id ?? item.nummer ?? item.code ?? '';
-      // Entfernt Leerzeichen sowie unsichtbare/Sonderzeichen (z.B. BOM), damit charAt(0) immer die Gesetzes-Ziffer trifft
-      const cleanTbnr = String(rawTbnr).replace(/[\s\u200B-\u200D\uFEFF]+/g, '').replace(/^[^0-9a-zA-Z]+/, '').trim();
-      return {
-        ...item,
-        tbnr: cleanTbnr
-      };
-    }).filter(item => item && item.tbnr.length > 0);
+    const normalized = [...loadedTatbestaende];
 
     // Manuell hinterlegte Tatbestände (werden ergänzt, falls sie aus der externen Datei nicht geladen wurden)
     const MANUAL_TBNRS = [
@@ -18040,7 +18068,7 @@ function BkatModule({ onBack, deepLink }) {
     });
 
     return normalized;
-  }, []);
+  }, [loadedTatbestaende]);
 
   const LAW_DEFINITIONS = {
     '1': { short: 'StVO', name: 'Straßenverkehrs-Ordnung' },
@@ -18438,7 +18466,9 @@ function BkatModule({ onBack, deepLink }) {
           {/* Quick Filter / Info Bar */}
           <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
             <span>
-              {filterUnfall
+              {isBkatLoading
+                ? 'Lade Tatbestandskatalog...'
+                : filterUnfall
                 ? `Filter aktiv: ${checkboxFilteredData.length.toLocaleString('de-DE')} / ${data.length.toLocaleString('de-DE')}`
                 : `Datenbestand: ${data.length.toLocaleString('de-DE')} Einträge`}
             </span>
@@ -18449,6 +18479,13 @@ function BkatModule({ onBack, deepLink }) {
             )}
           </div>
         </div>
+
+        {isBkatLoading && (
+          <div className="bg-white border border-orange-200 p-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 text-xs font-bold text-orange-700 animate-in fade-in">
+            <RotateCw className="w-4 h-4 animate-spin shrink-0" />
+            <span>Tatbestände werden bei Bedarf nachgeladen...</span>
+          </div>
+        )}
 
         {/* Hinweis zur Verfolgungsverjährung (§ 26 Abs. 3 StVG seit 01.07.2026) */}
         <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl flex items-start gap-2.5 shadow-sm text-xs text-amber-900">
@@ -18615,11 +18652,6 @@ export default function App() {
       } catch (e) {}
   }, [isDarkMode]);
 
-  // Lädt die PDF-Engine direkt beim Start vor, damit Downloads auf iOS ohne Verzögerung sofort ausgelöst werden
-  useEffect(() => {
-      preloadJsPdf().catch(() => {});
-  }, []);
-
   const handleNavigateKnowledge = (viewId) => {
       setKnowledgeView(viewId);
       setKnowledgeWaffgProps({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
@@ -18708,7 +18740,7 @@ export default function App() {
             <div className={activeTab === 'info' ? 'block' : 'hidden'}><InfoView onBack={() => handleTabChange('home')} /></div>
             <div className={activeTab === 'donate' ? 'block' : 'hidden'}><DonateView onBack={() => handleTabChange('home')} /></div>
             <div className={activeTab === 'lashing' ? 'block' : 'hidden'}><LashingCalculator onOpenKnowledge={handleNavigateKnowledge} onBack={() => handleTabChange('home')} /></div>
-            <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule onBack={() => handleTabChange('home')} deepLink={bkatDeepLink} /></div>
+            <div className={activeTab === 'bkat' ? 'block' : 'hidden'}><BkatModule onBack={() => handleTabChange('home')} deepLink={bkatDeepLink} isActive={activeTab === 'bkat'} /></div>
           </div>
           <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] pb-safe z-50 no-print transition-colors duration-300">
             <div className="w-full max-w-lg h-[4.5rem] mx-auto flex justify-evenly items-center px-2">
