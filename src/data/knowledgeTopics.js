@@ -1,0 +1,25 @@
+import { Bike } from 'lucide-react';
+import { BtmIcon, EscooterIcon, AlkDrogenDriveIcon, HuPlaketteIcon, JugendschutzIcon, CannabisLeafIcon, SeatBeltHelmetIcon, LicensePlateIcon, CarTransporterIcon, TireIcon, TaxiIcon, WaffgIcon, AccidentIcon, NoSmokingIcon, ConfiscationIcon, BloodSampleIcon, LasiKnowledgeIcon, EbikeIcon, SozialIcon, Adr1000Icon } from '../shared/icons';
+
+export const KNOWLEDGE_TOPICS = [
+      { id: 'adr1000', label: '1000-Punkte-Regel', icon: Adr1000Icon, color: 'text-orange-600', bg: 'bg-orange-50', keywords: '1000 punkte regel adr 1.1.3.6 gefahrgut un nummer beförderungskategorie faktor 50 3 1 333 20 freistellung warntafel' },
+      { id: 'blut', label: 'Blutentnahme', icon: BloodSampleIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'alkohol nachtrunk röhrchen kokain opiate morphin be zweite' },
+      { id: 'btm', label: 'BtM-Mengen', icon: BtmIcon, color: 'text-purple-500', bg: 'bg-purple-50', keywords: 'nicht geringe menge marihuana haschisch ecstasy amphetamin kokain heroin drogen' },
+      { id: 'einziehung', label: 'Einziehung', icon: ConfiscationIcon, color: 'text-amber-500', bg: 'bg-amber-50', keywords: '29a owig taterträge überladung überhöhe überbreite 30 prozent gewerblich' },
+      { id: 'escooter', label: 'E-Scooter', icon: EscooterIcon, color: 'text-yellow-500', bg: 'bg-yellow-50', keywords: 'ekfv elektrokleinstfahrzeug tuning versicherungsplakette 20 22 kmh gehweg radweg blinker' },
+      { id: 'alk_dro', label: 'Fahren u. Alkohol/Drogen', icon: AlkDrogenDriveIcon, color: 'text-rose-500', bg: 'bg-rose-50', keywords: '24a 24c stvg 0,5 promille thc 3,5 ng medikamentenprivileg probezeit fahranfänger bokraft ggvseb 28 13 gefahrgut bus taxi mietwagen personenbeförderung 0,249 0,49 3,49' },
+      { id: 'hu', label: 'Hauptuntersuchung', icon: HuPlaketteIcon, color: 'text-teal-500', bg: 'bg-teal-50', keywords: 'tüv plakette farbe fristüberschreitung 329' },
+      { id: 'juschg', label: 'Jugendschutz', icon: JugendschutzIcon, color: 'text-amber-600', bg: 'bg-amber-50', keywords: 'juschg kinder jugendliche gaststätte disco alkohol tabak kino' },
+      { id: 'kcang', label: 'KCanG (Cannabis)', icon: CannabisLeafIcon, color: 'text-emerald-500', bg: 'bg-emerald-50', keywords: 'cannabis 25g 50g 3 pflanzen anbau konsumverbot 100 meter schule' },
+      { id: 'kindersitz', label: 'Sitz, Gurt & Helm', icon: SeatBeltHelmetIcon, color: 'text-pink-500', bg: 'bg-pink-50', keywords: 'kindersitzpflicht 150 cm 12 jahre gurtpflicht ausnahmen helmpflicht ece 22 i-size' },
+      { id: 'kz', label: 'Kennzeichen', icon: LicensePlateIcon, color: 'text-cyan-500', bg: 'bg-cyan-50', keywords: 'kurzzeitkennzeichen ausfuhrkennzeichen rote kennzeichen oldtimer versicherungskennzeichen fzv probefahrt überführung' },
+      { id: 'lasi', label: 'Ladungssicherung', icon: LasiKnowledgeIcon, color: 'text-indigo-500', bg: 'bg-indigo-50', keywords: 'vdi 2700 ablegereife gurte ketten antirutschmatte kippgefahr code l xl formschluss reibwert' },
+      { id: 'ebike', label: 'Pedelec & E-Bike', icon: EbikeIcon, color: 'text-green-500', bg: 'bg-green-50', keywords: 'pedelec s-pedelec 25 45 kmh mofa fahrrad helmpflicht radweg' },
+      { id: 'pkw', label: 'PKW-Transporter', icon: CarTransporterIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'vdi 2700 blatt 8.1 verladebild radkeil vorleger autotransporter mulde brille' },
+      { id: 'rauchverbot', label: 'Rauchverbot', icon: NoSmokingIcon, color: 'text-slate-500', bg: 'bg-slate-100', keywords: 'lnrschg bw nichtraucherschutz spielplatz haltestelle e-zigarette' },
+      { id: 'reifen', label: 'Reifen', icon: TireIcon, color: 'text-slate-600', bg: 'bg-slate-100', keywords: 'profiltiefe 1,6 mm winterreifen alpine dot spikes' },
+      { id: 'sozial', label: 'Sozialvorschriften', icon: SozialIcon, color: 'text-orange-500', bg: 'bg-orange-50', keywords: 'lenkzeit ruhezeit pause 561 fpersv diko tachograph aetr fahrerkarte 28 56 tage' },
+      { id: 'taxi', label: 'Taxi / Mietwagen', icon: TaxiIcon, color: 'text-blue-500', bg: 'bg-blue-50', keywords: 'pbefg taxameter rückkehrpflicht personenbeförderung wegstreckenzähler' },
+      { id: 'unfall', label: 'Unfall', icon: AccidentIcon, color: 'text-red-500', bg: 'bg-red-50', keywords: 'unfallaufnahme unfallrechner verkehrsunfall vu bremsspur ausgangsgeschwindigkeit verzögerung schwellweg driftspur kurvengeschwindigkeit sehne pfeilhöhe bogenhöhe radius querbeschleunigung monobild monobildverfahren maschenmaße maschenbreite maschentiefe hochstativ drohne passpunkte pkw person fußgänger primäranstoß kopfeinschlag wurfweite abwurfweite rutschstrecke abwickellänge fotografie digitale kamera lumix fz 1000 blende belichtungszeit iso schärfentiefe rauschen nacht stativ manuell zeitautomatik blendenautomatik selbstauslöser gitterlinien direktfokus fn3 brennweite 50mm 100mm staatsanwaltschaft sta gutachter' },
+      { id: 'waffg', label: 'Waffengesetz', icon: WaffgIcon, color: 'text-red-600', bg: 'bg-red-50', keywords: 'waffg messer schusswaffe wbk kleiner waffenschein 42a 42b verbotszone anlage' }
+  ];
