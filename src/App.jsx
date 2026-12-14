@@ -10,22 +10,77 @@ import {
 } from 'lucide-react';
 
 // ============================================================================
-// SCHRITT FÜR VS CODE / VERCEL (LAZY LOADING – LÄDT ERST BEI BEDARF!):
-// Variante A (Datei liegt in src/Tatbestaende.json):
-//   Lösche in VS Code einfach die zwei Schrägstriche (//) vor der nächsten Zeile.
-//   Vite/Webpack lagert die JSON dann automatisch als eigenen Chunk aus, der
-//   erst geladen wird, wenn BKat-Daten wirklich benötigt werden:
+// SCHRITT FÜR VS CODE / GITHUB / VERCEL (2-STUFEN LAZY LOADING!):
+//
+// Variante A (Dateien liegen in src/Tatbestaende_Auszug.json & src/Tatbestaende.json):
+//   Lösche in GitHub / VS Code einfach die zwei Schrägstriche (//) vor den nächsten beiden Zeilen.
+//   Vite/Webpack lagert beide Dateien automatisch als getrennte Chunks aus:
+//   - Tatbestaende_Auszug.json (~25-35 KB) lädt für Rechner & Handbuch
+//   - Tatbestaende.json (gesamter BKat) lädt ERST beim Öffnen des BKat-Moduls!
+const importTatbestaendeAuszugChunk = () => import('./Tatbestaende_Auszug.json');
 const importTatbestaendeChunk = () => import('./Tatbestaende.json');
 //
-// Variante B (Datei liegt in public/Tatbestaende.json):
+// Variante B (Dateien liegen in public/Tatbestaende_Auszug.json & public/Tatbestaende.json):
 //   Funktioniert automatisch per fetch() erst bei Bedarf – keine Änderung nötig!
 // ============================================================================
 
-// --- ZENTRALER BKAT-LAZY-LOADER & CACHE (SPART DATENVOLUMEN BEIM APP-START) ---
+// Vollständige Liste aller 255 6-stelligen BKat-TBNRs, die außerhalb des BKat-Moduls genutzt werden
+const USED_APP_TBNRS = [
+  '102018', '102100', '102126', '102618', '102624',
+  '117100',
+  '118160', '118161', '118632', '118633', '118634', '118635', '118636', '118637', '118638',
+  '121100', '121118', '121124', '121172', '121178', '121600', '121606', '121612', '121618',
+  '122100', '122600',
+  '123112', '123624',
+  '137612', '137624',
+  '141154', '141224', '141227', '141228', '141236', '141237',
+  '141664', '141665', '141666', '141667', '141668', '141669', '141670', '141671',
+  '141677', '141678', '141679', '141680', '141681', '141682', '141683',
+  '141711', '141712', '141713', '141714', '141715', '141716', '141717', '141718',
+  '141720', '141721', '141722', '141723', '141724', '141725', '141726', '141727',
+  '142130', '142131', '142629', '142630', '142631', '142632', '142633', '142634', '142635', '142636',
+  '204100', '205000', '248100', '248600', '248606',
+  '329113', '329119', '329610',
+  '331006', '331024', '331054', '331130', '331166', '331190', '331191', '331192',
+  '331226', '331227', '331228', '331248', '331272', '331273', '331274',
+  '331612', '331618', '331630', '331660',
+  '331784', '331785', '331786', '331787', '331788', '331790', '331791', '331792', '331793', '331794',
+  '331820', '331821', '331822', '331823', '331824', '331826', '331827',
+  '331844', '331845', '331846', '331848', '331849', '331850',
+  '331868', '331869', '331870', '331874', '331875', '331876',
+  '331892', '331893', '331894', '331895', '331896', '331898', '331899', '331900', '331901', '331902',
+  '331916', '331917', '331918', '331922', '331923', '331924',
+  '334100', '334136', '334160', '334161', '334162', '334196', '334197', '334198',
+  '334220', '334244', '334245', '334246',
+  '334600', '334601', '334602', '334603', '334604', '334605', '334606', '334607', '334608', '334609', '334610', '334611',
+  '334636', '334637', '334638', '334639', '334640', '334641', '334642', '334643', '334644', '334645', '334646', '334647',
+  '334660', '334661', '334662', '334666', '334667', '334668',
+  '334696', '334697', '334698', '334702', '334703', '334704',
+  '334720', '334721', '334722', '334723', '334724', '334725',
+  '334744', '334745', '334746', '334750', '334751', '334752',
+  '334828', '334829', '334830',
+  '336606', '341000', '349130', '355000', '424612',
+  '602018', '602024', '602030', '602036', '602118', '602124', '602130', '602136', '602606', '602612',
+  '608000', '610100',
+  '803500', '803600', '804006', '804118', '804512', '804600', '813124',
+  '841006', '841106', '841112', '841118', '841124',
+  '842000', '842100', '842106', '842112', '842118', '842124', '842500', '842506',
+  '843000', '843100', '843112', '845100', '852100', '853100'
+];
+
+// --- 2-STUFEN BKAT-LAZY-LOADER & CACHE (SPART > 90% DATENVOLUMEN) ---
+// Stufe 1: Kleiner Auszug (nur genutzte App-TBNRs) für Rechner & Handbuch
+let tatbestaendeAuszugListCache = [];
+let tatbestaendeAuszugMapCache = new Map();
+let tatbestaendeAuszugLoadStatus = 'idle'; // 'idle' | 'loading' | 'loaded' | 'missing' | 'error'
+let tatbestaendeAuszugLoadPromise = null;
+
+// Stufe 2: Kompletter BKat (lädt NUR beim Öffnen des BKat-Moduls oder als Fallback)
 let tatbestaendeListCache = [];
 let tatbestaendeMapCache = new Map();
 let tatbestaendeLoadStatus = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
 let tatbestaendeLoadPromise = null;
+
 let tatbestaendeVersion = 0;
 const tatbestaendeListeners = new Set();
 
@@ -57,10 +112,87 @@ const normalizeTatbestaendeList = (source) => {
 };
 
 const isTatbestaendeLoaded = () => tatbestaendeLoadStatus === 'loaded';
-const getTatbestaendeMap = () => tatbestaendeMapCache;
+const isTatbestaendeAuszugLoaded = () =>
+  tatbestaendeAuszugLoadStatus === 'loaded' || tatbestaendeLoadStatus === 'loaded';
 
 /**
- * Lädt Tatbestaende.json genau einmal bei echtem Bedarf und speichert sie im RAM-Cache.
+ * Stufe 1: Lädt ausschließlich die kleine Tatbestaende_Auszug.json bei Bedarf.
+ * Falls die Auszugsdatei noch nicht vorhanden ist, wird automatisch auf Tatbestaende.json ausgewichen.
+ */
+const loadTatbestaendeAuszug = () => {
+  if (tatbestaendeLoadStatus === 'loaded') {
+    return Promise.resolve(tatbestaendeListCache);
+  }
+  if (tatbestaendeAuszugLoadStatus === 'loaded') {
+    return Promise.resolve(tatbestaendeAuszugListCache);
+  }
+  if (tatbestaendeAuszugLoadPromise) {
+    return tatbestaendeAuszugLoadPromise;
+  }
+
+  tatbestaendeAuszugLoadStatus = 'loading';
+  notifyTatbestaendeListeners();
+
+  tatbestaendeAuszugLoadPromise = (async () => {
+    try {
+      let rawSource = null;
+
+      // 1. Dynamischer Chunk-Import (Variante A: src/Tatbestaende_Auszug.json)
+      if (typeof importTatbestaendeAuszugChunk === 'function') {
+        rawSource = await importTatbestaendeAuszugChunk();
+      } else if (typeof tatbestaendeAuszugData !== 'undefined') {
+        rawSource = tatbestaendeAuszugData;
+      } else if (typeof fetch === 'function') {
+        // 2. On-Demand-Fetch aus public/Tatbestaende_Auszug.json (Variante B)
+        for (const url of ['./Tatbestaende_Auszug.json', '/Tatbestaende_Auszug.json']) {
+          try {
+            const response = await fetch(url);
+            if (!response.ok) continue;
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('text/html')) continue;
+            rawSource = await response.json();
+            break;
+          } catch (e) {
+            // Nächsten Pfad prüfen
+          }
+        }
+      }
+
+      const normalized = normalizeTatbestaendeList(rawSource);
+
+      // Falls Tatbestaende_Auszug.json noch nicht hochgeladen wurde: nahtloser Fallback auf Gesamt-BKat
+      if (normalized.length === 0) {
+        tatbestaendeAuszugLoadStatus = 'missing';
+        tatbestaendeAuszugLoadPromise = null;
+        notifyTatbestaendeListeners();
+        return await loadTatbestaende();
+      }
+
+      const map = new Map();
+      normalized.forEach((item) => {
+        map.set(item.tbnr, item);
+      });
+
+      tatbestaendeAuszugListCache = normalized;
+      tatbestaendeAuszugMapCache = map;
+      tatbestaendeAuszugLoadStatus = 'loaded';
+      tatbestaendeVersion += 1;
+      notifyTatbestaendeListeners();
+      return normalized;
+    } catch (err) {
+      console.warn('Tatbestaende_Auszug.json nicht verfügbar, weiche auf Tatbestaende.json aus:', err);
+      tatbestaendeAuszugLoadStatus = 'missing';
+      tatbestaendeAuszugLoadPromise = null;
+      notifyTatbestaendeListeners();
+      return await loadTatbestaende();
+    }
+  })();
+
+  return tatbestaendeAuszugLoadPromise;
+};
+
+/**
+ * Stufe 2: Lädt den kompletten BKat (Tatbestaende.json) erst beim Öffnen des BKat-Moduls.
  */
 const loadTatbestaende = () => {
   if (tatbestaendeLoadStatus === 'loaded') {
@@ -125,11 +257,11 @@ const loadTatbestaende = () => {
 };
 
 /**
- * React-Hook für On-Demand-Laden der Tatbestaende.json.
- * Stößt den Download nur an, wenn `shouldLoad === true` ist, und aktualisiert
- * die Komponente automatisch, sobald die Daten im Cache vorliegen.
+ * React-Hook für On-Demand-Laden der Tatbestände.
+ * - scope = 'auszug' (Standard): lädt nur die kleine Tatbestaende_Auszug.json
+ * - scope = 'full': lädt den kompletten BKat (Tatbestaende.json)
  */
-const useTatbestaende = (shouldLoad = false) => {
+const useTatbestaende = (shouldLoad = false, scope = 'auszug') => {
   const [, setTick] = useState(0);
 
   useEffect(() => {
@@ -141,21 +273,43 @@ const useTatbestaende = (shouldLoad = false) => {
   }, []);
 
   useEffect(() => {
-    if (shouldLoad && (tatbestaendeLoadStatus === 'idle' || tatbestaendeLoadStatus === 'error')) {
-      loadTatbestaende();
+    if (!shouldLoad) return;
+    if (scope === 'full') {
+      if (tatbestaendeLoadStatus === 'idle' || tatbestaendeLoadStatus === 'error') {
+        loadTatbestaende();
+      }
+    } else {
+      if (tatbestaendeLoadStatus === 'loaded') return;
+      if (tatbestaendeAuszugLoadStatus === 'idle' || tatbestaendeAuszugLoadStatus === 'error') {
+        loadTatbestaendeAuszug();
+      } else if (tatbestaendeAuszugLoadStatus === 'missing' && tatbestaendeLoadStatus === 'idle') {
+        loadTatbestaende();
+      }
     }
-  }, [shouldLoad]);
+  }, [shouldLoad, scope]);
+
+  if (scope === 'full') {
+    return {
+      list: tatbestaendeListCache,
+      isLoading: tatbestaendeLoadStatus === 'loading',
+      isLoaded: tatbestaendeLoadStatus === 'loaded',
+      version: tatbestaendeVersion
+    };
+  }
 
   return {
-    list: tatbestaendeListCache,
-    isLoading: tatbestaendeLoadStatus === 'loading',
-    isLoaded: tatbestaendeLoadStatus === 'loaded',
+    list: tatbestaendeLoadStatus === 'loaded' ? tatbestaendeListCache : tatbestaendeAuszugListCache,
+    isLoading:
+      tatbestaendeAuszugLoadStatus === 'loading' ||
+      (tatbestaendeAuszugLoadStatus === 'missing' && tatbestaendeLoadStatus === 'loading'),
+    isLoaded: tatbestaendeAuszugLoadStatus === 'loaded' || tatbestaendeLoadStatus === 'loaded',
     version: tatbestaendeVersion
   };
 };
 
 /**
- * Liest Bußgeld und Punkte zu einer 6-stelligen BKat-TBNR dynamisch aus Tatbestaende.json aus.
+ * Liest Bußgeld und Punkte zu einer 6-stelligen BKat-TBNR dynamisch aus dem geladenen Auszug
+ * (bzw. dem Gesamt-BKat, falls dieser bereits geladen wurde) aus.
  * Nicht-BKat-Einträge (z. B. Sozialvorschriften, Straftaten, Anzeige-Codes) behalten ihre Fallback-Werte.
  */
 const lookupTbnr = (tbnr, options = {}) => {
@@ -168,8 +322,9 @@ const lookupTbnr = (tbnr, options = {}) => {
 
   const cleanTbnr = String(tbnr ?? '').trim();
   const isStandardBkat = /^\d{6}$/.test(cleanTbnr) && cleanTbnr !== '000000';
-  const map = getTatbestaendeMap();
-  const entry = isStandardBkat ? map.get(cleanTbnr) : null;
+  const entry = isStandardBkat
+    ? (tatbestaendeMapCache.get(cleanTbnr) || tatbestaendeAuszugMapCache.get(cleanTbnr) || null)
+    : null;
 
   if (entry) {
     const rawCost = entry.bussgeld ?? entry.betrag ?? entry.cost ?? entry.Bussgeld ?? entry.geld;
@@ -2473,9 +2628,9 @@ const PrintButton = ({ needsBkat = false }) => {
 
         try {
             const syncJsPdf = getLoadedJsPdf();
-            const bkatReady = !needsBkat || isTatbestaendeLoaded();
+            const bkatReady = !needsBkat || isTatbestaendeAuszugLoaded();
 
-            // Synchroner Schnellpfad, sobald jsPDF (und ggf. BKat) bereits im Cache liegen
+            // Synchroner Schnellpfad, sobald jsPDF (und ggf. BKat-Auszug) bereits im Cache liegen
             if (syncJsPdf && bkatReady) {
                 generateProtocolPdf(syncJsPdf, containerEl);
                 setStatus('done');
@@ -2483,14 +2638,14 @@ const PrintButton = ({ needsBkat = false }) => {
                 return;
             }
 
-            // On-Demand-Laden: Lädt jsPDF (und bei Bedarf Tatbestaende.json) erst beim Klick parallel nach
+            // On-Demand-Laden: Lädt jsPDF (und bei Bedarf nur den kleinen Tatbestaende_Auszug.json) parallel nach
             setStatus('loading');
             const [loadedJsPdf] = await Promise.all([
                 loadJsPdf(),
-                !bkatReady ? loadTatbestaende() : Promise.resolve()
+                !bkatReady ? loadTatbestaendeAuszug() : Promise.resolve()
             ]);
 
-            // Falls Tatbestaende.json gerade erst nachgeladen wurde, kurz auf das DOM-Update warten
+            // Falls der BKat-Auszug gerade erst nachgeladen wurde, kurz auf das DOM-Update warten
             if (!bkatReady) {
                 await new Promise((resolve) =>
                     requestAnimationFrame(() => requestAnimationFrame(resolve))
@@ -3637,9 +3792,9 @@ function SpeedCalculator({ onBack }) {
             formula = `${measured} - 20% = ${netRaw.toFixed(2).replace('.', ',')} -> ${netSpeed} km/h`;
         }
         const exceedance = Math.max(0, netSpeed - allowed);
-        // Tatbestaende.json erst nachladen, wenn tatsächlich eine Geschwindigkeitsüberschreitung vorliegt
-        if (exceedance > 0 && !isTatbestaendeLoaded()) {
-            loadTatbestaende();
+        // Nur den kleinen BKat-Auszug nachladen, wenn tatsächlich eine Geschwindigkeitsüberschreitung vorliegt
+        if (exceedance > 0 && !isTatbestaendeAuszugLoaded()) {
+            loadTatbestaendeAuszug();
         }
         const violation = getViolation(exceedance, vehicleType, location, allowedSpeed);
         
@@ -11426,6 +11581,8 @@ const ESCOOTER_TUNING_MODELS = [
   function KnowledgeBaseView({ initialView = 'overview', initialWaffgCat = null, initialWaffgWeaponId = null, initialWaffgSearch = '', onBack, onGoHome }) {
     const dateTime = useDateTime();
     const [view, setView] = useState(initialView); 
+    // Abonniert den kleinen BKat-Auszug für Inline-TBNRs (z. B. im E-Scooter-Bereich)
+    useTatbestaende(view === 'escooter', 'auszug');
     const [kzView, setKzView] = useState(null); 
     const [alkDroView, setAlkDroView] = useState(null); 
     const [kcangView, setKcangView] = useState('besitz'); 
@@ -16551,8 +16708,8 @@ const matchesFevKey = (keyCode, rawQuery) => {
 
 function DriverLicenseModule({ onBack, deepLink }) {
   const [subTab, setSubTab] = useState('keys'); // 'keys', 'classes'
-  const dateTime = useDateTime();
   const [searchQuery, setSearchQuery] = useState('');
+  const dateTime = useDateTime();
 
   // Reagiert auf Direktsprünge aus der globalen Startseiten-Suche
   useEffect(() => {
@@ -18035,8 +18192,8 @@ function BkatModule({ onBack, deepLink, isActive = true }) {
   const [expandedLaw, setExpandedLaw] = useState(null);
   const [expandedPara, setExpandedPara] = useState(null);
 
-  // Lädt Tatbestaende.json erst dann nach, wenn der BKat-Tab tatsächlich geöffnet wird
-  const { list: loadedTatbestaende, isLoading: isBkatLoading } = useTatbestaende(isActive);
+  // Lädt den GESAMTEN BKat (Tatbestaende.json) erst dann nach, wenn der BKat-Tab tatsächlich geöffnet wird
+  const { list: loadedTatbestaende, isLoading: isBkatLoading } = useTatbestaende(isActive, 'full');
 
   // Reagiert auf Direktsprünge aus der globalen Startseiten-Suche
   useEffect(() => {
@@ -18423,7 +18580,7 @@ function BkatModule({ onBack, deepLink, isActive = true }) {
       {/* Main Content */}
       <div className="flex-1 p-2 space-y-2 pb-24 no-print">
         {/* Sticky Search Bar */}
-        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 sticky top-[76px] z-10">
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 sticky top-[76px] z-10 space-y-2.5">
           <div className="relative">
             <Search className="absolute left-3.5 top-3 w-5 h-5 text-slate-400" />
             <input 
@@ -18431,183 +18588,332 @@ function BkatModule({ onBack, deepLink, isActive = true }) {
               placeholder="TBNR, Stichwort oder § suchen..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none placeholder:text-slate-400 text-slate-800 transition-all"
+              className="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500 placeholder:text-slate-400"
             />
             {searchQuery && (
-              <button 
-                onClick={() => setSearchQuery('')} 
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-2.5 p-1 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-500 transition-colors"
-                title="Suche löschen"
+                title="Suche leeren"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          {/* Filter-Checkbox: mit Unfall */}
-          <div className="mt-2.5">
-            <label
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold cursor-pointer select-none transition-all ${
-                filterUnfall
-                  ? 'bg-red-50 border-red-400 text-red-800 shadow-sm'
-                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-              }`}
-            >
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={filterUnfall}
                 onChange={(e) => setFilterUnfall(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-300 text-red-600 focus:ring-red-500 cursor-pointer shrink-0"
+                className="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
               />
-              <span className="truncate">mit Unfall</span>
+              <span className="text-xs font-bold text-slate-700">Nur Tatbestände mit Unfall</span>
             </label>
-          </div>
-          
-          {/* Quick Filter / Info Bar */}
-          <div className="flex items-center justify-between mt-2 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            <span>
+            <span className="text-[10px] font-mono font-bold text-slate-400">
               {isBkatLoading
-                ? 'Lade Tatbestandskatalog...'
-                : filterUnfall
-                ? `Filter aktiv: ${checkboxFilteredData.length.toLocaleString('de-DE')} / ${data.length.toLocaleString('de-DE')}`
-                : `Datenbestand: ${data.length.toLocaleString('de-DE')} Einträge`}
+                ? 'Lädt...'
+                : searchQuery.trim()
+                ? `${filteredResults.length} Treffer`
+                : `${checkboxFilteredData.length.toLocaleString('de-DE')} Einträge`}
             </span>
-            {searchQuery.trim() !== '' && (
-              <span className="text-orange-600">
-                {filteredResults.length} {filteredResults.length === 1 ? 'Treffer' : 'Treffer'}
-              </span>
+          </div>
+        </div>
+
+        {/* Ladeanzeige beim On-Demand-Laden des vollständigen BKat */}
+        {isBkatLoading && data.length <= 1 ? (
+          <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 text-center flex flex-col items-center gap-3">
+            <RotateCw className="w-7 h-7 text-orange-500 animate-spin" />
+            <div className="text-sm font-bold text-slate-700">Vollständiger Bußgeldkatalog wird geladen...</div>
+            <div className="text-xs text-slate-400">Tatbestaende.json wird erst beim Öffnen dieses Moduls geladen.</div>
+          </div>
+        ) : searchQuery.trim() ? (
+          /* Suchergebnisse */
+          <div className="space-y-2.5">
+            {filteredResults.length > 0 ? (
+              filteredResults.map((item, idx) => renderTbnrCard(item, idx))
+            ) : (
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center text-sm text-slate-500">
+                Keine passenden Tatbestände für „{searchQuery}“ gefunden.
+              </div>
             )}
           </div>
-        </div>
+        ) : (
+          /* Baumansicht nach Gesetzen & Paragrafen */
+          <div className="space-y-2">
+            {Object.entries(treeData).map(([lawCode, law]) => {
+              const isLawOpen = expandedLaw === lawCode;
+              const sortedParaKeys = Object.keys(law.paragraphs).sort((a, b) => Number(a) - Number(b));
 
-        {isBkatLoading && (
-          <div className="bg-white border border-orange-200 p-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 text-xs font-bold text-orange-700 animate-in fade-in">
-            <RotateCw className="w-4 h-4 animate-spin shrink-0" />
-            <span>Tatbestände werden bei Bedarf nachgeladen...</span>
+              return (
+                <div key={lawCode} className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setExpandedLaw(isLawOpen ? null : lawCode);
+                      setExpandedPara(null);
+                    }}
+                    className={`w-full p-3.5 text-left flex items-center justify-between gap-3 transition-colors ${
+                      isLawOpen ? 'bg-orange-50 border-b border-orange-100' : 'hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-9 h-9 rounded-xl bg-orange-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+                        {lawCode}xx
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-black text-slate-800 text-sm truncate">{law.short}</div>
+                        <div className="text-[11px] text-slate-500 truncate">{law.name}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                        {law.totalCount}
+                      </span>
+                      {isLawOpen ? (
+                        <ChevronUp className="w-4 h-4 text-orange-600" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-slate-400" />
+                      )}
+                    </div>
+                  </button>
+
+                  {isLawOpen && (
+                    <div className="p-2 space-y-1.5 bg-slate-50/70">
+                      {sortedParaKeys.length === 0 ? (
+                        <div className="p-4 text-center text-xs text-slate-400">
+                          Keine Einträge in diesem Gesetz{filterUnfall ? ' mit Unfall' : ''}.
+                        </div>
+                      ) : (
+                        sortedParaKeys.map((paraKey) => {
+                          const paraUid = `${lawCode}-${paraKey}`;
+                          const isParaOpen = expandedPara === paraUid;
+                          const items = law.paragraphs[paraKey];
+                          const paraTitle = PARAGRAPH_TITLES[lawCode]?.[paraKey] || `§ ${paraKey} ${law.short}`;
+
+                          return (
+                            <div key={paraUid} className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+                              <button
+                                type="button"
+                                onClick={() => setExpandedPara(isParaOpen ? null : paraUid)}
+                                className={`w-full px-3 py-2.5 text-left flex items-center justify-between gap-2 transition-colors ${
+                                  isParaOpen ? 'bg-slate-100 border-b border-slate-200' : 'hover:bg-slate-50'
+                                }`}
+                              >
+                                <div className="min-w-0 flex items-center gap-2">
+                                  <span className="text-xs font-mono font-black text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-md shrink-0">
+                                    § {paraKey}
+                                  </span>
+                                  <span className="text-xs font-bold text-slate-700 truncate">
+                                    {paraTitle}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  <span className="text-[10px] font-mono text-slate-400">{items.length}</span>
+                                  {isParaOpen ? (
+                                    <ChevronUp className="w-4 h-4 text-slate-600" />
+                                  ) : (
+                                    <ChevronDown className="w-4 h-4 text-slate-400" />
+                                  )}
+                                </div>
+                              </button>
+
+                              {isParaOpen && (
+                                <div className="p-2 space-y-2 bg-slate-50">
+                                  {items.map((item, idx) => renderTbnrCard(item, idx))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
+      </div>
 
-        {/* Hinweis zur Verfolgungsverjährung (§ 26 Abs. 3 StVG seit 01.07.2026) */}
-        <div className="bg-amber-50 border border-amber-200 p-3 rounded-2xl flex items-start gap-2.5 shadow-sm text-xs text-amber-900">
-          <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-          <div className="leading-snug">
-            <strong className="text-amber-800 uppercase text-[10px] tracking-wide block mb-0.5">Verfolgungsverjährung (§ 26 Abs. 3 StVG – neu seit 01.07.2026)</strong>
-            Für Verkehrsordnungswidrigkeiten (§ 24 Abs. 1 StVG) gilt einheitlich eine Verjährungsfrist von <strong>6 Monaten</strong> ab Tattag (statt zuvor 3 Monate bis Bußgeldbescheid; absolute Verjährung 2 Jahre nach § 33 Abs. 3 OWiG).
+      <AppVersionFooter />
+    </div>
+  );
+}
+
+// --- ADMIN-HILFSWERKZEUG: TATBESTAENDE_AUSZUG.JSON ERZEUGEN (?exportAuszug=1) ---
+function TbnrAuszugExporterModal({ onClose }) {
+  const [status, setStatus] = useState('idle'); // 'idle' | 'working' | 'done' | 'error'
+  const [stats, setStats] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const buildAndDownloadAuszug = (rawJson, originalByteSize = null) => {
+    const list = normalizeTatbestaendeList(rawJson);
+    if (list.length === 0) {
+      throw new Error('Die Datei enthält keine gültigen Tatbestände.');
+    }
+
+    const byTbnr = new Map();
+    list.forEach((item) => {
+      if (!byTbnr.has(item.tbnr)) byTbnr.set(item.tbnr, item);
+    });
+
+    const extracted = [];
+    const missing = [];
+    USED_APP_TBNRS.forEach((tbnr) => {
+      const hit = byTbnr.get(tbnr);
+      if (hit) extracted.push(hit);
+      else missing.push(tbnr);
+    });
+
+    const outputJson = JSON.stringify(extracted);
+    const blob = new Blob([outputJson], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Tatbestaende_Auszug.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+
+    const origSize = originalByteSize ?? new Blob([JSON.stringify(list)]).size;
+    const newSize = blob.size;
+    const savedPct = origSize > 0 ? Math.max(0, (1 - newSize / origSize) * 100) : 0;
+
+    setStats({
+      totalInSource: list.length,
+      requestedCount: USED_APP_TBNRS.length,
+      extractedCount: extracted.length,
+      missing,
+      origKb: (origSize / 1024).toFixed(1).replace('.', ','),
+      newKb: (newSize / 1024).toFixed(1).replace('.', ','),
+      savedPct: savedPct.toFixed(1).replace('.', ',')
+    });
+    setStatus('done');
+  };
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setStatus('working');
+    setErrorMsg('');
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        buildAndDownloadAuszug(parsed, file.size);
+      } catch (err) {
+        setStatus('error');
+        setErrorMsg(err?.message || 'JSON-Datei konnte nicht gelesen werden.');
+      }
+    };
+    reader.onerror = () => {
+      setStatus('error');
+      setErrorMsg('Datei konnte nicht gelesen werden.');
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  const handleExtractFromSite = async () => {
+    setStatus('working');
+    setErrorMsg('');
+    try {
+      const fullList = await loadTatbestaende();
+      buildAndDownloadAuszug(fullList);
+    } catch (err) {
+      setStatus('error');
+      setErrorMsg(err?.message || 'Tatbestaende.json konnte nicht geladen werden.');
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[120] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        <div className="bg-slate-800 text-white p-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Download className="w-5 h-5 text-emerald-400" />
+            <h2 className="font-black text-sm uppercase tracking-wide">BKat-Auszug Generator</h2>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Results or Tree View Area */}
-        <div className="space-y-2.5 pt-1">
-          {!searchQuery.trim() ? (
-            <div className="space-y-2">
-              <div className="px-2 py-1 flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <List className="w-3.5 h-3.5 text-orange-500" /> Katalog nach Gesetzen & Paragrafen
-                </span>
-              </div>
+        <div className="p-4 space-y-3 text-xs text-slate-700">
+          <p className="leading-relaxed">
+            Extrahiert genau die <strong>{USED_APP_TBNRS.length} Tatbestandsnummern</strong>, die deine Rechner und das Handbuch verwenden, in eine kompakte <strong>Tatbestaende_Auszug.json</strong>.
+          </p>
 
-              {Object.entries(treeData).map(([lawCode, lawInfo]) => {
-                const isLawOpen = expandedLaw === lawCode;
-                const sortedParas = Object.keys(lawInfo.paragraphs).sort((a, b) => Number(a) - Number(b));
+          <button
+            type="button"
+            onClick={handleExtractFromSite}
+            disabled={status === 'working'}
+            className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-60"
+          >
+            <Download className="w-4 h-4" />
+            Aus aktuellem BKat dieser Webseite erzeugen
+          </button>
 
-                return (
-                  <div key={lawCode} className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all">
-                    {/* Level 1: Gesetz */}
-                    <button
-                      onClick={() => {
-                        setExpandedLaw(isLawOpen ? null : lawCode);
-                        setExpandedPara(null);
-                      }}
-                      className={`w-full p-3.5 text-left flex items-center justify-between transition-colors ${isLawOpen ? 'bg-orange-50/70 border-b border-orange-100' : 'hover:bg-slate-50'}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-9 h-9 rounded-xl font-mono font-black text-sm flex items-center justify-center shadow-sm transition-colors ${isLawOpen ? 'bg-orange-600 text-white' : 'bg-slate-800 text-white'}`}>
-                          {lawCode}
-                        </div>
-                        <div>
-                          <div className="font-black text-slate-800 text-sm flex items-center gap-2">
-                            <span>{lawInfo.short}</span>
-                          </div>
-                          <div className="text-[11px] text-slate-500 font-medium">{lawInfo.name}</div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
-                          {lawInfo.totalCount}
-                        </span>
-                        {isLawOpen ? <ChevronUp className="w-5 h-5 text-orange-600" /> : <ChevronDown className="w-5 h-5 text-slate-400" />}
-                      </div>
-                    </button>
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-slate-200"></div>
+            <span className="px-2 text-[10px] font-bold uppercase text-slate-400">oder lokal vom PC</span>
+            <div className="flex-grow border-t border-slate-200"></div>
+          </div>
 
-                    {/* Level 2: Paragrafen */}
-                    {isLawOpen && (
-                      <div className="p-2 bg-slate-50/60 space-y-1.5 animate-in fade-in duration-150">
-                        {sortedParas.length === 0 ? (
-                          <div className="text-center py-4 text-xs text-slate-400 italic">
-                            {filterUnfall
-                              ? 'Keine Tatbestände mit dem gewählten Filter in diesem Gesetz.'
-                              : 'Keine Tatbestände für dieses Gesetz geladen.'}
-                          </div>
-                        ) : (
-                          sortedParas.map(paraNum => {
-                            const paraKey = `${lawCode}-${paraNum}`;
-                            const isParaOpen = expandedPara === paraKey;
-                            const items = lawInfo.paragraphs[paraNum];
-                            const paraTitle = PARAGRAPH_TITLES[lawCode]?.[paraNum];
+          <label className="w-full py-3 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 text-slate-700 font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <FileText className="w-4 h-4 text-indigo-600" />
+            <span>Lokale Tatbestaende.json auswählen</span>
+            <input type="file" accept=".json,application/json" onChange={handleFileUpload} className="hidden" />
+          </label>
 
-                            return (
-                              <div key={paraKey} className="bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-sm">
-                                <button
-                                  onClick={() => setExpandedPara(isParaOpen ? null : paraKey)}
-                                  className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 transition-colors ${isParaOpen ? 'bg-slate-800 text-white' : 'hover:bg-slate-50 text-slate-700'}`}
-                                >
-                                  <div className="flex items-baseline gap-2 min-w-0 flex-1">
-                                    <span className="font-bold text-xs sm:text-sm leading-snug">
-                                      {paraNum === '0'
-                                        ? 'Allgemein / Sonstige (§ 00)'
-                                        : paraTitle
-                                          ? `§ ${paraNum} ${paraTitle}`
-                                          : `§ ${paraNum} ${lawInfo.short}`}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center gap-2 shrink-0">
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isParaOpen ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-500'}`}>
-                                      {items.length} {items.length === 1 ? 'Eintrag' : 'Einträge'}
-                                    </span>
-                                    {isParaOpen ? <ChevronUp className="w-4 h-4 text-orange-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-                                  </div>
-                                </button>
-
-                                {/* Level 3: Tatbestände zum Paragrafen */}
-                                {isParaOpen && (
-                                  <div className="p-2 bg-slate-100/70 space-y-2 border-t border-slate-200">
-                                    {items.map((item, idx) => renderTbnrCard(item, idx))}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+          {errorMsg && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 font-bold flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{errorMsg}</span>
             </div>
-          ) : filteredResults.length > 0 ? (
-            filteredResults.map((item, idx) => renderTbnrCard(item, idx))
-          ) : (
-            <div className="text-center p-8 bg-white border border-slate-200 rounded-2xl shadow-sm text-slate-500 text-sm font-medium">
-              Keine Tatbestände für <strong className="text-slate-800">"{searchQuery}"</strong>
-              {filterUnfall && (
-                <span> mit Filter (Unfall)</span>
-              )}{' '}
-              gefunden.
+          )}
+
+          {stats && (
+            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1.5">
+              <div className="font-black text-emerald-800 flex items-center gap-1.5">
+                <CheckCircle className="w-4 h-4 text-emerald-600" />
+                <span>Tatbestaende_Auszug.json heruntergeladen!</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 pt-1 font-mono text-[11px]">
+                <div className="bg-white p-2 rounded-lg border border-emerald-100">
+                  <span className="block text-[9px] text-slate-400 uppercase font-sans">Einträge</span>
+                  <strong>{stats.extractedCount} / {stats.totalInSource}</strong>
+                </div>
+                <div className="bg-white p-2 rounded-lg border border-emerald-100">
+                  <span className="block text-[9px] text-slate-400 uppercase font-sans">Daten gespart</span>
+                  <strong className="text-emerald-700">{stats.savedPct} %</strong>
+                </div>
+                <div className="bg-white p-2 rounded-lg border border-emerald-100">
+                  <span className="block text-[9px] text-slate-400 uppercase font-sans">Vorher (Gesamt)</span>
+                  <strong>{stats.origKb} KB</strong>
+                </div>
+                <div className="bg-white p-2 rounded-lg border border-emerald-100">
+                  <span className="block text-[9px] text-slate-400 uppercase font-sans">Neu (Auszug)</span>
+                  <strong className="text-emerald-700">{stats.newKb} KB</strong>
+                </div>
+              </div>
+              {stats.missing.length > 0 && (
+                <div className="pt-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200 p-2 rounded-lg">
+                  <strong>Hinweis ({stats.missing.length} TBNR nicht in deiner JSON gefunden):</strong>{' '}
+                  <span className="font-mono">{stats.missing.join(', ')}</span>
+                </div>
+              )}
             </div>
           )}
         </div>
       </div>
-      <AppVersionFooter />
     </div>
   );
 }
@@ -18616,6 +18922,13 @@ function BkatModule({ onBack, deepLink, isActive = true }) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [showAuszugExporter, setShowAuszugExporter] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('exportAuszug') === '1';
+    } catch (e) {
+      return false;
+    }
+  });
   const [knowledgeView, setKnowledgeView] = useState('overview');
   const [knowledgeWaffgProps, setKnowledgeWaffgProps] = useState({ initialCategory: null, initialWeaponId: null, initialSearch: '' });
   const [knowledgeResetKey, setKnowledgeResetKey] = useState(0); // <--- NEU: Zähler für den Reset
@@ -18716,6 +19029,7 @@ export default function App() {
     <ThemeContext.Provider value={{ isDarkMode, toggleDarkMode: () => setIsDarkMode(!isDarkMode) }}>
       <div className={isDarkMode ? 'dark' : ''}>
         <style>{darkThemeCSS}</style>
+        {showAuszugExporter && <TbnrAuszugExporterModal onClose={() => setShowAuszugExporter(false)} />}
         <div className={`app-shell font-sans text-slate-800 flex flex-col relative selection:bg-indigo-100 transition-colors duration-300 bg-slate-50 ${activeTab === 'home' ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'}`}>
           <PrintStyles />
 
