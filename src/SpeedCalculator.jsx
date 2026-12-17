@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  AlertTriangle, Info, Truck, Trees, Ruler, Clock, Gavel, User, Calculator, Gauge, Car, Sun, Moon, Home
+  AlertTriangle, Info, Truck, Trees, Ruler, Clock, Gavel, User, Calculator, Gauge, Car, Sun, Moon, Home, RotateCcw
 } from 'lucide-react';
 import {
   useDateTime, useTatbestaende, lookupTbnr, isTatbestaendeAuszugLoaded,
@@ -128,6 +128,33 @@ export default function SpeedCalculator({ onBack }) {
         nightChecks.distanceIlluminated &&
         nightChecks.orientationPoints &&
         nightChecks.contoursVisible;
+
+    const hasValuesToReset =
+        allowedSpeed !== '' ||
+        measuredSpeedRaw !== '' ||
+        followDistance !== '' ||
+        followGap !== '' ||
+        followLighting !== 'day' ||
+        Object.values(nightChecks).some(Boolean);
+
+    const handleReset = () => {
+        setAllowedSpeed('');
+        setMeasuredSpeedRaw('');
+        setFollowDistance('');
+        setFollowGap('');
+        setFollowLighting('day');
+        setNightChecks({
+            lightingConditions: false,
+            lightingConditionsText: '',
+            distanceIlluminated: false,
+            distanceIlluminatedText: '',
+            orientationPoints: false,
+            orientationPointsText: '',
+            contoursVisible: false,
+            contoursVisibleText: ''
+        });
+        setResult(null);
+    };
 
     // Zuordnung: [maxÜberschreitung, TBNR, Fahrverbot] – Bußgeld & Punkte kommen aus Tatbestaende.json
     const resolveSpeedRule = (exceedance, rules) => {
@@ -484,6 +511,20 @@ export default function SpeedCalculator({ onBack }) {
                         )}
                     </div>
                 </div>
+
+                <button
+                    type="button"
+                    onClick={handleReset}
+                    disabled={!hasValuesToReset}
+                    className={`w-full py-2.5 px-4 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                        hasValuesToReset
+                            ? 'bg-white border-slate-300 text-slate-700 shadow-sm hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 active:scale-[0.99] cursor-pointer'
+                            : 'bg-slate-100/60 border-slate-200 text-slate-400 cursor-not-allowed'
+                    }`}
+                >
+                    <RotateCcw className="w-4 h-4 shrink-0" />
+                    <span>Werte zurücksetzen</span>
+                </button>
 
                 {result && (
                     <div className="space-y-3">
