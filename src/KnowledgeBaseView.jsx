@@ -3475,7 +3475,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             return (
                                                 <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                                    <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>{fDriver.cost}</strong>{fDriver.points ? <>, <strong>{fDriver.points}</strong></> : null}) <span className="text-red-700/80">| Halter: TBNr. 804512 ({fOwner.cost}{fOwner.points ? `, ${fOwner.points}` : ''})</span>
+                                                 
                                                 </div>
                                             );
                                         })()}
@@ -3503,7 +3503,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118' }, { role: 'Halter', tbnr: '804006' }]} />
                                         <BkatRow title="Kleinkraftrad mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '349130' }, { role: 'Halter', tbnr: '331054' }]} />
                                         <BkatRow title="Kleinkraftrad mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '355000' }, { role: 'Halter', tbnr: '331006' }]} />
-                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
+                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
                                         <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
                                         <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
                                         <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
@@ -3565,7 +3565,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             return (
-                                             
+                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
                                                  
                                                 </div>
                                             );
