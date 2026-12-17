@@ -2117,7 +2117,7 @@ export default function LashingCalculator({ onOpenKnowledge, onBack }) {
                          </div>
                        </div>
                        <span>Code XL</span>
-                       <span className={`text-[10px] font-normal leading-tight mt-0.5 ${bodyCert === 'XL' ? 'text-emerald-100' : 'text-slate-400'}`}>(Zertifizierter Planenauflieger / Festaufbau)</span>
+                       <span className={`text-[10px] font-normal leading-tight mt-0.5 ${bodyCert === 'XL' ? 'text-emerald-100' : 'text-slate-400'}`}></span>
                    </button>
                </div>
            </div>
