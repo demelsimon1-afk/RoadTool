@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Scale, AlertTriangle, CheckCircle, Info, Box, Truck, ShieldCheck, Clock, Settings, ChevronRight, ChevronDown, Gavel, X, Calculator, Smartphone, RotateCw, Car, Eye, EyeOff, BookOpen, Home
+  Scale, AlertTriangle, CheckCircle, Info, Box, Truck, ShieldCheck, Clock, Settings, ChevronRight, ChevronDown, Gavel, X, Calculator, Smartphone, RotateCw, RotateCcw, Car, Eye, EyeOff, BookOpen, Home
 } from 'lucide-react';
 import {
   useDateTime, useTatbestaende, lookupTbnr, HeaderLogo, HeaderBackButton,
@@ -1193,6 +1193,92 @@ export default function LashingCalculator({ onOpenKnowledge, onBack }) {
   // State für PKW-Transporter
   const [carsTop, setCarsTop] = useState([]);
   const [carsBottom, setCarsBottom] = useState([]);
+
+  // Visuelles Feedback nach dem Zurücksetzen
+  const [resetFeedback, setResetFeedback] = useState(false);
+  const resetTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
+
+  // Prüft, ob im aktuell gewählten Reiter vom Standard abweichende Eingaben vorliegen
+  const hasModifiedValues =
+    lashingType === 'pkw'
+      ? carsTop.length > 0 || carsBottom.length > 0
+      : lashingType === 'diagonal'
+      ? loadWeight !== '' ||
+        selectedFrictionId !== '0.30_holz_mehrweg' ||
+        customFrictionVal !== '' ||
+        angle !== '90' ||
+        angleBeta !== '45' ||
+        distX !== '' ||
+        distY !== ''
+      : bodyCert !== 'NONE' ||
+        codeLType !== 'planenauflieger' ||
+        !hasSlats ||
+        fitBordwand ||
+        fitPlane ||
+        allowedWeight !== '' ||
+        emptyWeight !== '' ||
+        loadWeight !== '' ||
+        isTippingHazard ||
+        selectedFrictionId !== '0.30_holz_mehrweg' ||
+        customFrictionVal !== '' ||
+        angle !== '90' ||
+        stf !== '500' ||
+        fitFront ||
+        fitSide ||
+        fitRear ||
+        (wallFront !== '' && wallFront !== '0') ||
+        (wallSide !== '' && wallSide !== '0') ||
+        (wallRear !== '' && wallRear !== '0') ||
+        showUnsecuredCalc ||
+        actualStraps !== '';
+
+  // Setzt die Eingabewerte des aktiven Reiters auf ihre Ausgangswerte zurück
+  const handleResetValues = () => {
+    if (lashingType === 'pkw') {
+      setCarsTop([]);
+      setCarsBottom([]);
+    } else {
+      setAllowedWeight('');
+      setEmptyWeight('');
+      setLoadWeight('');
+      setSelectedFrictionId('0.30_holz_mehrweg');
+      setCustomFrictionVal('');
+      setFriction(0.30);
+      setStf('500');
+      setAngle('90');
+      setAngleBeta('45');
+      setWallFront('0');
+      setWallSide('0');
+      setWallRear('0');
+      setFitFront(false);
+      setFitSide(false);
+      setFitRear(false);
+      setIsTippingHazard(false);
+      setBodyCert('NONE');
+      setCodeLType('planenauflieger');
+      setHasSlats(true);
+      setFitBordwand(false);
+      setFitPlane(false);
+      setShowUnsecuredCalc(false);
+      setActualStraps('');
+      setDistX('');
+      setDistY('');
+      setShowInfoX(false);
+      setShowInfoY(false);
+      setShowWeightInfo(false);
+      setShowTippingInfo(false);
+    }
+
+    setResetFeedback(true);
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = setTimeout(() => setResetFeedback(false), 1800);
+  };
   
   const createNewCar = () => ({
       id: Date.now() + Math.random(),
@@ -2007,6 +2093,35 @@ export default function LashingCalculator({ onOpenKnowledge, onBack }) {
                {lashingType === 'pkw' ? 'Wissensdatenbank: PKW-Transporter öffnen' : 'Wissensdatenbank: Ladungssicherung öffnen'}
            </button>
         )}
+
+        {/* --- WERTE ZURÜCKSETZEN BUTTON --- */}
+        <div className="flex justify-end mb-2">
+          <button
+            type="button"
+            onClick={handleResetValues}
+            disabled={!hasModifiedValues && !resetFeedback}
+            className={`w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold border transition-all active:scale-[0.99] ${
+              resetFeedback
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 shadow-sm'
+                : hasModifiedValues
+                ? 'bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border-slate-200 hover:border-red-200 shadow-sm'
+                : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-70'
+            }`}
+            title="Alle Eingaben dieses Reiters auf Standardwerte zurücksetzen"
+          >
+            {resetFeedback ? (
+              <>
+                <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+                <span>Werte zurückgesetzt</span>
+              </>
+            ) : (
+              <>
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                <span>Werte zurücksetzen</span>
+              </>
+            )}
+          </button>
+        </div>
   
         {lashingType === 'nieder' ? (
         <div className="space-y-3">
