@@ -3478,7 +3478,87 @@ const ESCOOTER_TUNING_MODELS = [
                                             <li>Zum Führen des Fahrzeugs muss eine gültige <strong>Haftpflichtversicherung</strong> vorliegen.</li>
                                             <li>Der Fahrzeugführer muss einen geeigneten <strong>Schutzhelm</strong> nach § 21a StVO tragen.</li>
                                             <li>Die Fahrzeugausstattung wird mangels Vorschriften analog den Vorschriften eines Kleinkraftrads angewendet.</li>
-                                            <li><strong className="text-red-600">Die StVZO ist in der Regel nicht auf ausländische Fahrzeuge anwendbar. Um diese Regelungslücke zu schließen wird auf die StVO zurückgegriffen. Bei dem Auffangtatbestand handelt es sich um die TBNr.: 123112. Das Bußgeld muss dann manuell von den voreingestellten 25 € auf die StVZO Buße angepasst werden.</strong></li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl shadow-sm">
+                                        <h4 className="font-bold text-slate-800 text-sm mb-2 flex items-center gap-2"><MapPin className="w-4 h-4 text-slate-400"/> Erlaubte Verkehrsflächen</h4>
+                                        <p className="text-xs text-red-600 font-bold mb-2">Grundsätzlich ist jede Fahrt innerhalb der BRD illegal.</p>
+                                        <p className="text-xs text-slate-600 mb-2">Fahrten auf den folgenden Verkehrsflächen sind jedoch zudem bußgeldbewährt: Radweg, Gemeinsamer Geh-/Radweg, Getrennter Rad-/Gehweg, Fußgängerzone, Gehweg, Autobahn, Kraftfahrstraße.</p>
+                                    </div>
+
+                                    <h4 className="font-bold text-xs uppercase text-slate-500 mb-2 mt-4">Wichtige Tatbestände (über 22 km/h Inland)</h4>
+                                    <div className="bg-slate-50 p-2 sm:p-3 rounded-xl border border-slate-200 space-y-1">
+                                        <BkatRow title="Fahren ohne Licht (bei Dämmerung/Dunkelheit)" fines={[{ role: 'Fahrer', tbnr: '117100' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Bremse" fines={[{ role: 'Fahrer', tbnr: '341000' }, { role: 'Halter', tbnr: '331024' }]} />
+                                        <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118' }, { role: 'Halter', tbnr: '804006' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defektem Licht" fines={[{ role: 'Fahrer', tbnr: '349130' }, { role: 'Halter', tbnr: '331054' }]} />
+                                        <BkatRow title="Kleinkraftrad mit defekter Klingel" fines={[{ role: 'Fahrer', tbnr: '355000' }, { role: 'Halter', tbnr: '331006' }]} />
+                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
+                                        <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
+                                        <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
+                                        <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
+                                        <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
+                                        <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
+                                        <BkatRow title="Anordnen der Inbetriebnahme eines Kleinkraftrads wenn Fahrer keine FE hat" fines={[{ role: 'Halter', tbnr: '331612' }]} />
+                                        <BkatRow title="Führerscheinmitführpflicht" fines={[{ role: 'Fahrer', tbnr: '204100' }]} />
+                                        <BkatRow title="Helmpflicht" fines={[{ role: 'Fahrer', tbnr: '121178' }]} />
+                                        <BkatRow title="Benutzen des Mobiltelefons" fines={[{ role: 'Fahrer', tbnr: '123624' }]} />
+                                    </div>
+                                    <div className="bg-slate-800 text-white p-4 rounded-xl text-xs font-bold shadow-sm space-y-3">
+                                        <div>
+                                            <div className="uppercase tracking-wider text-slate-400 text-[10px] mb-1">Zusätzliche Tatbestände:</div>
+                                            <ul className="list-disc list-inside space-y-1 font-normal">
+                                                <li>Fahren ohne Fahrerlaubnis: Verstoß nach §§ 2 (1), 21 (1) StVG</li>
+                                                <li>Fahren ohne Versicherung: Verstoß nach §§ 6 (1), 30 PflVG</li>
+                                            </ul>
+                                        </div>
+                                        <div className="pt-3 border-t border-slate-700">
+                                            <div className="uppercase tracking-wider text-slate-400 text-[10px] mb-1">Ergänzende Informationen:</div>
+                                            <ul className="list-disc list-inside space-y-1 font-normal">
+                                                <li>Promille-/ BTM-Grenzen sind gleich wie beim PKW (§§ 24a, 24c StVG, § 316 StGB)</li>
+                                                <li>Führerscheinrechtliche Maßnahmen (z.B. Beschlagnahme FS) sind ebenfalls anwendbar</li>
+                                                <li>Eine Deckung innerhalb der Haftpflichtversicherung ist ausreichend, um keinen Verstoß nach dem PflVG zu begehen. Im Zweifelsfall Versicherung prüfen.</li>
+                                                <li> Das bloße Tunen eines E-Scooters zur Erhöhung der Geschwindigkeit führt <strong>nicht automatisch</strong> zu einem Fahren ohne Versicherungsschutz. Eine solche Straftat liegt erst dann vor, wenn der Versicherer von der technischen Veränderung Kenntnis erlangt und den Versicherungsvertrag daraufhin wirksam kündigt.</li>
+
+                                                <li>Sobald ein Mangel beim Fahrzeugführer festgestellt wird, sollte nach § 2 (12) StVG eine Meldung an die zuständige Führerscheinstelle erfolgen.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 4. ab 23 km/h (Ausland) */}
+                        {escooterSpeed === 'ab23' && escooterOrigin === 'aus' && (
+                            <div className="animate-in fade-in">
+                                <div className="flex items-center gap-2 mb-4 text-yellow-600 pb-2 border-b border-slate-50">
+                                    <EscooterIcon className="w-5 h-5" />
+                                    <h3 className="font-black uppercase tracking-wide text-xs">E-Scooter ab 23 km/h - Ausland (z.B. Schweiz)</h3>
+                                </div>
+                                <div className="space-y-4">
+                                     <div className="bg-slate-800 text-white p-3.5 rounded-xl shadow-sm text-xs flex items-start gap-3">
+                                        <Gauge className="w-6 h-6 shrink-0 text-yellow-400 mt-0.5" />
+                                        <div>
+                                            <span className="font-bold text-sm text-yellow-400">eKFV gilt nicht mehr!</span>
+                                            <p className="font-normal opacity-90 mt-1 leading-relaxed">Fahrzeuge mit einer bbH über 20 km/h fallen aus der eKFV heraus. Es gilt allerdings eine Messtoleranz von 2 km/h zu beachten vgl. Anlage 2 Ziff. 2.1.4 eKFV (somit ab 23 km/h brutto).</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-red-50 border border-red-200 p-3 rounded-xl shadow-sm text-xs text-red-900">
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <AlertTriangle className="w-5 h-5 text-red-600" />
+                                            <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
+                                        </div>
+                                        <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
+                                    </div>
+
+                                    <div className="bg-white border border-slate-200 p-3.5 rounded-xl shadow-sm">
+                                        <h4 className="font-bold text-slate-800 text-sm mb-2 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-slate-400"/> Pflichten</h4>
+                                        <ul className="text-xs text-slate-600 list-disc list-inside space-y-1">
+                                            <li>Zum Führen des Fahrzeugs muss eine gültige <strong>Haftpflichtversicherung</strong> vorliegen.</li>
+                                            <li>Der Fahrzeugführer muss einen geeigneten <strong>Schutzhelm</strong> nach § 21a StVO tragen.</li>
                                         </ul>
                                     </div>
 
@@ -3498,7 +3578,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="Kleinkraftrad ohne gültige Vers.Plakette" fines={[{ role: 'Fahrer', tbnr: '804118' }, { role: 'Halter', tbnr: '804006' }]} />
                                         <BkatRow title="Kleinkraftrad mit defektem Licht (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '5 €', overrideCost: true }, { role: 'Halter', tbnr: '331006', cost: '15 €', overrideCost: true }]} />
                                         <BkatRow title="Kleinkraftrad mit defekter Klingel (StVO)" fines={[{ role: 'Fahrer', tbnr: '123112', cost: '15 €', overrideCost: true }, { role: 'Halter', tbnr: '331006', cost: '25 €', overrideCost: true }]} />
-                                        <BkatRow title="E-Scooter (ab 23 km/h) / Kleinkraftrad ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
+                                        <BkatRow title="E-Scooter ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600' }, { role: 'Halter', tbnr: '804512' }]} />
                                         <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
                                         <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
                                         <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
