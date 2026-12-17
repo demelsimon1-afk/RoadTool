@@ -2044,7 +2044,7 @@ export default function LashingCalculator({ onOpenKnowledge, onBack }) {
                          </div>
                        </div>
                        <span>Code L</span>
-                       <span className={`text-[10px] font-normal leading-tight mt-0.5 ${bodyCert === 'L' ? 'text-indigo-100' : 'text-slate-400'}`}>(Planenauflieger, Hamburger Verdeck, Polensprinter ab Erstzulassung 2017)</span>
+                       <span className={`text-[10px] font-normal leading-tight mt-0.5 ${bodyCert === 'L' ? 'text-indigo-100' : 'text-slate-400'}`}></span>
                    </button>
 
                    {bodyCert === 'L' && (
