@@ -3155,7 +3155,8 @@ const ESCOOTER_TUNING_MODELS = [
                             <ConfiscationIcon className="w-5 h-5" />
                             <h3 className="font-black uppercase tracking-wide text-xs">Einziehung von Taterträgen (§ 29a OWiG)</h3>
                         </div>
-                        
+                        <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
+                            <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl text-amber-900">
                                 
                             </div>
 
