@@ -76,7 +76,7 @@ export default function DriverLicenseModule({ onBack, deepLink }) {
                  <div className="text-center p-8 mt-4 bg-white border border-slate-200 rounded-2xl shadow-sm text-slate-400 text-sm flex flex-col items-center gap-3">
                      <Server className="w-8 h-8 opacity-40 text-sky-600" />
                      <div className="space-y-1">
-                         <p className="text-slate-700 font-bold uppercase tracking-wide text-xs">Fahrerlaubnis-Register bereit</p>
+                         <p className="text-slate-700 font-bold uppercase tracking-wide text-xs"></p>
                          <p className="text-xs">Bitte geben Sie die zu überprüfende<br/>Schlüsselzahl in das Suchfeld ein.</p>
                      </div>
                  </div>
