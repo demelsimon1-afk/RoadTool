@@ -3565,7 +3565,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             return (
-                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
+                                             
                                                  
                                                 </div>
                                             );
