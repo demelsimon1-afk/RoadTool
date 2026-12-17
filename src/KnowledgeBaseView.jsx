@@ -3157,8 +3157,7 @@ const ESCOOTER_TUNING_MODELS = [
                         </div>
                         <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
                             <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl text-amber-900">
-                                <strong className="block mb-1 font-black">Grundsatz bei gewerblichen Transporten:</strong>
-                                Hat der Täter oder ein Dritter (Unternehmer) durch eine mit Geldbuße bedrohte Handlung etwas erlangt (z. B. ersparte Aufwendungen für ein größeres Fahrzeug oder korrekte Sicherungsmittel), kann die Einziehung eines Geldbetrages angeordnet werden.
+                                
                             </div>
 
                             <h4 className="font-bold text-xs uppercase text-slate-500 pt-2">Anwendungsfälle & Schwellenwerte</h4>
