@@ -3470,15 +3470,6 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                        {(() => {
-                                            const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
-                                            const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
-                                            return (
-                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                                 
-                                                </div>
-                                            );
-                                        })()}
                                     </div>
 
                                     <div className="bg-white border border-slate-200 p-3.5 rounded-xl shadow-sm">
@@ -3561,15 +3552,6 @@ const ESCOOTER_TUNING_MODELS = [
                                             <strong className="text-red-800 text-sm">Hinweis des BMDV zur Zulässigkeit</strong>
                                         </div>
                                         <p className="leading-relaxed">Für Fahrzeuge mit einer bbH von über 20 km/h (zweirädrig, einspurig, kein Sitzplatz) kann grundsätzlich keine Allgemeine Betriebserlaubnis (ABE) oder Einzelbetriebserlaubnis (EBE) erteilt werden. Eine Inbetriebnahme auf öffentlichen Straßen in Deutschland ist somit <strong>unzulässig</strong>. Daher werden, um diese Regelungslücke zu schließen, die Bestimmungen für Kleinkrafträder zwecks Fahrzeugausstattung angewendet.</p>
-                                        {(() => {
-                                            const fDriver = lookupTbnr('804600', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
-                                            const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
-                                            return (
-                                                <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                                 
-                                                </div>
-                                            );
-                                        })()}
                                     </div>
 
                                     <div className="bg-white border border-slate-200 p-3.5 rounded-xl shadow-sm">
