@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Globe, Clock, Search, X, Calendar, AlertTriangle,
-  Briefcase, CheckCircle, Scale as ScaleLaw, Gavel, Info
+  Briefcase, CheckCircle, Scale as ScaleLaw, Gavel, Info, RotateCcw
 } from 'lucide-react';
 
 // --- STAY CALCULATOR (AUFENTHALTSRECHNER NACH VO (EU) 2018/1806 & BESCHV) ---
@@ -557,36 +557,22 @@ export default function StayCalculator({ onBack, dateTime = '', HeaderLogo, Head
     if (isOver90 || workViolated) {
       return {
         status: 'required',
-        badge: 'VISUM / AUFENTHALTSTITEL ERFORDERLICH',
-        headline: 'Aufenthaltstitel bzw. Visum mit Arbeitserlaubnis benötigt',
-        summary: reasons.join(' '),
-        legalRefs,
-        violations,
-        notes
-      };
-    }
-
-    // Alles zulässig!
-    return {
-      status: 'ok',
-      badge: permitStatus === 'without_work' ? 'AUFENTHALT ZULÄSSIG' : 'VISUMFREI (ZULÄSSIG)',
-      headline: isWorking
-        ? 'Zulässig (Ausnahme nach BeschV greift)'
-        : permitStatus === 'without_work'
-        ? 'Kurzaufenthalt ohne Erwerbstätigkeit zulässig'
-        : 'Visumfreier Kurzaufenthalt zulässig',
-      summary: isWorking
-        ? `Der Aufenthalt ist im Rahmen der 90/180-Tage-Regel zulässig. Die ausgeübte Tätigkeit fällt unter die Ausnahme „${selectedException.label}“ (${selectedException.norm}), sodass keine Arbeitserlaubnis erforderlich ist.`
-        : `Der Aufenthalt ohne Erwerbstätigkeit ist im Rahmen der 90/180-Tage-Regel zulässig${stayMetrics ? ` (${totalDays} von 90 Tagen verbraucht, noch ${stayMetrics.remainingDays} Tage frei)` : ''}.`,
-      legalRefs,
-      violations: [],
-      notes
-    };
-  }, [selectedCountry, hasBiometricPassport, permitStatus, stayMetrics, isWorking, beschvException, selectedException]);
+  const hasValues = Boolean(
+    countrySearch ||
+    selectedCountryName ||
+    !hasBiometricPassport ||
+    permitStatus !== 'none' ||
+    entryDate ||
+    controlDate !== todayIso ||
+    previousStays.length > 0 ||
+    isWorking ||
+    beschvException !== 'NONE'
+  );
 
   const resetAll = () => {
     setCountrySearch('');
     setSelectedCountryName('');
+    setShowDropdown(false);
     setHasBiometricPassport(true);
     setPermitStatus('none');
     setEntryDate('');
@@ -616,6 +602,21 @@ export default function StayCalculator({ onBack, dateTime = '', HeaderLogo, Head
 
       {/* MAIN CONTENT */}
       <div className="p-2 space-y-2.5 pb-24 no-print">
+        {/* WERTE ZURÜCKSETZEN BUTTON */}
+        <button
+          type="button"
+          onClick={resetAll}
+          disabled={!hasValues}
+          className={`w-full py-3 px-4 rounded-2xl border font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+            hasValues
+              ? 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800 shadow-sm cursor-pointer active:scale-[0.99]'
+              : 'bg-slate-100/80 border-slate-200/80 text-slate-400 cursor-not-allowed'
+          }`}
+        >
+          <RotateCcw className="w-4 h-4" />
+          <span>Werte zurücksetzen</span>
+        </button>
+
         {/* 1. HERKUNFTSLAND */}
         <div className="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100">
           <div className="flex items-center gap-2 mb-2.5 text-emerald-700">
@@ -1025,13 +1026,6 @@ export default function StayCalculator({ onBack, dateTime = '', HeaderLogo, Head
                 </ul>
               </div>
             )}
-
-            <button
-              onClick={resetAll}
-              className="w-full py-2.5 text-slate-400 text-xs hover:text-slate-600 font-bold tracking-wide uppercase transition-colors"
-            >
-              Alle Eingaben zurücksetzen
-            </button>
           </div>
         )}
       </div>
