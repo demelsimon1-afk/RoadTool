@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Clock, X, Server, BookOpen, Home, Search, CreditCard
+  Clock, X, Server, BookOpen, Home, Search, CreditCard, RotateCcw
 } from 'lucide-react';
 import {
   useDateTime, HeaderLogo, HeaderBackButton, AppVersionFooter,
@@ -23,6 +23,11 @@ export default function DriverLicenseModule({ onBack, deepLink }) {
     // Erlaubt nur Zahlen und Punkte
     const val = e.target.value.replace(/[^0-9.]/g, '');
     setSearchQuery(val);
+  };
+
+  // Setzt die Eingabe im Suchfeld zurück
+  const handleReset = () => {
+    setSearchQuery('');
   };
 
   // Gefilterte Keys werden NUR berechnet, wenn auch ein Suchbegriff vorhanden ist
@@ -70,6 +75,20 @@ export default function DriverLicenseModule({ onBack, deepLink }) {
                 {searchQuery && <button onClick={() => setSearchQuery('')} className="absolute right-3 top-3 p-0.5 rounded-full hover:bg-slate-200 transition-colors"><X className="w-4 h-4 text-slate-500" /></button>}
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleReset}
+              disabled={!searchQuery}
+              className={`w-full py-3 px-4 mb-3 rounded-2xl border text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                searchQuery
+                  ? 'bg-slate-100 border-slate-300 text-slate-600 hover:bg-slate-200 hover:text-slate-800 active:scale-[0.98] shadow-sm cursor-pointer'
+                  : 'bg-slate-100/60 border-slate-200 text-slate-400 cursor-not-allowed'
+              }`}
+            >
+              <RotateCcw className="w-4 h-4 shrink-0" />
+              <span>Werte zurücksetzen</span>
+            </button>
 
             <div className="space-y-2">
               {!searchQuery ? (
