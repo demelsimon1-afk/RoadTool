@@ -2215,7 +2215,7 @@ const ESCOOTER_TUNING_MODELS = [
                             className="bg-white p-4 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center hover:shadow-md hover:border-teal-200 transition-all active:scale-95 group"
                         >
                             <div className={`p-3 rounded-2xl ${tab.bg} mb-3 shadow-inner group-hover:scale-110 transition-transform`}>
-                                <tab.icon className={`w-7 h-7 ${tab.color}`} />
+                                <tab.icon className={`w-9 h-9 ${tab.color}`} />
                             </div>
                             <h3 className="font-bold text-slate-800 text-[13px] leading-tight">{tab.label}</h3>
                         </button>
