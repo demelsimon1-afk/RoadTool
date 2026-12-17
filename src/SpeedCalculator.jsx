@@ -392,7 +392,7 @@ export default function SpeedCalculator({ onBack }) {
                     <div className="space-y-4 mb-4">
                         <label className="block text-xs font-bold text-slate-400 uppercase mb-0.5 ml-1">Zulässige Höchstgeschwindigkeit</label>
                         <div className="flex flex-wrap justify-center gap-2 px-1">
-                            {(location === 'igo' ? ['VB', 20, 30, 40, 50] : location === 'ago' ? (vehicleType === 'pkw_trailer' ? [30, 50, 60, 70, 80] : [30, 50, 60, 70, 80, 100, 120]) : (vehicleType === 'pkw_trailer' ? [60, 70, 80, 100] : [60, 70, 80, 100, 120, 130])).map(v => (<TrafficSign key={v} value={v} selected={allowedSpeed == (v === 'VB' ? '10' : v)} onClick={() => setAllowedSpeed(v === 'VB' ? '10' : v.toString())} />))}
+                            {(location === 'igo' ? ['VB', 20, 30, 40, 50] : location === 'ago' ? (vehicleType === 'pkw_trailer' ? [50, 60, 70, 80] : [50, 60, 70, 80, 100, 120]) : (vehicleType === 'pkw_trailer' ? [60, 70, 80, 100] : [60, 70, 80, 100, 120, 130])).map(v => (<TrafficSign key={v} value={v} selected={allowedSpeed == (v === 'VB' ? '10' : v)} onClick={() => setAllowedSpeed(v === 'VB' ? '10' : v.toString())} />))}
                         </div>
                     </div>
                     <div className="space-y-3">
