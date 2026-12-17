@@ -3559,6 +3559,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <ul className="text-xs text-slate-600 list-disc list-inside space-y-1">
                                             <li>Zum Führen des Fahrzeugs muss eine gültige <strong>Haftpflichtversicherung</strong> vorliegen.</li>
                                             <li>Der Fahrzeugführer muss einen geeigneten <strong>Schutzhelm</strong> nach § 21a StVO tragen.</li>
+                                           <li>Die Fahrzeugausstattung wird mangels Vorschriften analog den Vorschriften eines Kleinkraftrads angewendet.</li>
                                         </ul>
                                     </div>
 
