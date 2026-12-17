@@ -3165,8 +3165,8 @@ const ESCOOTER_TUNING_MODELS = [
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
                                     <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Überladung</span>
                                     <div className="space-y-1">
-                                        <div className="font-black text-slate-800 text-sm">LKW: ab 15 %</div>
-                                        <div className="font-black text-slate-800 text-sm">bis zGM 3,5 t: ab 20 %</div>
+                                        <div className="font-black text-slate-800 text-sm">über zGm. 3,5 t: ab 15 %</div>
+                                        <div className="font-black text-slate-800 text-sm">bis zGM. 3,5 t: ab 20 %</div>
                                     </div>
                                 </div>
 
