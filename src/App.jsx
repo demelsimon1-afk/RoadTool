@@ -714,8 +714,8 @@ const HomeView = ({ onSelect, onQuickJump }) => {
                                 onClick={() => onSelect(tile.id)} 
                                 className="h-full min-h-0 bg-white px-[clamp(0.5rem,2.4vw,1rem)] py-[clamp(0.35rem,1dvh,0.85rem)] rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center justify-center text-center hover:shadow-md hover:border-indigo-200 transition-all active:scale-95 group overflow-hidden"
                             >
-                                <div className={`p-[clamp(0.4rem,1.2dvh,0.85rem)] rounded-xl sm:rounded-2xl ${tile.bg} mb-[clamp(0.2rem,0.7dvh,0.5rem)] shadow-inner group-hover:scale-110 transition-transform shrink-0`}>
-                                    <tile.icon className={`w-[clamp(1.25rem,3.4dvh,2.1rem)] h-[clamp(1.25rem,3.4dvh,2.1rem)] ${tile.color}`} />
+                                <div className={`p-[clamp(0.35rem,1.05dvh,0.75rem)] rounded-xl sm:rounded-2xl ${tile.bg} mb-[clamp(0.2rem,0.7dvh,0.5rem)] shadow-inner group-hover:scale-110 transition-transform shrink-0`}>
+                                    <tile.icon className={`w-[clamp(1.5rem,4.2dvh,2.55rem)] h-[clamp(1.5rem,4.2dvh,2.55rem)] ${tile.color}`} />
                                 </div>
                                 <h3 className="font-bold text-slate-800 text-[clamp(0.78rem,1.95dvh,1rem)] leading-tight">{tile.title}</h3>
                                 {tile.desc && <p className="text-[clamp(0.58rem,1.3dvh,0.74rem)] text-slate-500 font-medium leading-tight line-clamp-2 mt-0.5">{tile.desc}</p>}
