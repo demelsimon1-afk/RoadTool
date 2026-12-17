@@ -3559,7 +3559,8 @@ const ESCOOTER_TUNING_MODELS = [
                                         <ul className="text-xs text-slate-600 list-disc list-inside space-y-1">
                                             <li>Zum Führen des Fahrzeugs muss eine gültige <strong>Haftpflichtversicherung</strong> vorliegen.</li>
                                             <li>Der Fahrzeugführer muss einen geeigneten <strong>Schutzhelm</strong> nach § 21a StVO tragen.</li>
-                                            <li>Die Fahrzeugausstattung wird mangels Vorschriften analog den Vorschriften eines Kleinkraftrads angewendet. <strong className="text-red-600">Die StVZO ist in der Regel nicht auf ausländische Fahrzeuge anwendbar. Um diese Regelungslücke zu schließen wird auf die StVO zurückgegriffen. Bei dem Auffangtatbestand handelt es sich um die TBNr.: 123112.</strong> Das Bußgeld muss dann manuell von den voreingestellten 25 € auf die StVZO Buße angepasst werden.</li>
+                                            <li>Die Fahrzeugausstattung wird mangels Vorschriften analog den Vorschriften eines Kleinkraftrads angewendet.<li>
+                                            <li><strong className="text-red-600">Die StVZO ist in der Regel nicht auf ausländische Fahrzeuge anwendbar. Um diese Regelungslücke zu schließen wird auf die StVO zurückgegriffen. Bei dem Auffangtatbestand handelt es sich um die TBNr.: 123112. Das Bußgeld muss dann manuell von den voreingestellten 25 € auf die StVZO Buße angepasst werden.</strong></li>
                                         </ul>
                                     </div>
 
