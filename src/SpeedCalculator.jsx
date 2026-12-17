@@ -388,6 +388,20 @@ export default function SpeedCalculator({ onBack }) {
                     <button onClick={() => setMode('follow')} className={`flex-1 py-2 text-xs font-bold uppercase rounded-lg transition-all ${mode === 'follow' ? 'bg-amber-100 text-amber-800 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}>Hinterherfahren</button>
                 </div>
 
+                <button
+                    type="button"
+                    onClick={handleReset}
+                    disabled={!hasValuesToReset}
+                    className={`w-full py-2.5 px-4 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
+                        hasValuesToReset
+                            ? 'bg-white border-slate-300 text-slate-700 shadow-sm hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 active:scale-[0.99] cursor-pointer'
+                            : 'bg-slate-100/60 border-slate-200 text-slate-400 cursor-not-allowed'
+                    }`}
+                >
+                    <RotateCcw className="w-4 h-4 shrink-0" />
+                    <span>Werte zurücksetzen</span>
+                </button>
+
                 <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
                     <div className="mb-4">
                         <label className="block text-xs font-bold text-slate-400 uppercase mb-2">Ort der Messung</label>
@@ -511,20 +525,6 @@ export default function SpeedCalculator({ onBack }) {
                         )}
                     </div>
                 </div>
-
-                <button
-                    type="button"
-                    onClick={handleReset}
-                    disabled={!hasValuesToReset}
-                    className={`w-full py-2.5 px-4 rounded-2xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all ${
-                        hasValuesToReset
-                            ? 'bg-white border-slate-300 text-slate-700 shadow-sm hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 active:scale-[0.99] cursor-pointer'
-                            : 'bg-slate-100/60 border-slate-200 text-slate-400 cursor-not-allowed'
-                    }`}
-                >
-                    <RotateCcw className="w-4 h-4 shrink-0" />
-                    <span>Werte zurücksetzen</span>
-                </button>
 
                 {result && (
                     <div className="space-y-3">
