@@ -364,6 +364,569 @@ function WoodCalculator({ onSwitch, onBack }) {
         <HeaderLogo />
       </div>
       <div className="p-2 space-y-2 no-print">
+        
+        {/* Haupt-Reiter Toggle (Gewicht) */}
+        {onSwitch && (
+            <div className="bg-white p-1 rounded-xl flex shadow-sm border border-slate-100 mb-2">
+                <button onClick={onSwitch} className="flex-1 py-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all rounded-lg flex flex-col items-center gap-1">
+                    <Scale className="w-5 h-5" /> <span className="text-[10px] font-bold uppercase">Überladung</span>
+                </button>
+                <button className="flex-1 py-2 bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200 rounded-lg flex flex-col items-center gap-1 cursor-default">
+                    <Trees className="w-5 h-5" /> <span className="text-[10px] font-bold uppercase">Holzgewicht</span>
+                </button>
+            </div>
+        )}
+
+        {/* Screen Content (Inputs etc.) */}
+        <div className="bg-white p-1 rounded-xl flex shadow-sm border border-slate-100 mb-2">
+            <button onClick={() => setVehicleType('semi')} className={`flex-1 py-2 rounded-lg transition-all flex flex-col items-center gap-1 ${vehicleType === 'semi' ? 'bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'}`}>
+                <WoodTruckIcon className="w-8 h-8" />
+                <span className="text-[10px] font-bold uppercase">Sattelzug</span>
+            </button>
+            <button onClick={() => setVehicleType('train')} className={`flex-1 py-2 rounded-lg transition-all flex flex-col items-center gap-1 ${vehicleType === 'train' ? 'bg-emerald-50 text-emerald-800 shadow-sm ring-1 ring-emerald-200' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'}`}>
+                <WoodTrainIcon className="w-8 h-8" />
+                <span className="text-[10px] font-bold uppercase">LKW + Anhänger</span>
+            </button>
+        </div>
+
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
+           <div className="grid grid-cols-2 gap-2 mb-2">
+               <InputWithIcon icon={Truck} label={vehicleType === 'semi' ? "Leergewicht Zugm. (kg)" : "Leergewicht LKW (kg)"} value={tractorWeight} onChange={(e) => setTractorWeight(e.target.value)} placeholder="0" />
+               <InputWithIcon icon={Box} label={vehicleType === 'semi' ? "Leergewicht Aufl. (kg)" : "Leergewicht Anhänger (kg)"} value={trailerWeight} onChange={(e) => setTrailerWeight(e.target.value)} placeholder="0" />
+           </div>
+           <InputWithIcon icon={Scale} label="zGM (kg)" value={allowedWeight} onChange={(e) => setAllowedWeight(e.target.value)} placeholder="0" />
+           <div className="flex gap-2 mt-2">
+               <button onClick={() => setAllowedWeight('40000')} className="flex-1 py-2 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-transparent transition-all">Standard 40t</button>
+               <button onClick={() => setAllowedWeight('44000')} className="flex-1 py-2 bg-slate-100 text-slate-600 text-xs font-bold rounded-lg hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 border border-transparent transition-all">Ausnahme 44t</button>
+           </div>
+        </div>
+        
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
+           <div className="text-xs font-bold text-slate-400 uppercase mb-2 pl-1 flex items-center gap-2"><Ruler className="w-4 h-4" />{vehicleType === 'train' ? 'Maße Ladung LKW' : 'Maße Ladung'}</div>
+           <div className="grid grid-cols-3 gap-2"><InputWithIcon icon={Ruler} label="L (m)" value={length} onChange={(e) => setLength(e.target.value)} /><InputWithIcon icon={Ruler} label="B (m)" value={width} onChange={(e) => setWidth(e.target.value)} /><InputWithIcon icon={Ruler} label="H (m)" value={height} onChange={(e) => setHeight(e.target.value)} /></div>
+        </div>
+
+        {vehicleType === 'train' && (
+             <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100 animate-in slide-in-from-top-2">
+                <div className="text-xs font-bold text-slate-400 uppercase mb-2 pl-1 flex items-center gap-2"><Ruler className="w-4 h-4" />Maße Ladung Anhänger</div>
+                <div className="grid grid-cols-3 gap-2"><InputWithIcon icon={Ruler} label="L (m)" value={length2} onChange={(e) => setLength2(e.target.value)} /><InputWithIcon icon={Ruler} label="B (m)" value={width2} onChange={(e) => setWidth2(e.target.value)} /><InputWithIcon icon={Ruler} label="H (m)" value={height2} onChange={(e) => setHeight2(e.target.value)} /></div>
+             </div>
+        )}
+
+        <div className="bg-white p-3 rounded-2xl shadow-sm border border-slate-100">
+            <label className="flex items-center gap-1.5 text-sm font-black text-emerald-700 uppercase tracking-wide mb-2"><Trees className="w-5 h-5" />Art des Holzes</label>
+            <select value={woodType} onChange={(e) => setWoodType(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none font-medium text-slate-700 shadow-sm">{woodTypes.map((wood) => (<option key={wood.name} value={wood.name}>{wood.name} ({wood.density} kg/m³)</option>))}</select>
+            <div className="mt-3 bg-emerald-50/50 border border-emerald-100 rounded-xl p-2.5 text-xs text-slate-600">
+                <div className="flex items-center gap-1.5 mb-1.5 font-bold text-emerald-700"><Droplets className="w-4 h-4"/> Feuchtigkeitsinfos:</div>
+                <div className="grid grid-cols-2 gap-1">
+                    <div>Ganz frisch: &gt; 30%</div>
+                    <div>Waldtrocken: 25-30%</div>
+                    <div>Lufttrocken: 15%</div>
+                    <div>Darr-Gewicht: 0%</div>
+                </div>
+            </div>
+        </div>
+        {calculatedLoadWeight > 0 && (
+            <div className="space-y-3 animate-in slide-in-from-bottom-4 duration-500">
+                <div className={`rounded-2xl p-4 text-white shadow-xl transition-colors duration-500 ${isOverloaded ? 'bg-gradient-to-br from-red-600 to-red-700' : 'bg-gradient-to-br from-emerald-600 to-teal-700'}`}>
+                    <div className="space-y-4 text-center">
+                        <div>
+                            <p className="text-xs font-bold opacity-80 uppercase tracking-wider mb-1">Berechnetes Holzgewicht</p>
+                            <div className="text-5xl font-black tracking-tighter">{calculatedLoadWeight.toLocaleString('de-DE')} kg</div>
+                        </div>
+                        
+                        <div className="w-full h-px bg-white/20"></div>
+
+                        <div>
+                            <p className="text-xs font-bold opacity-80 uppercase tracking-wider mb-1">Fahrzeuggewicht (Gesamt)</p>
+                            <div className="text-4xl font-black tracking-tighter">{totalWeight.toLocaleString('de-DE')} kg</div>
+                        </div>
+                    </div>
+
+                    {isOverloaded && (
+                        <div className="mt-4 bg-white/20 rounded-xl py-2 px-3 text-sm font-bold flex items-center justify-center gap-2 animate-pulse border border-white/30 shadow-sm">
+                            <AlertTriangle className="w-5 h-5" />
+                            <span>Verdacht auf Überladung</span>
+                        </div>
+                    )}
+                </div>
+
+                <WoodFormulaDisplay values={{ totalVol: totalVol.toFixed(2), factor: solidFactor, solidVol: solidVolume.toFixed(2), density: currentDensity, weight: calculatedLoadWeight }} />
+            </div>
+        )}
+        
+        <PrintButton />
+      </div>
+      <AppVersionFooter />
+    </div>
+  );
+}
+
+// --- OVERLOAD CALCULATOR ---
+// Kompakte TBNR-Stufen für Überladung ([Schwellenwert %, TBNR]) – Bußgeld & Punkte kommen dynamisch aus Tatbestaende.json
+const OVERLOAD_TBNR_TABLES = {
+    standard: {
+        driver: {
+            comb_gt7500:    [[30, '334725'], [25, '334724'], [20, '334723'], [15, '334722'], [10, '334721'], [5, '334720'], [2, '334220']],
+            comb_le7500:    [[30, '334746'], [25, '334745'], [20, '334744'], [15, '334246'], [10, '334245'], [5, '334244']],
+            trailer_le2000: [[30, '334698'], [25, '334697'], [20, '334696'], [15, '334198'], [10, '334197'], [5, '334196']],
+            trailer_gt2000: [[30, '334641'], [25, '334640'], [20, '334639'], [15, '334638'], [10, '334637'], [5, '334636'], [2, '334136']],
+            kfz_le7500:     [[30, '334662'], [25, '334661'], [20, '334660'], [15, '334162'], [10, '334161'], [5, '334160']],
+            kfz_gt7500:     [[30, '334605'], [25, '334604'], [20, '334603'], [15, '334602'], [10, '334601'], [5, '334600'], [2, '334100']]
+        },
+        owner: {
+            comb_gt7500:    [[25, '331896'], [20, '331895'], [15, '331894'], [10, '331893'], [5, '331892'], [2, '331248']],
+            comb_le7500:    [[30, '331918'], [25, '331917'], [20, '331916'], [15, '331274'], [10, '331273'], [5, '331272']],
+            trailer_le2000: [[30, '331870'], [25, '331869'], [20, '331868'], [15, '331228'], [10, '331227'], [5, '331226']],
+            trailer_gt2000: [[25, '331824'], [20, '331823'], [15, '331822'], [10, '331821'], [5, '331820'], [2, '331166']],
+            kfz_le7500:     [[30, '331846'], [25, '331845'], [20, '331844'], [15, '331192'], [10, '331191'], [5, '331190']],
+            kfz_gt7500:     [[25, '331788'], [20, '331787'], [15, '331786'], [10, '331785'], [5, '331784'], [2, '331130']]
+        }
+    },
+    hazmat: {
+        driver: {
+            comb_gt7500:    [[30, '334725'], [25, '334724'], [20, '334723'], [15, '334722'], [10, '334721'], [5, '334720'], [2, '334220']],
+            comb_le7500:    [[30, '334752'], [25, '334751'], [20, '334750'], [15, '334246'], [10, '334245'], [5, '334244']],
+            trailer_le2000: [[30, '334704'], [25, '334703'], [20, '334702'], [15, '334198'], [10, '334197'], [5, '334196']],
+            trailer_gt2000: [[30, '334647'], [25, '334646'], [20, '334645'], [15, '334644'], [10, '334643'], [5, '334642'], [2, '334136']],
+            kfz_le7500:     [[30, '334668'], [25, '334667'], [20, '334666'], [15, '334162'], [10, '334161'], [5, '334160']],
+            kfz_gt7500:     [[30, '334611'], [25, '334610'], [20, '334609'], [15, '334608'], [10, '334607'], [5, '334606'], [2, '334100']]
+        },
+        owner: {
+            comb_gt7500:    [[25, '331902'], [20, '331901'], [15, '331900'], [10, '331899'], [5, '331898'], [2, '331248']],
+            comb_le7500:    [[30, '331924'], [25, '331923'], [20, '331922'], [15, '331274'], [10, '331273'], [5, '331272']],
+            trailer_le2000: [[30, '331876'], [25, '331875'], [20, '331874'], [15, '331228'], [10, '331227'], [5, '331226']],
+            trailer_gt2000: [[25, '334830'], [20, '334829'], [15, '334828'], [10, '331827'], [5, '331826'], [2, '331166']],
+            kfz_le7500:     [[30, '331850'], [25, '331849'], [20, '331848'], [15, '331192'], [10, '331191'], [5, '331190']],
+            kfz_gt7500:     [[25, '331794'], [20, '331793'], [15, '331792'], [10, '331791'], [5, '331790'], [2, '331130']]
+        }
+    }
+};
+
+const getOverloadFineData = (percentage, allowed, isTrailer, isCombination, role, isHazmat = false) => {
+    if (percentage < 2) return null; // Toleranzbereich
+
+    const group = isHazmat ? OVERLOAD_TBNR_TABLES.hazmat : OVERLOAD_TBNR_TABLES.standard;
+    const roleTables = group[role];
+    if (!roleTables) return null;
+
+    const key = isCombination
+        ? (allowed > 7500 ? 'comb_gt7500' : 'comb_le7500')
+        : isTrailer
+            ? (allowed > 2000 ? 'trailer_gt2000' : 'trailer_le2000')
+            : (allowed > 7500 ? 'kfz_gt7500' : 'kfz_le7500');
+
+    const tiers = roleTables[key];
+    if (!tiers) return null;
+
+    const match = tiers.find(([threshold]) => (threshold === 2 ? percentage >= 2 : percentage > threshold));
+    if (!match) return null;
+
+    const resolved = lookupTbnr(match[1], {
+        fallbackCost: '—',
+        fallbackPoints: '—',
+        zeroPointsLabel: '0',
+        pointsSuffix: ''
+    });
+
+    return {
+        cost: resolved.cost,
+        points: resolved.points,
+        ban: '',
+        tbnr: resolved.tbnr,
+        fromJson: resolved.fromJson,
+        missingFromJson: resolved.missingFromJson
+    };
+};
+
+// Komponente für den Ausdruck des Rechenwegs (robust gegen fehlende Daten)
+const PrintFormulaDisplay = ({ result }) => {
+    if (!result || typeof result.actual === 'undefined' || isNaN(result.actual)) return null;
+    
+    const isOk = !result.isOverloaded;
+    const diffColor = isOk ? '#16a34a' : '#dc2626'; 
+    const diffText = isOk ? (result.difference < 0 ? 'Unterladung' : 'Differenz') : 'Überladung';
+    const diffSign = result.difference > 0 ? '+' : '';
+
+    return (
+        <div style={{ 
+            marginTop: '10px', 
+            marginBottom: '10px', 
+            paddingLeft: '10px', 
+            borderLeft: `3px solid ${diffColor}`, 
+            fontSize: '12px',
+            fontFamily: 'monospace'
+        }}>
+            <strong style={{ fontFamily: 'sans-serif', fontSize: '13px' }}>Rechenweg:</strong><br />
+            <table style={{ borderCollapse: 'collapse', marginTop: '4px' }}>
+                <tbody>
+                    <tr>
+                        <td style={{ paddingRight: '15px' }}>Gewogen (Ist):</td>
+                        <td style={{ textAlign: 'right' }}>{Number(result.actual || 0).toLocaleString()} kg</td>
+                    </tr>
+                    <tr>
+                        <td style={{ paddingRight: '15px', borderBottom: '1px solid #000' }}>- Toleranz:</td>
+                        <td style={{ textAlign: 'right', borderBottom: '1px solid #000' }}>{Number(result.tolerance || 0).toLocaleString()} kg</td>
+                    </tr>
+                    <tr>
+                        <td style={{ paddingRight: '15px', fontWeight: 'bold' }}>= Vorwerfbar (Netto):</td>
+                        <td style={{ textAlign: 'right', fontWeight: 'bold' }}>{Number(result.netWeight || 0).toLocaleString()} kg</td>
+                    </tr>
+                    <tr>
+                        <td style={{ paddingRight: '15px', borderBottom: '1px solid #000' }}>- Zulässiges Gewicht (zGM):</td>
+                        <td style={{ textAlign: 'right', borderBottom: '1px solid #000' }}>{Number(result.allowed || 0).toLocaleString()} kg</td>
+                    </tr>
+                    <tr>
+                        <td style={{ paddingRight: '15px', fontWeight: 'bold', color: diffColor }}>= {diffText}:</td>
+                        <td style={{ textAlign: 'right', fontWeight: 'bold', color: diffColor }}>{diffSign}{Number(result.difference || 0).toLocaleString()} kg</td>
+                    </tr>
+                </tbody>
+            </table>
+            {result.isOverloaded && result.allowed > 0 && (
+                <div style={{ marginTop: '6px', fontSize: '11px' }}>
+                    <strong>Prozentuale Formel:</strong><br />
+                    ({Number(result.difference || 0).toLocaleString()} kg / {Number(result.allowed || 0).toLocaleString()} kg) × 100 = <strong>{Number(result.percentage || 0).toFixed(2)} %</strong>
+                </div>
+            )}
+        </div>
+    );
+};
+
+// Simple display component for print (non-interactive)
+const PrintFineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
+    // Abonniert Cache-Updates, löst aber selbst keinen Download aus (erst beim PDF-Klick)
+    useTatbestaende(false);
+    if (!result || !result.isOverloaded || result.percentage < 2) return null;
+    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver', isHazmat);
+    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner', isHazmat);
+ 
+    return (
+        <div style={{ marginTop: '10px' }}>
+            {driverFine && (
+               <div style={{ marginBottom: '5px' }}>
+                   <strong>Fahrer{isHazmat ? ' (Gefahrgut)' : ''}:</strong> {driverFine.cost}, {driverFine.points} Pkt (TBNR: {driverFine.tbnr})
+               </div>
+            )}
+            {ownerFine && (
+                <div>
+                   <strong>Halter{isHazmat ? ' (Gefahrgut)' : ''}:</strong> {ownerFine.cost}, {ownerFine.points} Pkt (TBNR: {ownerFine.tbnr})
+               </div>
+            )}
+        </div>
+    );
+};
+ 
+const FineDisplay = ({ result, isTrailer, isCombination, isHazmat = false }) => {
+    const [showDriver, setShowDriver] = useState(false);
+    const [showOwner, setShowOwner] = useState(false);
+    // Tatbestaende.json erst nachladen, wenn Fahrer- oder Halter-Tatbestand tatsächlich aufgeklappt wird
+    const { isLoading: isBkatLoading } = useTatbestaende(showDriver || showOwner);
+ 
+    if (!result || !result.isOverloaded || result.percentage < 2) return null;
+ 
+    const driverFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'driver', isHazmat);
+    const ownerFine = getOverloadFineData(result.percentage, result.allowed, isTrailer, isCombination, 'owner', isHazmat);
+ 
+    return (
+        <div className="mt-4 space-y-2 no-print">
+            <button onClick={() => setShowDriver(!showDriver)} className="w-full flex justify-between items-center px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-bold uppercase transition-colors">
+               <span>Tatbestand Fahrer{isHazmat ? ' (Gefahrgut)' : ''}</span>
+               {showDriver ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
+           </button>
+           {showDriver && (
+               isBkatLoading ? (
+                   <div className="bg-slate-800 text-slate-200 p-3 rounded-lg text-xs flex items-center gap-2">
+                       <RotateCw className="w-4 h-4 animate-spin text-amber-400" />
+                       <span>Tatbestandsdaten werden geladen...</span>
+                   </div>
+               ) : driverFine ? (
+                   <div className="bg-slate-800 text-white p-3 rounded-lg text-xs">
+                        <div className="grid grid-cols-2 gap-2">
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Fahrer)</div><div className="text-xl font-black text-amber-400">{driverFine.cost}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{driverFine.points}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-700 px-1 py-0.5 rounded inline-block">{driverFine.tbnr}</div></div>
+                           {driverFine.ban && (
+                               <div><div className="text-[10px] text-slate-400 uppercase font-bold">Fahrverbot</div><div className="text-sm font-bold text-red-400">{driverFine.ban}</div></div>
+                           )}
+                        </div>
+                        {driverFine.missingFromJson && (
+                            <div className="mt-2 pt-2 border-t border-slate-700 text-[10px] text-slate-300">
+                                Bußgeld &amp; Punkte werden automatisch aus <span className="font-mono">Tatbestaende.json</span> geladen.
+                            </div>
+                        )}
+                   </div>
+               ) : (
+                   <div className="bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-lg text-[11px] font-medium">
+                       Kein Tatbestand in diesem Überladungsbereich.
+                   </div>
+               )
+            )}
+            <button onClick={() => setShowOwner(!showOwner)} className="w-full flex justify-between items-center px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold uppercase transition-colors">
+               <span>Tatbestand Halter{isHazmat ? ' (Gefahrgut)' : ''}</span>
+                {showOwner ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
+           </button>
+            {showOwner && (
+               isBkatLoading ? (
+                   <div className="bg-slate-700 text-slate-200 p-3 rounded-lg text-xs flex items-center gap-2">
+                       <RotateCw className="w-4 h-4 animate-spin text-amber-400" />
+                       <span>Tatbestandsdaten werden geladen...</span>
+                   </div>
+               ) : ownerFine ? (
+                   <div className="bg-slate-700 text-white p-3 rounded-lg text-xs">
+                        <div className="grid grid-cols-2 gap-2">
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Bußgeld (Halter)</div><div className="text-xl font-black text-amber-400">{ownerFine.cost}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">Punkte</div><div className="text-lg font-bold">{ownerFine.points}</div></div>
+                           <div><div className="text-[10px] text-slate-400 uppercase font-bold">TBNR</div><div className="text-xs font-mono bg-slate-600 px-1 py-0.5 rounded inline-block">{ownerFine.tbnr}</div></div>
+                           {ownerFine.ban && (
+                               <div><div className="text-[10px] text-slate-400 uppercase font-bold">Fahrverbot</div><div className="text-sm font-bold text-red-400">{ownerFine.ban}</div></div>
+                           )}
+                        </div>
+                        {ownerFine.missingFromJson && (
+                            <div className="mt-2 pt-2 border-t border-slate-600 text-[10px] text-slate-300">
+                                Bußgeld &amp; Punkte werden automatisch aus <span className="font-mono">Tatbestaende.json</span> geladen.
+                            </div>
+                        )}
+                    </div>
+               ) : (
+                   <div className="bg-slate-50 border border-slate-200 text-slate-600 p-2.5 rounded-lg text-[11px] font-medium">
+                       Kein Tatbestand in diesem Überladungsbereich.
+                   </div>
+               )
+            )}
+        </div>
+    );
+}
+ 
+function OverloadCalculator({ onSwitch, onBack }) {
+  const [mode, setMode] = useState('single'); 
+  const [isCommercial, setIsCommercial] = useState(false);
+  const [isHazmat, setIsHazmat] = useState(false);
+  const [useCustomTolerance, setUseCustomTolerance] = useState(false); 
+  
+  const [allowedWeight1, setAllowedWeight1] = useState('');
+  const [actualWeight1, setActualWeight1] = useState('');
+  const [customTol1, setCustomTol1] = useState(''); 
+ 
+  const [allowedWeight2, setAllowedWeight2] = useState('');
+  const [actualWeight2, setActualWeight2] = useState('');
+  const [customTol2, setCustomTol2] = useState(''); 
+  
+  const [totalAllowed, setTotalAllowed] = useState('');
+  const [result, setResult] = useState(null);
+  
+  const dateTime = typeof useDateTime === 'function' ? useDateTime() : new Date().toLocaleDateString();
+ 
+  const standardTotalWeights = [
+      { group: 'Allgemeine Kombinationen (§ 34 StVZO)', label: 'Leichte Fahrzeugkombination (z.B. PKW)', val: '7500', detail: '7,5 t' },
+      { group: 'Allgemeine Kombinationen (§ 34 StVZO)', label: 'Fahrzeugkombination unter 4 Achsen', val: '28000', detail: '28,0 t' },
+      { group: 'Allgemeine Kombinationen (§ 34 StVZO)', label: '4 Achsen (Zugmaschine bis 25 t)', val: '35000', detail: '35,0 t' },
+      { group: 'Allgemeine Kombinationen (§ 34 StVZO)', label: '4 Achsen (Regelfall)', val: '36000', detail: '36,0 t' },
+      { group: 'Allgemeine Kombinationen (§ 34 StVZO)', label: 'Fahrzeugkombination ab 5 Achsen', val: '40000', detail: '40,0 t' },
+      { group: 'Kombinierter Verkehr', label: '2-Achs-Zugm. + 3-Achs-Anhänger', val: '42000', detail: '42,0 t' },
+      { group: 'Kombinierter Verkehr', label: '3-Achs-Zugm. + 2/3-Achs-Anhänger', val: '44000', detail: '44,0 t' }
+  ];
+ 
+  useEffect(() => {
+    setResult(null); setAllowedWeight2(''); setActualWeight2(''); setTotalAllowed('');
+    setCustomTol2(''); 
+  }, [mode]);
+ 
+  useEffect(() => {
+    if (mode === 'single') { if (!actualWeight1) { setResult(null); return; } } 
+    else { if (!actualWeight1 || !actualWeight2) { setResult(null); return; } }
+ 
+    const calculateForVehicle = (allowedStr, actualStr, customTolStr) => {
+        const allowed = parseFloat(allowedStr);
+        const actual = parseFloat(actualStr);
+        if (isNaN(actual)) return null;
+ 
+        let tolerance = 0;
+        if (useCustomTolerance) {
+             tolerance = parseFloat(customTolStr) || 0;
+        } else {
+             if (actual <= 10000) tolerance = 20;
+             else if (actual <= 40000) tolerance = 40;
+             else tolerance = 60;
+        }
+ 
+        let netWeightRaw = actual - tolerance;
+        let netWeight = (allowed > 0 && allowed <= 3500) ? Math.floor(netWeightRaw) : Math.ceil(netWeightRaw);
+        if (isNaN(allowed) || allowed === 0) netWeight = Math.ceil(netWeightRaw);
+        
+        let difference = isNaN(allowed) || allowed === 0 ? 0 : netWeight - allowed;
+        let percentage = (difference > 0 && allowed > 0) ? (difference / allowed) * 100 : 0;
+        
+        return {
+            actual, allowed, tolerance, netWeight, difference, percentage, 
+            isOverloaded: allowed > 0 && difference > 0, isValidInput: !isNaN(actual) 
+        };
+    };
+ 
+    const res1 = calculateForVehicle(allowedWeight1, actualWeight1, customTol1);
+    let res2 = null;
+    let resTotal = null;
+ 
+    if (mode === 'combination') {
+        res2 = calculateForVehicle(allowedWeight2, actualWeight2, customTol2);
+        
+        if (res1 && res2) {
+            const sumNet = res1.netWeight + res2.netWeight;
+            const limit = parseFloat(totalAllowed);
+ 
+            let diff = (!isNaN(limit) && limit > 0) ? sumNet - limit : 0;
+            let perc = (diff > 0 && limit > 0) ? (diff / limit) * 100 : 0;
+ 
+            resTotal = {
+               actual: res1.actual + res2.actual, 
+               allowed: limit,
+               tolerance: res1.tolerance + res2.tolerance,
+               netWeight: sumNet,
+               difference: diff,
+               percentage: perc,
+               isOverloaded: limit > 0 && diff > 0,
+               isValidInput: !isNaN(limit) && limit > 0
+            };
+        }
+    }
+    setResult({ vehicle1: res1, vehicle2: res2, total: resTotal });
+  }, [allowedWeight1, actualWeight1, allowedWeight2, actualWeight2, totalAllowed, mode, customTol1, customTol2, useCustomTolerance]);
+ 
+  const resetForm = () => { 
+      setAllowedWeight1(''); setActualWeight1(''); setAllowedWeight2('');
+      setActualWeight2(''); setTotalAllowed(''); setCustomTol1('');
+      setCustomTol2(''); setUseCustomTolerance(false); setResult(null); 
+  };
+ 
+  const checkConfiscation = (res) => {
+      if (!res || !isCommercial || !res.isOverloaded) return false;
+      if (res.allowed > 3500 && res.percentage >= 15) return true;
+      if (res.allowed > 0 && res.allowed <= 3500 && res.percentage >= 20) return true;
+      return false;
+  };
+ 
+  return (
+    <div className="max-w-md mx-auto bg-slate-50 min-h-screen">
+      
+      {/* PRINT VIEW ONLY */}
+      <style>
+        {`
+          @media print {
+            @page { 
+              size: A4; 
+              margin: 1.2cm; 
+            }
+            .print-section { 
+              page-break-after: avoid !important; 
+              break-after: avoid !important; 
+              margin-bottom: 5px !important;
+            }
+            .print-result-box { 
+              page-break-inside: avoid !important; 
+              break-inside: avoid !important; 
+            }
+            .print-table th, .print-table td {
+              padding: 4px 6px !important;
+              font-size: 10.5px !important;
+            }
+          }
+        `}
+      </style>
+      <div className="print-only print-container">
+        <h1 className="print-title">Gewichts-Protokoll</h1>
+        <div className="print-meta">Erstellt am: {dateTime}</div>
+ 
+        <h2 className="print-section">Fahrzeugdaten & Messwerte</h2>
+        <table className="print-table">
+           <thead>
+               <tr>
+                   <th>Fahrzeugteil</th>
+                   <th>Zul. Gesamt (zGM)</th>
+                   <th>Gewogen (Ist)</th>
+                   <th>Toleranz{useCustomTolerance && ' (Manuell)'}</th>
+                   <th>Vorwerfbar (Netto)</th>
+              </tr>
+           </thead>
+           <tbody>
+               <tr>
+                   <td>{mode === 'single' ? 'Einzelfahrzeug' : 'Zugmaschine'}</td>
+                   <td>{allowedWeight1 || 0} kg</td>
+                   <td>{actualWeight1 || 0} kg</td>
+                   <td>-{result?.vehicle1?.tolerance || 0} kg</td>
+                   <td><strong>{result?.vehicle1?.netWeight?.toLocaleString() || 0} kg</strong></td>
+               </tr>
+                {mode === 'combination' && (
+              <tr>
+                   <td>Anhänger</td>
+                   <td>{allowedWeight2 || 0} kg</td>
+                   <td>{actualWeight2 || 0} kg</td>
+                   <td>-{result?.vehicle2?.tolerance || 0} kg</td>
+                   <td><strong>{result?.vehicle2?.netWeight?.toLocaleString() || 0} kg</strong></td>
+               </tr>
+                )}
+           </tbody>
+        </table>
+ 
+        <h2 className="print-section">Ergebnis & Auswertung</h2>
+        {result && (
+        <>
+            {/* RESULTS VEHICLE 1 */}
+            <div className="print-result-box">
+               <div className="print-result-header">{mode === 'single' ? 'Fahrzeug' : 'Zugmaschine'}</div>
+               <div>Status: {result.vehicle1?.isOverloaded ? <span className="print-warning">ÜBERLADEN ({result.vehicle1?.percentage?.toFixed(2)}%)</span> : 'In Ordnung'}</div>
+                
+               <PrintFormulaDisplay result={result.vehicle1} />
+ 
+               {checkConfiscation(result.vehicle1) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
+               <PrintFineDisplay result={result.vehicle1} isTrailer={false} isCombination={false} isHazmat={isHazmat} />
+           </div>
+ 
+            {/* RESULTS VEHICLE 2 */}
+            {mode === 'combination' && result.vehicle2 && (
+            <div className="print-result-box">
+               <div className="print-result-header">Anhänger</div>
+               <div>Status: {result.vehicle2?.isOverloaded ? <span className="print-warning">ÜBERLADEN ({result.vehicle2?.percentage?.toFixed(2)}%)</span> : 'In Ordnung'}</div>
+                
+               <PrintFormulaDisplay result={result.vehicle2} />
+ 
+               {checkConfiscation(result.vehicle2) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
+               <PrintFineDisplay result={result.vehicle2} isTrailer={true} isCombination={false} isHazmat={isHazmat} />
+           </div>
+            )}
+ 
+            {/* RESULTS TOTAL */}
+            {mode === 'combination' && result.total && (
+            <div className="print-result-box">
+               <div className="print-result-header">Gesamtzug</div>
+               <table className="print-table" style={{marginBottom: 5}}>
+                    <tbody>
+                       <tr><th>Zul. Gesamtgewicht Zug</th><td>{totalAllowed || 0} kg</td></tr>
+                       <tr><th>Summe Netto-Gewichte</th><td>{result.total?.netWeight?.toLocaleString()} kg</td></tr>
+                   </tbody>
+               </table>
+               <div>Status: {result.total?.isOverloaded ? <span className="print-warning">ÜBERLADEN ({result.total?.percentage?.toFixed(2)}%)</span> : 'In Ordnung'}</div>
+                
+               <PrintFormulaDisplay result={result.total} />
+ 
+               {checkConfiscation(result.total) && <div className="print-warning" style={{marginTop: '5px'}}>⚠️ Einziehung möglich!</div>}
+               <PrintFineDisplay result={result.total} isTrailer={false} isCombination={true} isHazmat={isHazmat} />
+           </div>
+            )}
+        </>
+        )}
+      </div>
+
+      <div className="bg-blue-600/95 backdrop-blur-md p-4 text-white flex items-center justify-between gap-2 sticky top-0 z-20 shadow-lg shadow-blue-900/10 no-print">
+       <div className="flex items-center gap-2 min-w-0">
+         {onBack && <HeaderBackButton onClick={onBack} title="Zurück zu Home" />}
+         <div className="min-w-0">
+           <h1 className="text-lg sm:text-xl font-bold flex items-center gap-2 leading-tight tracking-tight truncate"><Scale className="w-5 h-5 shrink-0" /><span className="truncate">Überladungsrechner</span></h1>
+           <p className="text-blue-100 text-xs opacity-90 mt-0.5 font-mono flex items-center gap-1.5"><Clock className="w-3 h-3 shrink-0" />{dateTime}</p>
+         </div>
+       </div>
+        {typeof HeaderLogo !== 'undefined' && <HeaderLogo />}
+      </div>
+      
+      <div className="p-2 space-y-2 no-print">
         {/* Haupt-Reiter Toggle (Gewicht) */}
         {onSwitch && (
             <div className="bg-white p-1 rounded-xl flex shadow-sm border border-slate-100 mb-2">
