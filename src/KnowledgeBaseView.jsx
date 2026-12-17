@@ -3566,7 +3566,7 @@ const ESCOOTER_TUNING_MODELS = [
                                             const fOwner = lookupTbnr('804512', { fallbackCost: '—', zeroPointsLabel: '', pointsSuffix: 'Pkt.' });
                                             return (
                                                 <div className="mt-2.5 bg-white/80 border border-red-200 p-2 rounded-lg text-xs text-red-900">
-                                                    <span className="font-black text-red-700">TBNr. 804600 (Fahrer):</span> Ohne Betriebserlaubnis gefahren (<strong>{fDriver.cost}</strong>{fDriver.points ? <>, <strong>{fDriver.points}</strong></> : null}) <span className="text-red-700/80">| Halter: TBNr. 804512 ({fOwner.cost}{fOwner.points ? `, ${fOwner.points}` : ''})</span>
+                                                 
                                                 </div>
                                             );
                                         })()}
@@ -3601,6 +3601,7 @@ const ESCOOTER_TUNING_MODELS = [
                                         <BkatRow title="Auf dem Kleinkraftrad eine zweite Person befördern / Mitfahrer" fines={[{ role: 'Fahrer', tbnr: '121100' }]} />
                                         <BkatRow title="Befahren des Gehwegs" fines={[{ role: 'Fahrer', tbnr: '102100' }]} />
                                         <BkatRow title="Befahren des Radwegs" fines={[{ role: 'Fahrer', tbnr: '141154' }]} />
+                                         <BkatRow title="Fahren ohne Betriebserlaubnis" fines={[{ role: 'Fahrer', tbnr: '804600', cost: '70 €', overrideCost: true }, { role: 'Halter', tbnr: '804512', cost: '70 €', overrideCost: true }]} />  
                                         <BkatRow title="Benutzen des linksseitig angelegten Radwegs entgegen der Fahrtrichtung" fines={[{ role: 'Fahrer', tbnr: '102126' }]} />
                                         <BkatRow title="Missachten des Rotlichts der LZA" fines={[{ role: 'Fahrer', tbnr: '137612' }]} />
                                         <BkatRow title="Missachten des Rotlichts der LZA (> 1 Sek.)" fines={[{ role: 'Fahrer', tbnr: '137624' }]} />
