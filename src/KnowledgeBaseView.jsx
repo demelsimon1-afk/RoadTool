@@ -3052,8 +3052,7 @@ const ESCOOTER_TUNING_MODELS = [
                     )}
                  </div>
             )}
-
-            {/* BTM MENGEN */}
+{/* BTM MENGEN */}
             {view === 'btm' && (
                  <div className="space-y-4 animate-in fade-in">
                      <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
@@ -3156,10 +3155,6 @@ const ESCOOTER_TUNING_MODELS = [
                             <h3 className="font-black uppercase tracking-wide text-xs">Einziehung von Taterträgen (§ 29a OWiG)</h3>
                         </div>
                         <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
-
-                                
-                            </div>
-
                             <h4 className="font-bold text-xs uppercase text-slate-500 pt-2">Anwendungsfälle & Schwellenwerte</h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
